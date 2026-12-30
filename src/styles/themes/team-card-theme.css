@@ -1,7 +1,5 @@
 .match-hero {
-  background:
-    linear-gradient(90deg, rgba(5, 7, 10, 0.95), rgba(5, 7, 10, 0.64), rgba(5, 7, 10, 0.92)),
-    var(--bg-hoop) var(--hero-bg-position-hoop) / var(--hero-bg-size) no-repeat;
+  background: var(--ui-box-bg);
 }
 
 .team-hub-hero {
@@ -52,9 +50,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--team-color, var(--green)) 24%, transparent), transparent 34%),
-    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.055), transparent);
+  background: none;
   opacity: 0.75;
 }
 

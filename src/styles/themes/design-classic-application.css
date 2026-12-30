@@ -19,9 +19,8 @@
 
   [data-design="classic"] .ui-design-hero {
     min-height: 540px;
-    background:
-      linear-gradient(0deg, rgba(8, 15, 20, 0.94), rgba(8, 15, 20, 0.18)),
-      var(--ui-design-media) var(--ui-design-media-position-mobile, center) / cover;
+    background: var(--ui-design-media) var(--ui-design-media-position-mobile, center) / cover var(--ui-image-scrim);
+    background-blend-mode: multiply;
     padding: var(--space-12) var(--space-10);
   }
 
@@ -56,9 +55,8 @@
 
   [data-design="classic"] .ui-design-image-feature {
     min-height: 520px;
-    background:
-      linear-gradient(0deg, rgba(4, 12, 16, 0.9), rgba(4, 12, 16, 0.14)),
-      var(--ui-design-media) var(--ui-design-media-position-mobile, center) / cover;
+    background: var(--ui-design-media) var(--ui-design-media-position-mobile, center) / cover var(--ui-image-scrim);
+    background-blend-mode: multiply;
     padding: var(--space-12) var(--space-10);
   }
 

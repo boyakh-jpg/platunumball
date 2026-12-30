@@ -20,9 +20,8 @@
   [data-design="editorial"] .ui-design-hero {
     min-height: 610px;
     align-content: end;
-    background:
-      linear-gradient(0deg, rgba(8, 15, 20, 0.95) 0%, rgba(8, 15, 20, 0.46) 72%, rgba(8, 15, 20, 0.12) 100%),
-      var(--ui-design-media) var(--ui-design-media-position-mobile, center) / cover;
+    background: var(--ui-design-media) var(--ui-design-media-position-mobile, center) / cover var(--ui-image-scrim);
+    background-blend-mode: multiply;
     padding: var(--space-12) var(--space-10);
   }
 
@@ -59,9 +58,8 @@
 
   [data-design="editorial"] .ui-design-image-feature {
     min-height: 570px;
-    background:
-      linear-gradient(0deg, rgba(4, 12, 16, 0.9) 0%, rgba(4, 12, 16, 0.12) 78%),
-      var(--ui-design-media) var(--ui-design-media-position-mobile, center) / cover;
+    background: var(--ui-design-media) var(--ui-design-media-position-mobile, center) / cover var(--ui-image-scrim);
+    background-blend-mode: multiply;
     padding: var(--space-12) var(--space-10);
   }
 

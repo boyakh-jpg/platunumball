@@ -117,9 +117,7 @@ html[data-theme] .ui-design-app.app-main :is(
 }
 .affiliation-focus-card {
   border-color: rgba(116, 169, 255, 0.22);
-  background:
-    linear-gradient(180deg, rgba(116, 169, 255, 0.08), rgba(255, 255, 255, 0.018)),
-    rgba(12, 20, 32, 0.84);
+  background: var(--ui-card-bg);
 }
 .affiliation-challenge-list {
   display: grid;
@@ -155,9 +153,7 @@ html[data-theme] .ui-design-app.app-main :is(
 }
 .season-mini-card {
   border-color: rgba(255, 211, 108, 0.22);
-  background:
-    linear-gradient(135deg, rgba(255, 211, 108, 0.075), rgba(70, 224, 182, 0.035)),
-    rgba(8, 11, 16, 0.78);
+  background: var(--ui-card-bg);
 }
 .season-mini-card .season-progress {
   width: 100%;
@@ -173,7 +169,7 @@ html[data-theme] .ui-design-app.app-main :is(
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--green), var(--gold));
+  background: var(--rb-orange);
 }
 .season-meta-row {
   display: flex;

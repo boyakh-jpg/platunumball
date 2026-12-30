@@ -6,6 +6,8 @@ import { CreateMatchPolicyReviewSection } from "./CreateMatchPolicyReviewSection
 
 function focusCreateField(container, field) {
   const target = container?.querySelector(`[data-create-field="${field}"]`) ?? container;
+  const disclosure = target?.closest("details") ?? target?.querySelector(":scope > details.create-disclosure");
+  if (disclosure) disclosure.open = true;
   target?.focus({ preventScroll: true });
   target?.scrollIntoView({ block: "center", behavior: "instant" });
 }

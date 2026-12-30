@@ -99,7 +99,7 @@
 .guest-landing-section h2 {
   margin: 0;
   font-family: var(--sports-display-font), sans-serif;
-  letter-spacing: 0;
+  letter-spacing: var(--sports-display-tracking);
   line-height: 0.98;
 }
 

@@ -75,12 +75,7 @@
 
 .getting-started-callout {
   --ui-card-padding: clamp(var(--space-8), 2.4vw, var(--space-12));
-  --ui-card-bg:
-    linear-gradient(
-      110deg,
-      color-mix(in srgb, var(--rb-orange) 9%, var(--rb-bg-2)),
-      var(--rb-bg-2)
-    );
+  --ui-card-bg: var(--rb-bg-2);
   --ui-card-border: color-mix(in srgb, var(--rb-orange) 28%, var(--rb-line));
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

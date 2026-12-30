@@ -1,4 +1,7 @@
 import InlineValidatedInput from "../common/InlineValidatedInput.jsx";
+import { CreationDisclosure } from "./MatchCreationWizard.jsx";
+
+const primaryStats = new Set(["points", "rebounds", "assists"]);
 
 export function CreateMatchCourtRosterSection({ context }) {
   const {
@@ -6,7 +9,7 @@ export function CreateMatchCourtRosterSection({ context }) {
     Globe2, MapIcon, MapPin, MatchCostPolicyFields, MeetingPointFields, MmrRangeSelector, NumericStepper,
     PLAYER_STAT_FIELDS, REGION_TREE, SearchPicker, ShieldCheck, TeamHoverCard, UsersRound, X,
     activePlayerIds, ageRestrictionBlocked, ageRestrictionOption, app, challengeTeamAId, challengeTeamBId, clearSelectedCourt, courtDetailCourtId, courtMapDirectoryStatus,
-    courtMapOpen, courtMapRegion, courtPlayWarning, courtQuery, courtRegion, courtSummary, draft,
+    courtMapOpen, courtMapRegion, courtPlayWarning, courtQuery, courtRegion, draft,
     favoriteCourts, favoriteReferees, finalWizardStep, getCourtAddress, getCourtLayoutLabel, getCourtSearchText, getCourtSurfaceLabel,
     getTournamentTeamEligibility, hasTeamChallenge, isMatchRecordRoom, isPublicRoom, isSoloRecord, isStandardCreateWizard, isTeamRoom, isTournamentRoom,
     loadedCourtMapRegionsRef, mmrLimitOptions, mmrRangePolicy, recordComposition, refereeQuery, refereeSearchResults, registeredCourts,
@@ -19,92 +22,119 @@ export function CreateMatchCourtRosterSection({ context }) {
   } = context;
 
   const recordCourtOptional = isSoloRecord || isMatchRecordRoom;
+  const eligibilitySummary = [
+    draft.ranked && `MMR ${mmrRangePolicy.label}`,
+    ageRestrictionOption.allowedGroups.length === AGE_GROUPS.length ? "전 연령" : `연령 ${ageRestrictionOption.label}`,
+    isTournamentRoom && mmrLimitOptions.find((option) => option.id === draft.mmrLimitMode)?.label,
+    isTournamentRoom && tournamentMmrPolicyOptions.find((option) => option.id === draft.tournamentMmrPolicy)?.label,
+  ].filter(Boolean).join(" · ");
+  const extraStats = isSoloRecord ? PLAYER_STAT_FIELDS.filter((field) => !primaryStats.has(field.id)) : [];
+  const renderStatInputs = (fields, layout) => (
+    <div className={`stat-stepper-list personal-record-stat-grid ${layout}`}>
+      {fields.map((field) => (
+        <div className="stat-stepper-row" key={field.id}>
+          <div>
+            <strong>{field.id === "points" ? "내 득점" : field.label}</strong>
+            <span>{field.shortLabel}</span>
+          </div>
+          <NumericStepper
+            className="stat-numeric-stepper"
+            value={draft.soloStats?.[field.id] ?? 0}
+            max={999}
+            label={field.id === "points" ? "내 득점" : field.label}
+            clearOnFocus
+            onChange={(value) => updateSoloStat(field.id, value)}
+          />
+        </div>
+      ))}
+    </div>
+  );
 
   return (
     <>
-{wizardStep === finalWizardStep ? (
-        <Card as="fieldset" className="section-card full-span selector-panel workflow-fieldset" data-create-field="court" tabIndex={-1}>
-          <legend className="section-title-row">
-            <div>
-              <h2>코트 검색</h2>
-            </div>
-          </legend>
-          <div className="workflow-fieldset-status-row">
-            <Badge tone={selectedCourt ? "green" : recordCourtOptional ? "neutral" : "orange"}>
-              {selectedCourt?.name ?? (recordCourtOptional ? "구장 미정" : "구장 선택 필요")}
-            </Badge>
-          </div>
-          <div className="search-controls court-finder-controls">
-            <label>
-              지역
-              <select value={courtRegion} onChange={(event) => setCourtRegion(event.target.value)}>
-                {REGION_TREE.map((region) => (
-                  <optgroup key={region.sido} label={region.sido}>
-                    {region.districts.map((district) => {
-                      const regionValue = `${region.sido} ${district}`;
-                      return <option key={regionValue} value={regionValue}>{regionValue}</option>;
-                    })}
-                  </optgroup>
-                ))}
-              </select>
-            </label>
-            <div className="field-block court-map-launch-control">
-              <span>지도</span>
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => {
-                  loadedCourtMapRegionsRef.current.delete(`${courtMapRegion}:map`);
-                  setCourtMapOpen(true);
-                }}
-              >
-                <MapIcon size={16} /> 지도에서 찾기
-              </Button>
-            </div>
-            <label>
-              코트명
-              <SearchPicker
-                value={courtQuery}
-                onChange={setCourtQuery}
-                placeholder="코트, 지역, 실내/야외 검색"
-                items={sortedCourts}
-                idleItems={favoriteCourts.length ? favoriteCourts : sortedCourts.slice(0, 10)}
-                idleTitle={favoriteCourts.length ? "즐겨찾는 구장" : "내 지역 추천 구장"}
-                showIdleOnFocus
-                floating
-                closeOnResultClick
-                remoteSearchType={remoteDirectoryEnabled ? "court" : ""}
-                getSearchText={getCourtSearchText}
-                renderItem={renderCourtSearchItem}
-              />
-            </label>
-          </div>
-          <div className="create-selected-court-profile" aria-live="polite">
-            <div className="create-selected-court-main">
-              <span className="create-selected-court-icon"><MapPin size={20} /></span>
+      {wizardStep === finalWizardStep ? (
+        <Card as="fieldset" className="section-card full-span selector-panel workflow-fieldset" data-create-field="court" aria-label={recordCourtOptional ? "코트 검색" : undefined} tabIndex={-1}>
+          {!recordCourtOptional ? (
+            <legend className="section-title-row">
               <div>
-                <strong>{selectedCourt?.name ?? (recordCourtOptional ? "구장 미정" : "구장을 선택해 주세요")}</strong>
-                <span>{selectedCourt ? getCourtAddress(selectedCourt) : recordCourtOptional ? "선택하지 않으면 구장 미정으로 저장합니다." : "코트명·주소 검색 또는 지도에서 등록 구장을 확인할 수 있습니다."}</span>
-                {selectedCourt ? (
-                  <em>
-                    {selectedCourt.region || "지역 미정"} · {getCourtSurfaceLabel(selectedCourt)} · {getCourtLayoutLabel(selectedCourt)} · {Number(selectedCourt.reviewCount) > 0 ? `보정 ${Number(selectedCourt.adjustedRating ?? selectedCourt.rating ?? 0).toFixed(1)} (${selectedCourt.reviewCount})` : "평가 전"}
-                  </em>
-                ) : null}
+                <h2>코트 검색</h2>
+                <p className="eyebrow">필수</p>
               </div>
-            </div>
-            <div className="create-selected-court-actions">
-              {selectedCourt?.id ? (
-                <Button type="button" variant="secondary" size="sm" onClick={() => setCourtDetailCourtId(selectedCourt.id)}>
-                  구장 정보
+            </legend>
+          ) : null}
+          <CreationDisclosure
+            collapsible={recordCourtOptional}
+            title="코트 검색"
+            summary={selectedCourt?.name ?? "선택 사항 · 구장 미정"}
+          >
+            <div className="search-controls court-finder-controls">
+              <label>
+                지역
+                <select value={courtRegion} onChange={(event) => setCourtRegion(event.target.value)}>
+                  {REGION_TREE.map((region) => (
+                    <optgroup key={region.sido} label={region.sido}>
+                      {region.districts.map((district) => {
+                        const regionValue = `${region.sido} ${district}`;
+                        return <option key={regionValue} value={regionValue}>{regionValue}</option>;
+                      })}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+              <div className="field-block court-map-launch-control">
+                <span>지도</span>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  onClick={() => {
+                    loadedCourtMapRegionsRef.current.delete(`${courtMapRegion}:map`);
+                    setCourtMapOpen(true);
+                  }}
+                >
+                  <MapIcon size={16} /> 지도에서 찾기
                 </Button>
-              ) : null}
-              {selectedCourt?.id ? (
-                <Button type="button" variant="secondary" size="sm" onClick={clearSelectedCourt}>
-                  선택 취소
-                </Button>
-              ) : null}
+              </div>
+              <label>
+                코트명
+                <SearchPicker
+                  value={courtQuery}
+                  onChange={setCourtQuery}
+                  placeholder="코트, 지역, 실내/야외 검색"
+                  items={sortedCourts}
+                  idleItems={favoriteCourts.length ? favoriteCourts : sortedCourts.slice(0, 10)}
+                  idleTitle={favoriteCourts.length ? "즐겨찾는 구장" : "내 지역 추천 구장"}
+                  showIdleOnFocus
+                  floating
+                  closeOnResultClick
+                  remoteSearchType={remoteDirectoryEnabled ? "court" : ""}
+                  getSearchText={getCourtSearchText}
+                  renderItem={renderCourtSearchItem}
+                />
+              </label>
             </div>
-          </div>
+            {selectedCourt ? (
+              <div className="create-selected-court-profile" aria-live="polite">
+                <div className="create-selected-court-main">
+                  <span className="create-selected-court-icon"><MapPin size={20} /></span>
+                  <div>
+                    <strong>{selectedCourt.name}</strong>
+                    <span>{getCourtAddress(selectedCourt)}</span>
+                    <em>
+                      {selectedCourt.region || "지역 미정"} · {getCourtSurfaceLabel(selectedCourt)} · {getCourtLayoutLabel(selectedCourt)} · {Number(selectedCourt.reviewCount) > 0 ? `보정 ${Number(selectedCourt.adjustedRating ?? selectedCourt.rating ?? 0).toFixed(1)} (${selectedCourt.reviewCount})` : "평가 전"}
+                    </em>
+                  </div>
+                </div>
+                <div className="create-selected-court-actions">
+                  <Button type="button" variant="secondary" size="sm" onClick={() => setCourtDetailCourtId(selectedCourt.id)}>
+                    구장 정보
+                  </Button>
+                  <Button type="button" variant="secondary" size="sm" onClick={clearSelectedCourt}>
+                    선택 취소
+                  </Button>
+                </div>
+              </div>
+            ) : null}
+          </CreationDisclosure>
           {isStandardCreateWizard ? (
             <MatchCostPolicyFields draft={draft} onChange={update} />
           ) : !isSoloRecord && !isMatchRecordRoom && !isTournamentRoom ? (
@@ -150,16 +180,15 @@ export function CreateMatchCourtRosterSection({ context }) {
               </div>
             </div>
           ) : null}
-          <div className={courtPlayWarning || (!selectedCourt && !recordCourtOptional) ? "tier-range-note tier-range-note-warning" : "tier-range-note"}>
-            <div>
-              <span>구장 속성</span>
-              <strong>{selectedCourt ? `${getCourtSurfaceLabel(courtSummary)} / ${getCourtLayoutLabel(courtSummary)}` : recordCourtOptional ? "선택 사항" : "구장 선택 필요"}</strong>
-              <em>{selectedCourt ? (courtPlayWarning || "선택한 방식과 구장 형태가 충돌하지 않습니다.") : recordCourtOptional ? "선택하지 않으면 구장 미정으로 저장합니다." : "등록된 구장을 검색 결과에서 선택해 주세요."}</em>
+          {courtPlayWarning ? (
+            <div className="tier-range-note tier-range-note-warning">
+              <div>
+                <strong>{getCourtSurfaceLabel(selectedCourt)} / {getCourtLayoutLabel(selectedCourt)}</strong>
+                <em>{courtPlayWarning}</em>
+              </div>
+              <Badge tone="orange">경고</Badge>
             </div>
-            <Badge tone={courtPlayWarning || (!selectedCourt && !recordCourtOptional) ? "orange" : selectedCourt ? "green" : "neutral"}>
-              {!selectedCourt ? (recordCourtOptional ? "선택" : "필수") : courtPlayWarning ? "경고" : "가능"}
-            </Badge>
-          </div>
+          ) : null}
         </Card>
         ) : null}
 
@@ -187,14 +216,14 @@ export function CreateMatchCourtRosterSection({ context }) {
         <Card as="fieldset" className="section-card full-span selector-panel workflow-fieldset" data-create-field="participants" tabIndex={-1}>
           <legend className="section-title-row">
             <div>
-              <h2>{isSoloRecord ? "개인 스탯" : isMatchRecordRoom ? "기록을 만든 뒤 할 일" : isTournamentRoom ? "초대 팀 선택" : isTeamRoom ? "방 생성 후 팀 선택" : "개인전 매칭 기준"}</h2>
+              <h2>{isSoloRecord ? "개인 스탯" : isMatchRecordRoom ? "기록을 만든 뒤 할 일" : isTournamentRoom ? "팀과 심판 초대" : isTeamRoom ? "방 생성 후 팀 선택" : "개인전 매칭 기준"}</h2>
             </div>
           </legend>
           {isSoloRecord ? (
             <>
               <div className="create-public-note">
                 <ClipboardList size={17} />
-                <span>우리팀 점수와 내 득점은 따로 입력합니다. 개인 스탯은 기록 히스토리에만 남고 MMR에는 반영하지 않습니다.</span>
+                <span>팀 점수와 내 득점은 따로 입력해요. 개인 스탯은 기록에만 남고 MMR에는 반영되지 않아요.</span>
               </div>
               <Card className="personal-record-owner-row">
                 <div>
@@ -203,24 +232,13 @@ export function CreateMatchCourtRosterSection({ context }) {
                 </div>
                 <Badge tone="green">본인</Badge>
               </Card>
-              <div className="stat-stepper-list personal-record-stat-grid">
-                {PLAYER_STAT_FIELDS.map((field) => (
-                  <div className="stat-stepper-row" key={field.id}>
-                    <div>
-                      <strong>{field.id === "points" ? "내 득점" : field.label}</strong>
-                      <span>{field.shortLabel}</span>
-                    </div>
-                    <NumericStepper
-                      className="stat-numeric-stepper"
-                      value={(draft.soloStats ?? {})[field.id] ?? 0}
-                      max={999}
-                      label={field.id === "points" ? "내 득점" : field.label}
-                      clearOnFocus
-                      onChange={(value) => updateSoloStat(field.id, value)}
-                    />
-                  </div>
-                ))}
-              </div>
+              {renderStatInputs(PLAYER_STAT_FIELDS.filter((field) => primaryStats.has(field.id)), "personal-record-main-stats")}
+              <CreationDisclosure
+                title="추가 스탯"
+                summary={extraStats.map((field) => `${field.label} ${draft.soloStats?.[field.id] ?? 0}`).join(" · ")}
+              >
+                {renderStatInputs(extraStats, "form-grid two")}
+              </CreationDisclosure>
             </>
           ) : null}
           {isTournamentRoom ? (
@@ -234,135 +252,135 @@ export function CreateMatchCourtRosterSection({ context }) {
             </div>
           ) : null}
           {!isSoloRecord && !isMatchRecordRoom ? (
-            <div className="create-eligibility-grid">
-              {draft.ranked ? (
-                <div className={teamTierBlocked ? "mmr-range-mode-control create-eligibility-control ui-design-borderless-surface tier-range-note-warning" : "mmr-range-mode-control create-eligibility-control ui-design-borderless-surface"}>
+            <CreationDisclosure
+              title="참가 조건"
+              summary={eligibilitySummary}
+              expand={ageRestrictionBlocked || teamTierBlocked || teamTierWarned || tournamentMmrBlocked}
+            >
+              <div className="create-eligibility-grid">
+                {draft.ranked ? (
+                  <div className={teamTierBlocked ? "mmr-range-mode-control create-eligibility-control ui-design-borderless-surface tier-range-note-warning" : "mmr-range-mode-control create-eligibility-control ui-design-borderless-surface"}>
+                    <div className="mmr-range-summary-row">
+                      <div>
+                        <span>경쟁전 허용구간</span>
+                        <strong>{hasTeamChallenge ? `${mmrRangePolicy.label} · 양 팀 출전 가능 인원 자동 계산` : isTournamentRoom ? `${mmrRangePolicy.label} · 팀별 MMR 기준` : isTeamRoom ? `${mmrRangePolicy.label} · A팀 선택 후 확정` : roomTierRange.detail}</strong>
+                        <em>{hasTeamChallenge ? "필요 인원을 채우는 최소 범위로 고정" : isTournamentRoom ? "각 팀의 조건 충족 선수 수를 검사" : isTeamRoom ? "방 모달에서 선택한 A팀 MMR 기준" : `${app.currentUser.name} 기준`} · {mmrRangePolicy.detail}</em>
+                      </div>
+                      <Badge tone={teamTierBlocked || teamTierWarned ? "orange" : "green"}>{teamTierBlocked ? "차단" : teamTierWarned ? "경고" : "허용"}</Badge>
+                    </div>
+                    <MmrRangeSelector value={draft.mmrRangeMode} disabled={hasTeamChallenge} onChange={(mmrRangeMode) => update({ mmrRangeMode })} />
+                  </div>
+                ) : null}
+                <div className={ageRestrictionBlocked ? "mmr-range-mode-control create-eligibility-control ui-design-borderless-surface tier-range-note-warning" : "mmr-range-mode-control create-eligibility-control ui-design-borderless-surface"}>
                   <div className="mmr-range-summary-row">
                     <div>
-                      <span>경쟁전 허용구간</span>
-                      <strong>{hasTeamChallenge ? `${mmrRangePolicy.label} · 양 팀 출전 가능 인원 자동 계산` : isTournamentRoom ? `${mmrRangePolicy.label} · 팀별 MMR 기준` : isTeamRoom ? `${mmrRangePolicy.label} · A팀 선택 후 확정` : roomTierRange.detail}</strong>
-                      <em>{hasTeamChallenge ? "필요 인원을 채우는 최소 범위로 고정" : isTournamentRoom ? "각 팀의 조건 충족 선수 수를 검사" : isTeamRoom ? "방 모달에서 선택한 A팀 MMR 기준" : `${app.currentUser.name} 기준`} · {mmrRangePolicy.detail}</em>
+                      <span>연령 제한</span>
+                      <strong>{ageRestrictionOption.label}{hasTeamChallenge ? " · 자동" : ""}</strong>
+                      <em>{hasTeamChallenge ? "양 팀이 출전 인원을 채우는 최소 연령 범위" : ageRestrictionOption.desc}</em>
                     </div>
-                    <Badge tone={teamTierBlocked || teamTierWarned ? "orange" : "green"}>{teamTierBlocked ? "차단" : teamTierWarned ? "경고" : "허용"}</Badge>
+                    <Badge tone={ageRestrictionBlocked ? "orange" : "green"}>{ageRestrictionBlocked ? "차단" : "허용"}</Badge>
                   </div>
-                  <MmrRangeSelector value={draft.mmrRangeMode} disabled={hasTeamChallenge} onChange={(mmrRangeMode) => update({ mmrRangeMode })} />
-                </div>
-              ) : null}
-              <div className={ageRestrictionBlocked ? "mmr-range-mode-control create-eligibility-control ui-design-borderless-surface tier-range-note-warning" : "mmr-range-mode-control create-eligibility-control ui-design-borderless-surface"}>
-                <div className="mmr-range-summary-row">
-                  <div>
-                    <span>연령 제한</span>
-                    <strong>{ageRestrictionOption.label}{hasTeamChallenge ? " · 자동" : ""}</strong>
-                    <em>{hasTeamChallenge ? "양 팀이 출전 인원을 채우는 최소 연령 범위" : ageRestrictionOption.desc}</em>
+                  <div className="ui-segmented-control segmented-control compact-segments create-choice-segments is-three age-restriction-segments" role="group" aria-label="연령 제한 허용 그룹">
+                    {AGE_GROUPS.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        aria-pressed={ageRestrictionOption.allowedGroups.includes(option.id)}
+                        className={ageRestrictionOption.allowedGroups.includes(option.id) ? "active" : ""}
+                        disabled={hasTeamChallenge}
+                        onClick={() => update({ ageRestriction: toggleAgeRestriction(draft.ageRestriction, option.id) })}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
                   </div>
-                  <Badge tone={ageRestrictionBlocked ? "orange" : "green"}>{ageRestrictionBlocked ? "차단" : "허용"}</Badge>
-                </div>
-                <div className="ui-segmented-control segmented-control compact-segments create-choice-segments is-three age-restriction-segments" role="group" aria-label="연령 제한 허용 그룹">
-                  {AGE_GROUPS.map((option) => (
-                    <button
-                      key={option.id}
-                      type="button"
-                      aria-pressed={ageRestrictionOption.allowedGroups.includes(option.id)}
-                      className={ageRestrictionOption.allowedGroups.includes(option.id) ? "active" : ""}
-                      disabled={hasTeamChallenge}
-                      onClick={() => update({ ageRestriction: toggleAgeRestriction(draft.ageRestriction, option.id) })}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
                 </div>
               </div>
-            </div>
-          ) : null}
-          {isTournamentRoom ? (
-            <div className="form-grid two">
-              <label>
-                MMR 제한
-                <select value={draft.mmrLimitMode} onChange={(event) => update({ mmrLimitMode: event.target.value })}>
-                  {mmrLimitOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
-                </select>
-              </label>
               {isTournamentRoom ? (
-                <label>
-                  허용 MMR 차이
-                  <InlineValidatedInput clearOnDirectEntry type="number" min="0" step="10" value={draft.tournamentMaxMmrGap} onChange={(event) => update({ tournamentMaxMmrGap: event.target.value })} />
-                </label>
+                <div className="form-grid match-rule-grid">
+                  <label>
+                    MMR 제한
+                    <select value={draft.mmrLimitMode} onChange={(event) => update({ mmrLimitMode: event.target.value })}>
+                      {mmrLimitOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+                    </select>
+                  </label>
+                  <label>
+                    허용 MMR 차이
+                    <InlineValidatedInput clearOnDirectEntry type="number" min="0" step="10" value={draft.tournamentMaxMmrGap} onChange={(event) => update({ tournamentMaxMmrGap: event.target.value })} />
+                  </label>
+                  <label>
+                    MMR 득점 룰
+                    <select value={draft.tournamentMmrPolicy} onChange={(event) => update({ tournamentMmrPolicy: event.target.value })}>
+                      {tournamentMmrPolicyOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
+                    </select>
+                  </label>
+                </div>
               ) : null}
-              {isTournamentRoom ? (
-                <label>
-                  MMR 득점 룰
-                  <select value={draft.tournamentMmrPolicy} onChange={(event) => update({ tournamentMmrPolicy: event.target.value })}>
-                    {tournamentMmrPolicyOptions.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
-                  </select>
-                </label>
-              ) : null}
-            </div>
+            </CreationDisclosure>
           ) : null}
           {isTournamentRoom ? (
             <>
-              <div className="search-controls">
-                <label>
-                  초대 팀 검색
-                  <SearchPicker
-                    value={teamQuery}
-                    onChange={setTeamQuery}
-                    placeholder="팀명, #해시태그, 지역, 홈코트 검색"
-                    items={sortedTeams}
-                    remoteSearchType={remoteDirectoryEnabled ? "team" : ""}
-                    floating
-                    renderItem={renderCreateTeamSearchItem}
-                  />
-                </label>
-              </div>
-            </>
-          ) : null}
-          {isTournamentRoom ? (
-            <>
-              <div className="tournament-selected-strip">
-                <span>선택 {tournamentTeams.length}팀 · 팀 수 제한 없음 · 2의 거듭제곱이 아니면 부전승 자동 배정</span>
-                <div>
-                  {tournamentTeams.map((team) => (
-                    <button key={team.id} type="button" disabled={team.id === representativeTournamentTeam?.id} onClick={() => toggleTournamentTeam(team.id)}>
-                      <TeamHoverCard team={team} as="span"><strong>{team.name}</strong></TeamHoverCard>
-                      <em>{team.id === representativeTournamentTeam?.id ? "대표팀" : "해제"}</em>
-                    </button>
-                  ))}
+              <div className="form-grid two tournament-invite-grid">
+                <div className="form-stack">
+                  <label>
+                    초대 팀 검색
+                    <SearchPicker
+                      value={teamQuery}
+                      onChange={setTeamQuery}
+                      placeholder="팀명, #해시태그, 지역, 홈코트 검색"
+                      items={sortedTeams}
+                      remoteSearchType={remoteDirectoryEnabled ? "team" : ""}
+                      floating
+                      renderItem={renderCreateTeamSearchItem}
+                    />
+                  </label>
+                  <div className="tournament-selected-strip">
+                    <span>선택 {tournamentTeams.length}팀 · 팀 수 제한 없음 · 필요 시 부전승 자동 배정</span>
+                    <div>
+                      {tournamentTeams.map((team) => (
+                        <button key={team.id} type="button" disabled={team.id === representativeTournamentTeam?.id} onClick={() => toggleTournamentTeam(team.id)}>
+                          <TeamHoverCard team={team} as="span"><strong>{team.name}</strong></TeamHoverCard>
+                          <em>{team.id === representativeTournamentTeam?.id ? "대표팀" : "해제"}</em>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="search-controls tournament-referee-search">
-                <label>
-                  필수 심판
-                  <SearchPicker
-                    value={refereeQuery}
-                    onChange={setRefereeQuery}
-                    placeholder="심판 이름, #해시태그, 지역 검색"
-                    items={refereeSearchResults}
-                    remoteSearchType={remoteDirectoryEnabled ? "referee" : ""}
-                    remoteSearchOnFocus={remoteDirectoryEnabled}
-                    remoteSearchContext={{ refereeThroughDate: draft.tournamentEndDate }}
-                    mapRemoteItem={(user) => activePlayerIds.has(user.id) ? null : user}
-                    idleItems={favoriteReferees.length ? favoriteReferees : tournamentRefereeCandidates.slice(0, 8)}
-                    idleTitle={favoriteReferees.length ? "즐겨찾기 심판" : "초대 가능한 심판"}
-                    title="심판 검색 결과"
-                    emptyText="초대 가능한 심판 없음"
-                    showIdleOnFocus
-                    floating
-                    closeOnResultClick
-                    renderItem={renderRefereeSearchItem}
-                  />
-                </label>
-              </div>
-              <div className="tournament-selected-strip tournament-referee-selected-strip">
-                <span>
-                  선택 {selectedTournamentReferees.length}명 · 최소 {requiredTournamentRefereeCount}명 · 모든 대진에 중립 심판 배정 필요
-                </span>
-                <div>
-                  {selectedTournamentReferees.map((referee) => (
-                    <button key={referee.id} type="button" onClick={() => removeTournamentReferee(referee.id)}>
-                      <strong>{referee.name}</strong>
-                      <em>해제</em>
-                    </button>
-                  ))}
+                <div className="form-stack tournament-referee-search">
+                  <label>
+                    필수 심판
+                    <SearchPicker
+                      value={refereeQuery}
+                      onChange={setRefereeQuery}
+                      placeholder="심판 이름, #해시태그, 지역 검색"
+                      items={refereeSearchResults}
+                      remoteSearchType={remoteDirectoryEnabled ? "referee" : ""}
+                      remoteSearchOnFocus={remoteDirectoryEnabled}
+                      remoteSearchContext={{ refereeThroughDate: draft.tournamentEndDate }}
+                      mapRemoteItem={(user) => activePlayerIds.has(user.id) ? null : user}
+                      idleItems={favoriteReferees.length ? favoriteReferees : tournamentRefereeCandidates.slice(0, 8)}
+                      idleTitle={favoriteReferees.length ? "즐겨찾기 심판" : "초대 가능한 심판"}
+                      title="심판 검색 결과"
+                      emptyText="초대 가능한 심판 없음"
+                      showIdleOnFocus
+                      floating
+                      closeOnResultClick
+                      renderItem={renderRefereeSearchItem}
+                    />
+                  </label>
+                  <div className="tournament-selected-strip tournament-referee-selected-strip">
+                    <span>
+                      선택 {selectedTournamentReferees.length}명 · 최소 {requiredTournamentRefereeCount}명 · 모든 대진에 중립 심판 배정 필요
+                    </span>
+                    <div>
+                      {selectedTournamentReferees.map((referee) => (
+                        <button key={referee.id} type="button" onClick={() => removeTournamentReferee(referee.id)}>
+                          <strong>{referee.name}</strong>
+                          <em>해제</em>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
               <div className="create-public-note ui-design-borderless-surface">

@@ -19,19 +19,21 @@ export const MATCH_INTENT_OPTIONS = Object.freeze([
 ]);
 
 export const MATCH_PURPOSE_OPTIONS = Object.freeze([
-  { id: "friendly", label: "친선전", description: "MMR을 반영하지 않습니다." },
-  { id: "competitive", label: "경쟁전", description: "MMR을 반영합니다." },
+  { id: "friendly", label: "친선전", summary: "MMR 미반영", description: "MMR을 반영하지 않습니다." },
+  { id: "competitive", label: "경쟁전", summary: "MMR 반영", description: "MMR을 반영합니다." },
 ]);
 
 export const MATCH_FORMATION_OPTIONS = Object.freeze([
   {
     id: "prearranged",
     label: "경기 전 구성",
+    summary: "A/B팀 지정",
     description: "경기 전에 A/B사이드와 출전·후보를 정합니다.",
   },
   {
     id: "pickup",
     label: "현장 픽업",
+    summary: "당일 팀 배정",
     description: "개인으로 참가해 현장에서 팀과 교대 순서를 정합니다.",
   },
 ]);
@@ -112,11 +114,13 @@ export const RECORD_ENTRY_MODE_OPTIONS = Object.freeze([
   {
     id: "quick",
     label: "빠른 기록",
+    summary: "점수·내 스탯",
     description: "상대 정보 없이 날짜·방식·점수와 내 활약만 남깁니다.",
   },
   {
     id: "named",
     label: "이름 기록",
+    summary: "이름도 입력",
     description: "선수 이름을 자유롭게 적고 승인 없이 내 기록으로 저장합니다.",
   },
 ]);
@@ -125,11 +129,13 @@ export const RECORD_COMPOSITION_OPTIONS = Object.freeze([
   {
     id: "individual",
     label: "개인 구성",
+    summary: "선수별 등록",
     description: "A/B 선수를 계정으로 직접 채웁니다.",
   },
   {
     id: "team",
     label: "팀 구성",
+    summary: "팀장 확인",
     description: "등록된 두 팀의 팀장이 실제 출전 명단을 확인합니다.",
   },
 ]);

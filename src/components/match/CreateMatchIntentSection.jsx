@@ -1,13 +1,15 @@
+import { ListChecks, NotebookPen, UserRound, UsersRound, Zap } from "lucide-react";
+import { CreationChoiceContent } from "./MatchCreationWizard.jsx";
 import HelpDisclosure from "../common/HelpDisclosure.jsx";
 
 export function CreateMatchIntentSection({ context }) {
   const {
-    Badge, Card, ClipboardList, Globe2, Lock, MatchIntentPresetSelector, RECORD_COMPOSITION_OPTIONS,
-    RECORD_ENTRY_MODE_OPTIONS, RECORD_TYPES, Trophy, app, canCreateTeamRoom, currentRoomKind, defaultMode,
+    Card, ClipboardList, Globe2, Lock, MatchIntentPresetSelector, RECORD_COMPOSITION_OPTIONS,
+    RECORD_ENTRY_MODE_OPTIONS, RECORD_TYPES, Trophy, app, canCreateTeamRoom, defaultMode,
     defaultTeamA, defaultTournamentTeamA, defaultTournamentTeamB, draft, getDefaultCreateTitle, getDefaultTeamPlayerIds, getTournamentCreateSelectionPatch,
     getMatchConfigurationChangePatch, getMatchFormationMode, getMatchIntentChangePatch, getMatchModeChangePatch, getMatchModeOrDefault, getMatchRecordMemo, getRecordComposition,
-    getRecordEntryMode, getRepresentativePlayerIds, getRoomKindLabel, getSeoulTimeInputValue, goToWizardStep, isDefaultCreateTitle, isDefaultTournamentTitle,
-    hasTeamChallenge, isMatchRecordRoom, isPublicRoom, isRecordCreateIntent, isSoloRecord, isStandardCreateWizard, isTournamentRoom, practiceMode,
+    getRecordEntryMode, getRepresentativePlayerIds, getSeoulTimeInputValue, goToWizardStep, isDefaultCreateTitle, isDefaultTournamentTitle,
+    hasTeamChallenge, isMatchRecordRoom, isRecordCreateIntent, isSoloRecord, isStandardCreateWizard, isTournamentRoom, practiceMode,
     recordComposition, recordEntryMode, selectedTeamA, selectedTeamB, setTeamRegion, today, update,
     wizardStep,
   } = context;
@@ -21,9 +23,6 @@ export function CreateMatchIntentSection({ context }) {
               <h2 className="create-choice-heading">{isRecordCreateIntent ? "어떤 기록을 남길까요?" : "누구와 경기하나요?"}</h2>
             </div>
           </legend>
-          <div className="workflow-fieldset-status-row">
-            <Badge tone={isTournamentRoom ? "gold" : isPublicRoom ? "green" : "neutral"}>{getRoomKindLabel(currentRoomKind)}</Badge>
-          </div>
           <div className={isRecordCreateIntent ? "create-mode-grid" : "create-mode-grid is-compact-control-grid has-supporting-copy"}>
             {!isRecordCreateIntent ? (
               <>
@@ -108,7 +107,7 @@ export function CreateMatchIntentSection({ context }) {
                   <Trophy size={19} />
                   <span>
                     <strong>비공개 대회방</strong>
-                    <em>여러 팀을 초대해 리그·토너먼트를 열어요.</em>
+                    <em>팀을 초대해 리그·토너먼트를 열어요.</em>
                   </span>
                 </button>
               </>
@@ -157,7 +156,7 @@ export function CreateMatchIntentSection({ context }) {
                   <ClipboardList size={19} />
                   <span>
                     <strong>경기 기록</strong>
-                    <em>함께 뛴 사람들과 결과를 확인해요. 참가 확인을 거쳐 개인 MMR 반영 대상이 됩니다.</em>
+                    <em>참가를 확인한 선수만 개인 MMR 반영 대상이 돼요.</em>
                   </span>
                 </button>
                 <button
@@ -191,10 +190,10 @@ export function CreateMatchIntentSection({ context }) {
                     });
                   }}
                 >
-                  <ClipboardList size={19} />
+                  <NotebookPen size={19} />
                   <span>
                     <strong>내 기록</strong>
-                    <em>다른 사람의 확인 없이 혼자 저장해요. MMR에는 반영되지 않습니다.</em>
+                    <em>혼자 저장해요. MMR은 그대로예요.</em>
                   </span>
                 </button>
               </>
@@ -245,6 +244,7 @@ export function CreateMatchIntentSection({ context }) {
                     role="radio"
                     aria-checked={recordComposition === option.id}
                     className={recordComposition === option.id ? "ui-choice-tile active" : "ui-choice-tile"}
+                    title={option.description}
                     onClick={() => update({
                       recordComposition: option.id,
                       hostJoinMode: option.id === "team" ? "team" : "player",
@@ -258,14 +258,13 @@ export function CreateMatchIntentSection({ context }) {
                       opponentLeaderId: "",
                     })}
                   >
-                    <strong>{option.label}</strong>
-                    <span>{option.description}</span>
+                    <CreationChoiceContent icon={option.id === "team" ? UsersRound : UserRound} option={option} />
                   </button>
                 ))}
               </div>
               <div className="create-public-note ui-design-borderless-surface">
                 <ClipboardList size={17} />
-                <span>생성 단계에서는 아무도 초대하지 않습니다. 방에서 {recordComposition === "team" ? "두 팀과 실제 출전 명단을" : "A/B 실제 참가자를"} 구성합니다.</span>
+                <span>방을 만든 뒤 {recordComposition === "team" ? "두 팀과 출전 명단을" : "A/B 참가자를"} 등록해요.</span>
               </div>
             </div>
           ) : null}
@@ -280,10 +279,10 @@ export function CreateMatchIntentSection({ context }) {
                     role="radio"
                     aria-checked={recordEntryMode === option.id}
                     className={recordEntryMode === option.id ? "ui-choice-tile active" : "ui-choice-tile"}
+                    title={option.description}
                     onClick={() => update({ recordEntryMode: option.id })}
                   >
-                    <strong>{option.label}</strong>
-                    <span>{option.description}</span>
+                    <CreationChoiceContent icon={option.id === "quick" ? Zap : ListChecks} option={option} />
                   </button>
                 ))}
               </div>
@@ -297,26 +296,26 @@ export function CreateMatchIntentSection({ context }) {
                   type="button"
                   role="radio"
                   aria-checked={draft.visibility !== "public"}
-                  className={`ui-choice-tile has-icon${draft.visibility !== "public" ? " active" : ""}`}
+                  className={`ui-choice-tile${draft.visibility !== "public" ? " active" : ""}`}
                   onClick={() => update({ visibility: "private" })}
                 >
                   <Lock size={19} />
                   <span>
                     <strong>비공개</strong>
-                    <em>나만 프로필에서 확인합니다.</em>
+                    <em>나만 보기</em>
                   </span>
                 </button>
                 <button
                   type="button"
                   role="radio"
                   aria-checked={draft.visibility === "public"}
-                  className={`ui-choice-tile has-icon${draft.visibility === "public" ? " active" : ""}`}
+                  className={`ui-choice-tile${draft.visibility === "public" ? " active" : ""}`}
                   onClick={() => update({ visibility: "public" })}
                 >
                   <Globe2 size={19} />
                   <span>
                     <strong>공개</strong>
-                    <em>다른 사용자가 내 프로필 기록에서 볼 수 있습니다.</em>
+                    <em>프로필 공개</em>
                   </span>
                 </button>
               </div>

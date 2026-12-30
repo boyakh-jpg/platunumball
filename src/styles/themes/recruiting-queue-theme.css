@@ -67,9 +67,7 @@
 .arena-queue-controls,
 .arena-filter-bar {
   border-color: rgba(163, 185, 208, 0.16);
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.052), rgba(255, 255, 255, 0.016)),
-    rgba(10, 14, 21, 0.9);
+  background: var(--ui-card-bg);
 }
 
 .arena-filter-bar {
@@ -402,9 +400,7 @@ html[data-theme="light"] .arena-hero-panel {
 }
 
 html[data-theme="light"] .arena-lobby-arena::before {
-  background:
-    linear-gradient(rgba(30, 24, 18, 0.045) 1px, transparent 1px) 0 0 / 100% 9px,
-    radial-gradient(ellipse at 50% 48%, rgba(229, 85, 63, 0.08), transparent 20rem);
+  background: none;
 }
 
 html[data-theme="light"] .arena-lobby-score-core {

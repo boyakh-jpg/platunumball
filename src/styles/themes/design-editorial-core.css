@@ -93,9 +93,8 @@
   align-content: end;
   overflow: hidden;
   border-radius: var(--ui-design-media-radius);
-  background:
-    linear-gradient(90deg, rgba(8, 15, 20, 0.92) 0%, rgba(8, 15, 20, 0.62) 45%, rgba(8, 15, 20, 0.12) 100%),
-    var(--ui-design-media) var(--ui-design-media-position, center) / cover;
+  background: var(--ui-design-media) var(--ui-design-media-position, center) / cover var(--ui-image-scrim);
+  background-blend-mode: multiply;
   color: var(--ui-design-image-text);
   padding: clamp(28px, 6vw, 72px);
 }
@@ -125,7 +124,7 @@
   margin: 0;
   color: var(--ui-design-image-text);
   font-size: clamp(3.7rem, 8vw, 7.8rem);
-  letter-spacing: -0.065em;
+  letter-spacing: var(--sports-display-tracking);
   line-height: 0.88;
 }
 
@@ -182,7 +181,7 @@
   margin: 0;
   color: var(--text);
   font-size: clamp(2rem, 4vw, 3.5rem);
-  letter-spacing: -0.045em;
+  letter-spacing: var(--sports-display-tracking);
   line-height: 1;
 }
 
@@ -272,9 +271,8 @@
   align-items: end;
   overflow: hidden;
   border-radius: var(--ui-design-media-radius);
-  background:
-    linear-gradient(0deg, rgba(4, 12, 16, 0.9) 0%, rgba(4, 12, 16, 0.12) 78%),
-    var(--ui-design-media) var(--ui-design-media-position, center) / cover;
+  background: var(--ui-design-media) var(--ui-design-media-position, center) / cover var(--ui-image-scrim);
+  background-blend-mode: multiply;
   padding: clamp(28px, 6vw, 68px);
 }
 

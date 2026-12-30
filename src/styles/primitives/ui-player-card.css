@@ -23,7 +23,7 @@
   gap: var(--space-8);
   padding: var(--space-8);
   border-radius: inherit;
-  background: linear-gradient(135deg, var(--surface-3), var(--rb-bg-2));
+  background: var(--surface-3);
 }
 
 .ui-player-card-heading,

@@ -6,9 +6,7 @@
   gap: var(--space-9);
   border: var(--ui-hero-border-width) solid rgba(70, 224, 182, 0.24);
   border-radius: var(--radius);
-  background:
-    linear-gradient(90deg, rgba(5, 7, 10, 0.95), rgba(5, 7, 10, 0.66), rgba(5, 7, 10, 0.92)),
-    var(--bg-court) var(--hero-bg-position-court) / var(--hero-bg-size) no-repeat;
+  background: var(--ui-box-bg);
   box-shadow: var(--shadow);
   padding: 24px;
 }

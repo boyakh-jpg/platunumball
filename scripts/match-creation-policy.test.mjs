@@ -1527,7 +1527,8 @@ test("record creation reuses the room court finder with map lookup", () => {
   assert.match(courtSectionSource, /wizardStep === finalWizardStep/);
   assert.match(courtSectionSource, /지도에서 찾기/);
   assert.match(courtSectionSource, /const recordCourtOptional = isSoloRecord \|\| isMatchRecordRoom/);
-  assert.match(courtSectionSource, /recordCourtOptional \? "구장 미정" : "구장 선택 필요"/);
+  assert.match(courtSectionSource, /collapsible=\{recordCourtOptional\}[\s\S]*?selectedCourt\?\.name \?\? "선택 사항 · 구장 미정"/);
+  assert.match(courtSectionSource, /!recordCourtOptional \? \([\s\S]*?<h2>코트 검색<\/h2>[\s\S]*?필수/);
   assert.doesNotMatch(reviewSectionSource, /create-record-court-field|코트명·주소 검색/);
 });
 

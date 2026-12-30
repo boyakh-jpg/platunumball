@@ -48,7 +48,7 @@
   .broadcast-score i,
   .recent-match-row i) {
   font-family: var(--sports-display-font);
-  letter-spacing: 0;
+  letter-spacing: var(--sports-display-tracking);
   transform: var(--sports-display-width-transform);
 }
 :where(
@@ -185,7 +185,7 @@ html[data-theme="light"] .brand-letter-fallback-dark {
   font-size: clamp(2rem, 3vw, 3.4rem);
   font-weight: 700;
   line-height: 0.86;
-  letter-spacing: -0.075em;
+  letter-spacing: var(--sports-display-tracking);
 }
 .brand-letter-fallback[hidden] {
   display: none;

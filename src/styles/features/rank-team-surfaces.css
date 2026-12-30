@@ -98,9 +98,7 @@ html[data-theme="light"] .ranking-filter-card {
   overflow: visible;
   min-height: 128px;
   border: 0;
-  background:
-    linear-gradient(90deg, rgba(5, 7, 10, 0.96), rgba(5, 7, 10, 0.78) 54%, rgba(5, 7, 10, 0.42)),
-    var(--bg-court) var(--hero-bg-position-court) / var(--hero-bg-size) no-repeat;
+  background: var(--ui-tier-decoration-bg);
   box-shadow: none;
 }
 
@@ -116,9 +114,7 @@ html[data-theme="light"] .ranking-filter-card {
 
 html[data-theme="light"] .rank-profile-card .rank-tier-block {
   border: 0;
-  background:
-    linear-gradient(90deg, rgba(255, 250, 241, 0.96), rgba(242, 234, 223, 0.86) 58%, rgba(242, 234, 223, 0.56)),
-    var(--bg-court) var(--hero-bg-position-court) / var(--hero-bg-size) no-repeat;
+  background: var(--ui-tier-decoration-bg);
   box-shadow: none;
 }
 

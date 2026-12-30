@@ -91,9 +91,8 @@
   overflow: hidden;
   border: var(--ui-card-border-width) solid var(--ui-card-border);
   border-radius: var(--ui-card-radius);
-  background:
-    linear-gradient(90deg, rgba(8, 15, 20, 0.86), rgba(8, 15, 20, 0.28)),
-    var(--ui-design-media) var(--ui-design-media-position, center) / cover;
+  background: var(--ui-design-media) var(--ui-design-media-position, center) / cover var(--ui-image-scrim);
+  background-blend-mode: multiply;
   box-shadow: var(--ui-card-shadow);
   color: #fff;
   padding: clamp(22px, 4vw, 46px);
@@ -112,7 +111,7 @@
   margin: 0;
   color: #fff;
   font-size: clamp(2.8rem, 6vw, 5.5rem);
-  letter-spacing: -0.055em;
+  letter-spacing: var(--sports-display-tracking);
   line-height: 0.94;
 }
 
@@ -176,7 +175,7 @@
   margin: 0;
   color: var(--text);
   font-size: clamp(1.55rem, 3vw, 2.35rem);
-  letter-spacing: -0.035em;
+  letter-spacing: var(--sports-display-tracking);
   line-height: 1;
 }
 
@@ -265,9 +264,8 @@
   overflow: hidden;
   border: var(--ui-card-border-width) solid var(--ui-card-border);
   border-radius: var(--ui-card-radius);
-  background:
-    linear-gradient(0deg, rgba(4, 12, 16, 0.88), rgba(4, 12, 16, 0.2)),
-    var(--ui-design-media) var(--ui-design-media-position, center) / cover;
+  background: var(--ui-design-media) var(--ui-design-media-position, center) / cover var(--ui-image-scrim);
+  background-blend-mode: multiply;
   box-shadow: var(--ui-card-shadow);
   padding: clamp(22px, 4vw, 46px);
 }

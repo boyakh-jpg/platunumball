@@ -319,7 +319,7 @@
   bottom: 0;
   z-index: 2;
   border-top: var(--ui-stroke-width) solid rgba(70, 224, 182, 0.16);
-  background: linear-gradient(180deg, rgba(9, 14, 23, 0.62), rgba(9, 14, 23, 0.96));
+  background: var(--ui-modal-bg);
   padding-top: 8px;
 }
 

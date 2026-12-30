@@ -13,7 +13,7 @@
 }
 .favorite-toggle-button.active.button-secondary {
   border-color: rgba(255, 211, 108, 0.68);
-  background: linear-gradient(180deg, rgba(255, 211, 108, 0.24), rgba(255, 211, 108, 0.1));
+  background: var(--ui-selection-soft);
   color: var(--status-warning-text);
   box-shadow: none;
 }

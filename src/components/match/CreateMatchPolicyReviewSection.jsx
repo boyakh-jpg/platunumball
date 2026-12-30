@@ -1,3 +1,5 @@
+import { CreationDisclosure } from "./MatchCreationWizard.jsx";
+
 export function CreateMatchPolicyReviewSection({ context }) {
   const {
     Card, MatchCreationReviewPanel, MatchCreationRulePanel, MatchOperationsPolicyFields,
@@ -5,6 +7,8 @@ export function CreateMatchPolicyReviewSection({ context }) {
     isTournamentRoom, matchCreationValidation, selectedCourt, selectedTournamentCourts,
     submitDisabledReason, update, wizardStep,
   } = context;
+  const record = isSoloRecord || isMatchRecordRoom;
+  const memoSummary = [!record && draft.stakes, draft.memo].filter(Boolean).join(" · ");
 
   return (
     <>
@@ -17,25 +21,25 @@ export function CreateMatchPolicyReviewSection({ context }) {
         ) : null}
 
         {wizardStep === 3 || wizardStep === 5 || (isMatchRecordRoom && wizardStep === 1) ? (
-        <Card as="fieldset" className="section-card full-span workflow-fieldset">
-          <legend className="section-title-row">
-            <div>
-              <h2>{isSoloRecord || isMatchRecordRoom ? "기록 메모" : "약속과 메모"}</h2>
-            </div>
-          </legend>
+        <Card as="fieldset" className="section-card full-span workflow-fieldset" aria-label={record ? "기록 메모" : undefined}>
           {isStandardCreateWizard || isTournamentRoom ? (
-            <MatchOperationsPolicyFields draft={draft} onChange={update} />
+            <>
+              <legend className="section-title-row"><div><h2>준비물</h2></div></legend>
+              <MatchOperationsPolicyFields draft={draft} onChange={update} />
+            </>
           ) : null}
-          {!isSoloRecord && !isMatchRecordRoom ? (
+          <CreationDisclosure title={record ? "기록 메모" : "약속과 메모"} summary={memoSummary || "선택 사항"}>
+            {!record ? (
+              <label className="memo-label">
+                약속/벌칙 메모
+                <textarea value={draft.stakes} onChange={(event) => update({ stakes: event.target.value })} />
+              </label>
+            ) : null}
             <label className="memo-label">
-              약속/벌칙 메모
-              <textarea value={draft.stakes} onChange={(event) => update({ stakes: event.target.value })} />
+              경기 메모
+              <textarea value={draft.memo} onChange={(event) => update({ memo: event.target.value })} />
             </label>
-          ) : null}
-          <label className="memo-label">
-            경기 메모
-            <textarea value={draft.memo} onChange={(event) => update({ memo: event.target.value })} />
-          </label>
+          </CreationDisclosure>
         </Card>
         ) : null}
 

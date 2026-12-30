@@ -63,24 +63,6 @@
   color: var(--tier-color);
 }
 
-.tier-emblem::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 0;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse 52% 56% at 50% 50%,
-    color-mix(in srgb, var(--tier-color) 42%, transparent) 0%,
-    color-mix(in srgb, var(--tier-color) 20%, transparent) 48%,
-    transparent 82%
-  );
-  pointer-events: none;
-}
-
 .tier-emblem img,
 .tier-emblem svg {
   position: relative;
@@ -109,16 +91,6 @@
 
 .tier-emblem-placement {
   --tier-color: color-mix(in srgb, var(--muted) 82%, var(--text));
-}
-
-.tier-emblem-placement::before {
-  border: 0;
-  background: radial-gradient(
-    ellipse 48% 52% at 50% 50%,
-    color-mix(in srgb, var(--muted) 24%, transparent) 0%,
-    color-mix(in srgb, var(--muted) 10%, transparent) 52%,
-    transparent 82%
-  );
 }
 
 .tier-emblem-placement img {
@@ -264,7 +236,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--green), var(--gold));
+  background: var(--rb-orange);
 }
 
 .profile-rating-grid {

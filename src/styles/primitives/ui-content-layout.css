@@ -192,7 +192,7 @@ html[data-theme] .ui-content-title.ui-content-title {
   margin-block: 0;
   font-size: var(--ui-content-title-size);
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--sports-display-tracking);
   text-wrap: balance;
 }
 

@@ -1,4 +1,5 @@
-import { Check, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Handshake, Shuffle, Swords, UsersRound, X } from "lucide-react";
 import Button from "../common/Button.jsx";
 import InlineValidatedInput from "../common/InlineValidatedInput.jsx";
 import { BENCH_CAPACITY_OPTIONS } from "../../lib/constants.js";
@@ -107,6 +108,37 @@ export function MatchCreationWizardActions({
   );
 }
 
+export function CreationChoiceContent({ icon: Icon, option }) {
+  return (
+    <>
+      <Icon size={19} aria-hidden="true" />
+      <span>
+        <strong>{option.label}</strong>
+        <em>{option.summary}</em>
+      </span>
+    </>
+  );
+}
+
+export function CreationDisclosure({ title, summary, expand = false, collapsible = true, children }) {
+  const details = useRef(null);
+  useEffect(() => {
+    if (expand && details.current) details.current.open = true;
+  }, [expand, collapsible]);
+
+  if (!collapsible) return children;
+  return (
+    <details className="create-disclosure" ref={details} onInvalidCapture={() => { details.current.open = true; }}>
+      <summary>
+        <strong>{title}</strong>
+        <span>{summary}</span>
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      <div className="create-disclosure-body">{children}</div>
+    </details>
+  );
+}
+
 export function MatchIntentPresetSelector({ matchPurpose, formationMode, onPurposeSelect, onFormationSelect, formationLocked = false }) {
   const pickup = formationMode === "pickup";
   const purposeValue = matchPurpose;
@@ -127,15 +159,14 @@ export function MatchIntentPresetSelector({ matchPurpose, formationMode, onPurpo
                 if (purposeValue !== option.id) onPurposeSelect(option.id);
               }}
             >
-              <strong>{option.label}</strong>
-              <span>{option.description}</span>
+              <CreationChoiceContent icon={option.id === "friendly" ? Handshake : Swords} option={option} />
             </button>
           ))}
         </div>
       </div>
       <div className="match-intent-axis">
         <span className="field-label create-choice-heading">팀 구성</span>
-        <div className="match-intent-preset-grid is-compact-control-grid" role="radiogroup" aria-label="팀 구성 방식">
+        <div className="match-intent-preset-grid is-compact-control-grid has-supporting-copy" role="radiogroup" aria-label="팀 구성 방식">
           {MATCH_FORMATION_OPTIONS.map((option) => {
             const active = pickup ? option.id === "pickup" : option.id === "prearranged";
             return (
@@ -145,13 +176,13 @@ export function MatchIntentPresetSelector({ matchPurpose, formationMode, onPurpo
                 role="radio"
                 aria-checked={active}
                 className={active ? "ui-choice-tile active" : "ui-choice-tile"}
+                title={option.description}
                 disabled={formationLocked && option.id === "pickup"}
                 onClick={() => {
                   if (option.id !== formationMode) onFormationSelect(option.id);
                 }}
               >
-                <strong>{option.label}</strong>
-                <span>{option.description}</span>
+                <CreationChoiceContent icon={option.id === "pickup" ? Shuffle : UsersRound} option={option} />
               </button>
             );
           })}
@@ -164,72 +195,77 @@ export function MatchIntentPresetSelector({ matchPurpose, formationMode, onPurpo
 export function MatchRosterPolicyFields({ draft, onChange }) {
   const policy = getMatchCreationPolicyPayload(draft);
   const pickup = policy.formationMode === "pickup";
+  const rosterSummary = pickup
+    ? [`출전 ${policy.onCourtCount * 2}명`, `추가 ${policy.waitingPlayerCapacity}명`, PICKUP_ROTATION_MODE_OPTIONS.find((option) => option.id === policy.rotationMode)?.label]
+    : [`팀당 출전 ${policy.onCourtCount}명`, `후보 ${policy.benchCapacity}명`, policy.benchCapacity > 0 && PLAYING_TIME_POLICY_OPTIONS.find((option) => option.id === policy.playingTimePolicy)?.label];
   return (
-    <div className="match-roster-policy-fields" data-create-field="roster" tabIndex={-1}>
-      <div className="field-block">
-        <span className="field-label">{pickup ? "추가 참가 인원" : "후보 정원"}</span>
-        <div className="ui-segmented-control segmented-control compact-segments match-bench-capacity-control" role="radiogroup" aria-label={pickup ? "추가 참가 인원" : "후보 정원"}>
-          {BENCH_CAPACITY_OPTIONS.map((benchCapacity) => (
-            <button
-              key={benchCapacity}
-              type="button"
-              role="radio"
-              aria-checked={policy.benchCapacity === benchCapacity}
-              className={policy.benchCapacity === benchCapacity ? "active" : ""}
-              aria-label={benchCapacity === 0 ? (pickup ? "추가 참가자 없음" : "후보 없음") : pickup ? `추가 참가자 ${benchCapacity * 2}명` : `후보 ${benchCapacity}명`}
-              onClick={() => onChange({
-                benchCapacity,
-                benchPaymentAcknowledged: benchCapacity === 0 || draft.playingTimePolicy !== "none",
-              })}
-            >
-              {benchCapacity === 0 ? "없음" : `${pickup ? benchCapacity * 2 : benchCapacity}명`}
-            </button>
-          ))}
-        </div>
-        <small>{pickup
-          ? `출전 ${policy.onCourtCount * 2}명${policy.waitingPlayerCapacity > 0 ? ` + 통합 대기 ${policy.waitingPlayerCapacity}명` : " · 대기 없음"}입니다.`
-          : `출전 ${policy.onCourtCount}명${policy.benchCapacity > 0 ? ` + 후보 ${policy.benchCapacity}명` : " · 후보 없음"}, 사이드당 ${policy.teamCapacity}명입니다.`}</small>
-      </div>
-      {pickup ? (
-        <div className="match-pickup-rotation-fields">
-          <div className="field-block">
-            <span className="field-label">팀 나누기</span>
-            <strong>출석 후 현장 결정</strong>
-            <small>출석자끼리 현장 직접, 완전 랜덤, MMR 균형 중 하나를 정합니다.</small>
+    <CreationDisclosure title={pickup ? "참가 인원과 교대" : "후보와 출전 방식"} summary={rosterSummary.filter(Boolean).join(" · ")}>
+      <div className="match-roster-policy-fields" data-create-field="roster" tabIndex={-1}>
+        <div className="field-block">
+          <span className="field-label">{pickup ? "추가 참가 인원" : "후보 정원"}</span>
+          <div className="ui-segmented-control segmented-control compact-segments match-bench-capacity-control" role="radiogroup" aria-label={pickup ? "추가 참가 인원" : "후보 정원"}>
+            {BENCH_CAPACITY_OPTIONS.map((benchCapacity) => (
+              <button
+                key={benchCapacity}
+                type="button"
+                role="radio"
+                aria-checked={policy.benchCapacity === benchCapacity}
+                className={policy.benchCapacity === benchCapacity ? "active" : ""}
+                aria-label={benchCapacity === 0 ? (pickup ? "추가 참가자 없음" : "후보 없음") : pickup ? `추가 참가자 ${benchCapacity * 2}명` : `후보 ${benchCapacity}명`}
+                onClick={() => onChange({
+                  benchCapacity,
+                  benchPaymentAcknowledged: benchCapacity === 0 || draft.playingTimePolicy !== "none",
+                })}
+              >
+                {benchCapacity === 0 ? "없음" : `${pickup ? benchCapacity * 2 : benchCapacity}명`}
+              </button>
+            ))}
           </div>
+          <small>{pickup
+            ? `출전 ${policy.onCourtCount * 2}명${policy.waitingPlayerCapacity > 0 ? ` + 통합 대기 ${policy.waitingPlayerCapacity}명` : " · 대기 없음"}입니다.`
+            : `출전 ${policy.onCourtCount}명${policy.benchCapacity > 0 ? ` + 후보 ${policy.benchCapacity}명` : " · 후보 없음"}, 사이드당 ${policy.teamCapacity}명입니다.`}</small>
+        </div>
+        {pickup ? (
+          <div className="match-pickup-rotation-fields">
+            <div className="field-block">
+              <span className="field-label">팀 나누기</span>
+              <strong>출석 후 현장 결정</strong>
+              <small>출석자끼리 현장 직접, 완전 랜덤, MMR 균형 중 하나를 정합니다.</small>
+            </div>
+            <div className="field-block">
+              <span className="field-label">균등 교대 기준</span>
+              <div className="ui-segmented-control segmented-control ui-choice-grid create-choice-segments is-three" role="radiogroup" aria-label="균등 교대 기준">
+                {PICKUP_ROTATION_MODE_OPTIONS.map((option) => (
+                  <button key={option.id} type="button" role="radio" aria-checked={policy.rotationMode === option.id} className={policy.rotationMode === option.id ? "active" : ""} onClick={() => onChange({ rotationMode: option.id })}>
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {policy.rotationMode === "interval" ? (
+              <label>
+                교대 간격
+                <select value={policy.rotationIntervalMinutes} onChange={(event) => onChange({ rotationIntervalMinutes: Number(event.target.value) })}>
+                  {[3, 5, 7, 10].map((minutes) => <option key={minutes} value={minutes}>{minutes}분</option>)}
+                </select>
+              </label>
+            ) : null}
+            <small>최종 배치는 방장 또는 심판이 확정합니다.</small>
+          </div>
+        ) : policy.benchCapacity > 0 ? (
           <div className="field-block">
-            <span className="field-label">균등 교대 기준</span>
-            <div className="ui-segmented-control segmented-control ui-choice-grid create-choice-segments is-three" role="radiogroup" aria-label="균등 교대 기준">
-              {PICKUP_ROTATION_MODE_OPTIONS.map((option) => (
-                <button key={option.id} type="button" role="radio" aria-checked={policy.rotationMode === option.id} className={policy.rotationMode === option.id ? "active" : ""} onClick={() => onChange({ rotationMode: option.id })}>
+            <span className="field-label">후보 출전 정책</span>
+            <div className="ui-segmented-control segmented-control ui-choice-grid create-choice-segments is-three" role="radiogroup" aria-label="후보 출전 정책">
+              {PLAYING_TIME_POLICY_OPTIONS.map((option) => (
+                <button key={option.id} type="button" role="radio" aria-checked={policy.playingTimePolicy === option.id} className={policy.playingTimePolicy === option.id ? "active" : ""} onClick={() => onChange({ playingTimePolicy: option.id, benchPaymentAcknowledged: option.id !== "none" })}>
                   {option.label}
                 </button>
               ))}
             </div>
           </div>
-          {policy.rotationMode === "interval" ? (
-            <label>
-              교대 간격
-              <select value={policy.rotationIntervalMinutes} onChange={(event) => onChange({ rotationIntervalMinutes: Number(event.target.value) })}>
-                {[3, 5, 7, 10].map((minutes) => <option key={minutes} value={minutes}>{minutes}분</option>)}
-              </select>
-            </label>
-          ) : null}
-          <small>최종 배치는 방장 또는 심판이 확정합니다.</small>
-        </div>
-      ) : policy.benchCapacity > 0 ? (
-        <div className="field-block">
-          <span className="field-label">후보 출전 정책</span>
-          <div className="ui-segmented-control segmented-control ui-choice-grid create-choice-segments is-three" role="radiogroup" aria-label="후보 출전 정책">
-            {PLAYING_TIME_POLICY_OPTIONS.map((option) => (
-              <button key={option.id} type="button" role="radio" aria-checked={policy.playingTimePolicy === option.id} className={policy.playingTimePolicy === option.id ? "active" : ""} onClick={() => onChange({ playingTimePolicy: option.id, benchPaymentAcknowledged: option.id !== "none" })}>
-                {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : null}
-    </div>
+        ) : null}
+      </div>
+    </CreationDisclosure>
   );
 }
 
@@ -265,59 +301,65 @@ export function MatchCostPolicyFields({ draft, onChange }) {
           </div>
         </div>
       </div>
-      <div className="match-cost-components-grid">
-        <label>대관료<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={freeVenue ? policy.venueFee : getMoneyInputValue("venueFee")} disabled={freeVenue} onChange={(event) => onChange({ venueFee: event.target.value, courtFee: event.target.value })} /></label>
-        <label>심판비<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={getMoneyInputValue("refereeFee")} onChange={(event) => onChange({ refereeFee: event.target.value })} /></label>
-        <label>기록비<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={getMoneyInputValue("recordingFee")} onChange={(event) => onChange({ recordingFee: event.target.value })} /></label>
-        <label>장비비<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={getMoneyInputValue("equipmentFee")} onChange={(event) => onChange({ equipmentFee: event.target.value })} /></label>
-        <label>기타비<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={getMoneyInputValue("otherFee")} onChange={(event) => onChange({ otherFee: event.target.value })} /></label>
-      </div>
-      <div className="form-grid two">
-        <label>
-          비용 분담
-          <select value={policy.paymentPolicy} onChange={(event) => onChange({ paymentPolicy: event.target.value, benchPaymentAcknowledged: false })}>
-            {PAYMENT_POLICY_OPTIONS.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
-          </select>
-        </label>
-        <div className="field-block">
-          <span className="field-label">1인 금액 반올림</span>
-          <div className="ui-segmented-control segmented-control ui-choice-grid create-choice-segments" role="radiogroup" aria-label="1인 금액 반올림">
-            {COST_ROUND_UNIT_OPTIONS.map((option) => (
-              <button key={option.id} type="button" role="radio" aria-checked={policy.costRoundUnit === option.id} className={policy.costRoundUnit === option.id ? "active" : ""} onClick={() => onChange({ costRoundUnit: option.id })}>
-                {option.label}
-              </button>
-            ))}
-          </div>
+      <CreationDisclosure
+        title="비용과 분담"
+        expand={paidVenue}
+        summary={
+          <span aria-live="polite">
+            예상 총비용 {policy.totalCost.toLocaleString("ko-KR")}원
+            {policy.estimatedFeePerPlayer > 0 ? ` · 1인 약 ${policy.estimatedFeePerPlayer.toLocaleString("ko-KR")}원` : ""}
+          </span>
+        }
+      >
+        <div className="match-cost-components-grid">
+          <label>대관료<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={freeVenue ? policy.venueFee : getMoneyInputValue("venueFee")} disabled={freeVenue} onChange={(event) => onChange({ venueFee: event.target.value, courtFee: event.target.value })} /></label>
+          <label>심판비<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={getMoneyInputValue("refereeFee")} onChange={(event) => onChange({ refereeFee: event.target.value })} /></label>
+          <label>기록비<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={getMoneyInputValue("recordingFee")} onChange={(event) => onChange({ recordingFee: event.target.value })} /></label>
+          <label>장비비<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={getMoneyInputValue("equipmentFee")} onChange={(event) => onChange({ equipmentFee: event.target.value })} /></label>
+          <label>기타비<InlineValidatedInput clearOnDirectEntry type="number" min="0" step="100" value={getMoneyInputValue("otherFee")} onChange={(event) => onChange({ otherFee: event.target.value })} /></label>
         </div>
-        {paidVenue ? (
+        <div className="form-grid two">
           <label>
-            무료 취소 마감
-            <select value={policy.freeCancellationHours} onChange={(event) => onChange({ freeCancellationHours: Number(event.target.value) })}>
-              <option value={24}>경기 24시간 전</option>
-              <option value={12}>경기 12시간 전</option>
-              <option value={6}>경기 6시간 전</option>
-              <option value={0}>무료 취소 없음</option>
+            비용 분담
+            <select value={policy.paymentPolicy} onChange={(event) => onChange({ paymentPolicy: event.target.value, benchPaymentAcknowledged: false })}>
+              {PAYMENT_POLICY_OPTIONS.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
             </select>
           </label>
-        ) : null}
-        {paidVenue ? (
           <div className="field-block">
-            <span className="field-label">환불 기준</span>
-            <div className="ui-segmented-control segmented-control ui-choice-grid create-choice-segments is-three" role="radiogroup" aria-label="환불 기준">
-              {REFUND_POLICY_OPTIONS.map((option) => (
-                <button key={option.id} type="button" role="radio" aria-checked={policy.refundPolicy === option.id} className={policy.refundPolicy === option.id ? "active" : ""} onClick={() => onChange({ refundPolicy: option.id })}>
+            <span className="field-label">1인 금액 반올림</span>
+            <div className="ui-segmented-control segmented-control ui-choice-grid create-choice-segments" role="radiogroup" aria-label="1인 금액 반올림">
+              {COST_ROUND_UNIT_OPTIONS.map((option) => (
+                <button key={option.id} type="button" role="radio" aria-checked={policy.costRoundUnit === option.id} className={policy.costRoundUnit === option.id ? "active" : ""} onClick={() => onChange({ costRoundUnit: option.id })}>
                   {option.label}
                 </button>
               ))}
             </div>
           </div>
-        ) : null}
-      </div>
-      <div className="match-cost-summary" aria-live="polite">
-        <span>예상 총비용</span>
-        <strong>{policy.totalCost.toLocaleString("ko-KR")}원</strong>
-        {policy.estimatedFeePerPlayer > 0 ? <em>1인 약 {policy.estimatedFeePerPlayer.toLocaleString("ko-KR")}원</em> : null}
-      </div>
+          {paidVenue ? (
+            <label>
+              무료 취소 마감
+              <select value={policy.freeCancellationHours} onChange={(event) => onChange({ freeCancellationHours: Number(event.target.value) })}>
+                <option value={24}>경기 24시간 전</option>
+                <option value={12}>경기 12시간 전</option>
+                <option value={6}>경기 6시간 전</option>
+                <option value={0}>무료 취소 없음</option>
+              </select>
+            </label>
+          ) : null}
+          {paidVenue ? (
+            <div className="field-block">
+              <span className="field-label">환불 기준</span>
+              <div className="ui-segmented-control segmented-control ui-choice-grid create-choice-segments is-three" role="radiogroup" aria-label="환불 기준">
+                {REFUND_POLICY_OPTIONS.map((option) => (
+                  <button key={option.id} type="button" role="radio" aria-checked={policy.refundPolicy === option.id} className={policy.refundPolicy === option.id ? "active" : ""} onClick={() => onChange({ refundPolicy: option.id })}>
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      </CreationDisclosure>
       {policy.requiresBenchPaymentAcknowledgement ? (
         <label className="match-bench-payment-acknowledgement">
           <input type="checkbox" checked={policy.benchPaymentAcknowledged} onChange={(event) => onChange({ benchPaymentAcknowledged: event.target.checked })} />

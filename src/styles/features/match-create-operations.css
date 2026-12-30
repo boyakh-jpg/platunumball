@@ -1,16 +1,6 @@
-.create-match-info-grid.is-standard-room > .create-date-field {
-  grid-row: 2;
-  grid-column: 2;
-}
-
-.create-match-info-grid.is-standard-room > .create-time-field {
-  grid-row: 2;
-  grid-column: 3;
-}
-
-.create-match-info-grid.is-standard-room > .create-capacity-field {
-  grid-row: 2;
-  grid-column: 4;
+.create-match-info-grid.is-record > .create-title-field,
+.create-match-info-grid > .create-capacity-field {
+  grid-column: 1 / -1;
 }
 
 .create-match-info-grid.is-standard-room > :is(.create-title-field, .create-format-field, .create-timing-field, .create-date-field, .create-time-field, .create-capacity-field) {
@@ -212,12 +202,16 @@
 
 @media (min-width: 721px) {
   .personal-record-stat-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
+  }
+
+  .personal-record-main-stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   }
 }
 
 .match-intent-preset-grid {
+  align-self: stretch;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
@@ -228,7 +222,9 @@
   min-width: 0;
   min-height: var(--ui-button-height);
   align-content: center;
-  gap: 5px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
   padding-block: var(--space-2);
   text-align: left;
 }
@@ -293,47 +289,32 @@
   }
 }
 
-.match-intent-preset-grid > button:not(.active) > span {
+.match-intent-preset-grid > button:not(.active) > svg {
   color: var(--muted);
 }
 
 .match-intent-preset-grid > button > span {
-  font-size: 0.78rem;
-  line-height: 1.35;
-}
-
-.match-intent-preset-grid > button.has-icon {
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-5);
-}
-
-.match-intent-preset-grid > button.has-icon:not(.active) > svg {
-  color: var(--muted);
-}
-
-.match-intent-preset-grid > button.has-icon > span {
   display: grid;
   min-width: 0;
-  gap: var(--space-2);
+  gap: var(--space-1);
 }
 
-.match-intent-preset-grid > button.has-icon strong {
+.match-intent-preset-grid > button strong {
   font-size: var(--control-font-size);
 }
 
-.match-intent-preset-grid > button.has-icon:not(.active) strong {
+.match-intent-preset-grid > button:not(.active) strong {
   color: var(--text);
 }
 
-.match-intent-preset-grid > button.has-icon em {
+.match-intent-preset-grid > button em {
   font-size: 0.8rem;
   font-style: normal;
   font-weight: 850;
   line-height: 1.45;
 }
 
-.match-intent-preset-grid > button.has-icon:not(.active) em {
+.match-intent-preset-grid > button:not(.active) em {
   color: var(--muted);
 }
 
@@ -344,8 +325,7 @@
 }
 
 .create-match-page .create-mode-grid button em,
-.create-match-page .match-intent-preset-grid > button:not(.has-icon) > span,
-.create-match-page .match-intent-preset-grid > button.has-icon em {
+.create-match-page .match-intent-preset-grid > button em {
   font-size: var(--create-choice-option-copy-font-size);
   font-weight: 850;
   line-height: 1.45;
@@ -362,8 +342,7 @@
   grid-template-columns: auto minmax(0, 1fr);
 }
 
-.create-match-page .create-mode-grid.is-compact-control-grid:not(.has-supporting-copy) > button em,
-.create-match-page .match-intent-preset-grid.is-compact-control-grid:not(.has-supporting-copy) > button > span {
+.create-match-page .create-mode-grid.is-compact-control-grid:not(.has-supporting-copy) > button em {
   display: none;
 }
 
@@ -484,6 +463,10 @@ html[data-theme] .app-main .create-match-page :is(
   opacity: 0.72;
 }
 
+.tournament-invite-grid {
+  align-items: start;
+}
+
 .form-grid.match-rule-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
 }
@@ -517,28 +500,52 @@ html[data-theme] .app-main .create-match-page :is(
   text-overflow: ellipsis;
 }
 
-.match-cost-summary {
-  display: flex;
-  min-height: 48px;
+.create-disclosure {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+:where(:not(legend) + .create-disclosure) {
+  padding-top: var(--space-3);
+  border-top: var(--ui-stroke-width) solid var(--rb-line);
+}
+
+.create-disclosure > summary {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-5);
-  border: var(--ui-control-group-border-width) solid var(--ui-control-group-border);
-  border-radius: var(--ui-control-radius);
-  background: var(--ui-control-bg);
-  padding: 10px 12px;
+  gap: var(--space-4);
+  min-height: var(--ui-button-height);
+  cursor: pointer;
+  list-style: none;
 }
 
-.match-cost-summary span,
-.match-cost-summary em {
+.create-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.create-disclosure > summary > span {
+  overflow: hidden;
   color: var(--muted);
+  font-size: var(--control-font-size);
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.match-cost-summary strong {
-  color: var(--status-warning-text);
+.create-disclosure > summary:is(:hover, :focus-visible) {
+  color: var(--accent-text);
 }
 
-.match-cost-summary em {
-  margin-left: auto;
+.create-disclosure[open] > summary > svg {
+  transform: rotate(180deg);
+}
+
+.create-disclosure-body {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-6);
+  padding-block: var(--space-4) var(--space-2);
 }
 
 .match-bench-payment-acknowledgement {
@@ -666,7 +673,11 @@ html[data-theme] .app-main .create-match-page :is(
   gap: var(--space-6);
   min-width: 0;
 }
+
 .create-choice-segments.is-match-format {
+  --control-padding-x: var(--space-3);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 4rem), 1fr));
+  white-space: nowrap;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
 }

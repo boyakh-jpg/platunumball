@@ -120,10 +120,7 @@
   overflow: hidden;
   border: var(--ui-stroke-width) solid color-mix(in srgb, var(--rb-orange) 58%, var(--card-border));
   border-radius: var(--radius-md);
-  background:
-    linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, 0.2) 49% 51%, transparent 51%),
-    radial-gradient(circle at 50% 50%, transparent 0 21%, rgba(255, 255, 255, 0.2) 22% 24%, transparent 25%),
-    linear-gradient(145deg, color-mix(in srgb, var(--rb-orange) 88%, #fff 12%), color-mix(in srgb, var(--gold) 68%, var(--rb-orange)));
+  background: var(--rb-orange);
   color: #fff;
   box-shadow: 0 8px 20px color-mix(in srgb, var(--rb-orange) 24%, transparent);
 }

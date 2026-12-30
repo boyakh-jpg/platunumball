@@ -117,6 +117,7 @@
   --motion-duration-fast: 180ms;
   --motion-duration-enter: 320ms;
   --motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --sports-display-tracking: 0.045em;
   --sports-display-font: "BoxTier Sports Display", "KBL Jump Condensed", "Anton", sans-serif;
   --sports-display-width-scale: 1.08;
   --sports-display-width-transform: scaleX(var(--sports-display-width-scale));
@@ -403,6 +404,7 @@
   --hero-title-size-mobile: clamp(1.5rem, 6.4vw, 1.85rem);
   --court-print: #ff692f;
   --court-ink: #191a1c;
+  --ui-image-scrim: color-mix(in srgb, var(--court-ink) 62%, transparent);
   --court-paper: #fff4d8;
   --ui-landing-title-size: clamp(2.75rem, 5.5vw, 5.5rem);
   --ui-landing-title-size-mobile: clamp(2.4rem, 12vw, 4.25rem);
@@ -410,7 +412,7 @@
   --ui-room-title-size-mobile: 1.25rem;
   --ui-room-copy-size: 0.8125rem;
   --hero-title-line-height: 1.06;
-  --hero-title-letter-spacing: 0;
+  --hero-title-letter-spacing: var(--sports-display-tracking);
   --hero-title-color: var(--rb-cream);
   --hero-eyebrow-color: var(--accent-text);
   --hero-title-shadow: none;

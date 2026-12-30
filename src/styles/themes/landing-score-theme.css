@@ -306,10 +306,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background:
-    linear-gradient(90deg, rgba(5, 7, 10, 0.96) 0%, rgba(5, 7, 10, 0.72) 42%, rgba(5, 7, 10, 0.25) 100%),
-    linear-gradient(180deg, rgba(5, 7, 10, 0.18), rgba(5, 7, 10, 0.94)),
-    var(--bg-action) var(--hero-bg-position-action) / var(--hero-bg-size) no-repeat;
+  background: var(--bg);
 }
 
 .landing-hero::after,
@@ -319,9 +316,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 100% 7px,
-    linear-gradient(90deg, rgba(70, 224, 182, 0.18), transparent 18%, transparent 82%, rgba(255, 211, 108, 0.12));
+  background: none;
   mix-blend-mode: screen;
   opacity: 0.28;
 }
@@ -388,9 +383,7 @@
   gap: var(--space-9);
   border: var(--ui-stroke-width) solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius);
-  background:
-    linear-gradient(135deg, rgba(8, 11, 16, 0.88), rgba(8, 11, 16, 0.52)),
-    linear-gradient(90deg, rgba(70, 224, 182, 0.12), rgba(255, 211, 108, 0.08));
+  background: var(--ui-card-bg);
   box-shadow: 0 30px 100px rgba(0, 0, 0, 0.52);
   backdrop-filter: blur(18px);
   color: inherit;

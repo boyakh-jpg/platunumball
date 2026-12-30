@@ -33,7 +33,7 @@
 .team-hub-hero h1 {
   font-size: var(--ui-page-hero-title-size);
   line-height: var(--ui-page-hero-title-line-height);
-  letter-spacing: -0.025em;
+  letter-spacing: var(--hero-title-letter-spacing);
 }
 
 .page-header p:not(.eyebrow) {

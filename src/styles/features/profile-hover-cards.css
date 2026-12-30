@@ -95,9 +95,7 @@
 }
 
 .avatar.anonymous {
-  background:
-    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.46), transparent 28%),
-    linear-gradient(145deg, #8a94a6 0%, #556171 48%, #273140 100%);
+  background: var(--surface-3);
   color: #fff;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.28), 0 8px 14px rgba(0, 0, 0, 0.24);
   box-shadow:

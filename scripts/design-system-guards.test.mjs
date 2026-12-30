@@ -1106,7 +1106,11 @@ test("생성 control은 공용 폭과 높이를 사용한다", () => {
   );
   assert.match(
     courtControlStyles,
-    /@media \(max-width:\s*1100px\)[\s\S]*?\.create-match-info-grid\.is-standard-room > :is\(\.create-capacity-field, \.create-timing-field\)\s*\{[^}]*grid-row:\s*2;/,
+    /\.create-match-info-grid > \.create-capacity-field\s*\{[^}]*grid-column:\s*1 \/ -1;/,
+  );
+  assert.match(
+    courtControlStyles,
+    /\.create-choice-segments\.is-match-format\s*\{[^}]*grid-auto-flow:\s*column;[^}]*grid-auto-columns:\s*minmax\(0, 1fr\);/,
   );
   assert.match(
     courtControlStyles,
@@ -1189,6 +1193,8 @@ test("매칭과 기록 생성 선택 영역은 같은 제목과 버튼 타이포
     matchCreationWizardSource,
     /match-intent-preset-grid is-compact-control-grid has-supporting-copy match-purpose-options/,
   );
+  assert.equal((matchCreationWizardSource.match(/match-intent-preset-grid is-compact-control-grid has-supporting-copy/g) ?? []).length, 2);
+  assert.equal((matchCreationWizardSource.match(/<CreationChoiceContent icon=/g) ?? []).length, 2);
   assert.match(
     matchCreateOperationsStyles,
     /\.is-compact-control-grid\.has-supporting-copy > button\s*\{[^}]*min-height:\s*calc\(var\(--ui-button-height\) \+ var\(--space-4\)\);[^}]*height:\s*auto;[^}]*padding-block:\s*var\(--space-2\);/,
@@ -1967,10 +1973,10 @@ test("지역 랭크보드는 지역 선수와 팀만 표시하고 소속은 별�
   assert.doesNotMatch(pageSources.rankings, /regionalAffiliations|주변 소속/);
 });
 
-test("tier emblem halo stays inside the shared emblem paint box", () => {
+test("tier emblems keep their artwork without a background halo", () => {
   const foundationStyles = readCssTree("src/styles/global-foundation.css");
 
-  assert.match(foundationStyles, /\.tier-emblem::before\s*\{[\s\S]*?aspect-ratio:\s*1;[\s\S]*?radial-gradient\([\s\S]*?at 50% 50%,[\s\S]*?transparent 82%/);
+  assert.doesNotMatch(foundationStyles, /\.tier-emblem::before\s*\{[^}]*gradient\(/);
   assert.match(foundationStyles, /\.tier-emblem img,\s*\.tier-emblem svg\s*\{[\s\S]*?filter:\s*none;/);
   assert.doesNotMatch(foundationStyles, /\.tier-emblem img,\s*\.tier-emblem svg\s*\{[\s\S]*?drop-shadow/);
 });
