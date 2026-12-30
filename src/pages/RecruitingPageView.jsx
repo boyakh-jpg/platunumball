@@ -35,7 +35,7 @@ export default function RecruitingPageView({
       <section className="arena-recruit-hero ui-page-hero ui-design-app-hero">
         <div className="arena-hero-copy ui-page-hero__copy">
           <h1>대기 매칭</h1>
-          <p>참여하고 싶은 방을 선택해 경기 정보와 참가 방법을 확인하세요.</p>
+          <p>날짜와 지역을 골라 참가할 경기를 찾아보세요.</p>
         </div>
         <div className="arena-hero-panel ui-liquid-glass">
           <div className="arena-hero-stats ui-liquid-glass-segments">
@@ -43,14 +43,14 @@ export default function RecruitingPageView({
             <span><strong>{rankedCount}</strong>정규전</span>
             <span><strong>{friendlyCount}</strong>친선전</span>
           </div>
-          <div className="arena-hero-actions">
-            <Button as={Link} to="/app/create">
-              <PlusCircle size={18} /> 방 만들기
-            </Button>
-            <Button as={Link} to="/app/create?intent=record" variant="secondary">
-              <ClipboardCheck size={18} /> 기록하기
-            </Button>
-          </div>
+        </div>
+        <div className="ui-action-row ui-page-header__actions arena-hero-actions">
+          <Button as={Link} to="/app/create">
+            <PlusCircle className="ui-action-icon" size={18} /> 방 만들기
+          </Button>
+          <Button as={Link} to="/app/create?intent=record" variant="secondary">
+            <ClipboardCheck className="ui-action-icon" size={18} /> 기록하기
+          </Button>
         </div>
       </section>
 

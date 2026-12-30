@@ -283,7 +283,7 @@ html[data-theme="light"] .arena-room-party-group::after {
 }
 
 .arena-hero-copy {
-  align-self: end;
+  align-self: center;
   max-width: 690px;
 }
 

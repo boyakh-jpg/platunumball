@@ -17,7 +17,6 @@ export default function ProgressionChecklist({ user, matches }) {
       <Card className="section-card progression-card">
         <div className="section-title-row">
           <div>
-            <p className="eyebrow">Placement</p>
             <h2>배치 진행 중</h2>
           </div>
           <Badge tone="neutral">{getPlacementLabel(user.ratings)}</Badge>
@@ -59,7 +58,6 @@ export default function ProgressionChecklist({ user, matches }) {
     <Card className="section-card progression-card">
       <div className="section-title-row">
         <div>
-          <p className="eyebrow">Promotion</p>
           <h2>{nextTier ? `${nextTier.name} 승급 조건` : "최상위 티어"}</h2>
         </div>
         <Badge tone="gold">{currentTier.name}</Badge>

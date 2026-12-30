@@ -169,7 +169,6 @@ export default function SettingsPageView({ controller, auth }) {
             <legend className="section-title-row">
               <div>
                 <h2>계정 관리</h2>
-                <p className="eyebrow">ACCOUNT</p>
               </div>
             </legend>
             {canSwitchTestAccount ? (
@@ -203,7 +202,6 @@ export default function SettingsPageView({ controller, auth }) {
                   </p>
                 ) : null}
                 <div className="settings-auth-identities-copy">
-                  <p className="eyebrow">LOGIN CONNECTION</p>
                   <h3 id="settings-auth-identities-title">연결된 로그인</h3>
                   <p>같은 프로필로 사용할 로그인만 직접 연결하세요. 이메일이나 프로필 해시태그만으로 계정을 합치지 않습니다.</p>
                 </div>

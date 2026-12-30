@@ -52,7 +52,6 @@ function RecentRecordCard({ records, userId, teams, onOpenRecord, loading = fals
     <Card className="section-card profile-record-card">
       <div className="section-title-row">
         <div>
-          <p className="eyebrow">Record</p>
           <h2>최근 기록</h2>
         </div>
         <Button as={Link} variant="secondary" size="sm" to="/app/profile/records">기록 더보기</Button>
@@ -249,15 +248,13 @@ export default function Profile({ app }) {
           )}
         />
       )}
-      navigation={<MyNavigation />}
+      navigation={<MyNavigation><ProfileNavigation app={app} /></MyNavigation>}
     >
-      <ProfileNavigation app={app} />
       <div className="content-grid profile-overview-grid">
         <div className="page-stack profile-main-stack">
           <Card className="section-card profile-emblem-card">
             <div className="section-title-row">
               <div>
-                <p className="eyebrow">My Icon</p>
                 <h2>프로필 아이콘</h2>
               </div>
               <div className="profile-icon-card-tools">
@@ -304,7 +301,6 @@ export default function Profile({ app }) {
           <Card className="section-card rank-record-card">
             <div className="section-title-row">
               <div>
-                <p className="eyebrow">Match Summary</p>
                 <h2>프로필 통계</h2>
               </div>
               <Badge tone={matchCount ? "green" : "neutral"}>{matchSummary ? `${matchCount}경기` : `최근 ${matchCount}경기`}</Badge>

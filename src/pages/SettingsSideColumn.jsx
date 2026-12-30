@@ -115,7 +115,6 @@ export default function SettingsSideColumn({ controller, onOpenList, onOpenDetai
             <legend className="section-title-row">
               <div>
                 <h2>구장 등록요청</h2>
-                <p className="eyebrow">Court</p>
               </div>
             </legend>
             <div className="settings-fieldset-status-row">

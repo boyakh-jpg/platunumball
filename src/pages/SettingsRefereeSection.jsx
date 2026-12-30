@@ -37,7 +37,6 @@ export default function SettingsRefereeSection({ controller }) {
             <legend className="section-title-row">
               <div>
                 <h2>심판 등록요청</h2>
-                <p className="eyebrow">Referee</p>
               </div>
             </legend>
             <div className="referee-rulebook-panel compact ui-design-info-surface">

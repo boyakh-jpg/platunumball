@@ -21,7 +21,6 @@ export function CreateMatchPolicyReviewSection({ context }) {
           <legend className="section-title-row">
             <div>
               <h2>{isSoloRecord || isMatchRecordRoom ? "기록 메모" : "약속과 메모"}</h2>
-              <p className="eyebrow">{isSoloRecord || isMatchRecordRoom ? "Record Note" : "계약 조건"}</p>
             </div>
           </legend>
           {isStandardCreateWizard || isTournamentRoom ? (

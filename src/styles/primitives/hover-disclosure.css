@@ -116,7 +116,12 @@ button.ui-choice-tile,
 }
 .rank-home .home-rank-board-head .button,
 .provider-test,
-.create-submit-row .button:not(.button-secondary),
+.create-submit-row .button:not(.button-secondary) {
+  border-color: transparent;
+  background: var(--ui-button-bg-active);
+  color: var(--ui-button-color-active);
+  box-shadow: none;
+}
 .ui-segmented-control button.active,
 button.ui-choice-tile:is(.active, .selected),
 .team-picker.selected,
@@ -124,8 +129,8 @@ button.ui-choice-tile:is(.active, .selected),
 .report-player-picker button.selected,
 .settings-page .section-card button.active:not(.favorite-toggle-button) {
   border-color: transparent;
-  background: var(--ui-button-bg-active);
-  color: var(--ui-button-color-active);
+  background: var(--ui-selection-bg);
+  color: var(--ui-selection-ink);
   box-shadow: none;
 }
 .rank-home .home-rank-board-head .button:hover,

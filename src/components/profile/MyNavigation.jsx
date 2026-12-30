@@ -3,7 +3,7 @@ import Button from "../common/Button.jsx";
 import { getActiveMyNavigationPath, MY_NAVIGATION_ITEMS } from "../../lib/appNavigation.js";
 import { getReceiptLocale, RECEIPT_SHELL_COPY } from "../../lib/receiptLocale.js";
 
-export default function MyNavigation() {
+export default function MyNavigation({ children }) {
   const location = useLocation();
   const activePath = getActiveMyNavigationPath(location.pathname);
   const shellCopy = RECEIPT_SHELL_COPY[getReceiptLocale(location)];
@@ -20,6 +20,7 @@ export default function MyNavigation() {
           </Button>
         );
       })}
+      {children}
     </nav>
   );
 }

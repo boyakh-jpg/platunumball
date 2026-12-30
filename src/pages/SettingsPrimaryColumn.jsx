@@ -82,7 +82,6 @@ export default function SettingsPrimaryColumn({ controller }) {
             <legend className="section-title-row">
               <div>
                 <h2>세부 설정</h2>
-                <p className="eyebrow">Setting pages</p>
               </div>
             </legend>
             <div className="settings-nav-grid">
@@ -131,7 +130,6 @@ export default function SettingsPrimaryColumn({ controller }) {
             <legend className="section-title-row">
               <div>
                 <h2>즐겨찾기 설정</h2>
-                <p className="eyebrow">Favorites</p>
               </div>
             </legend>
             <SearchPicker
@@ -214,7 +212,6 @@ export default function SettingsPrimaryColumn({ controller }) {
             <legend className="section-title-row">
               <div>
                 <h2>디스코드 알림</h2>
-                <p className="eyebrow">Discord</p>
               </div>
             </legend>
             <div className="settings-fieldset-status-row">
@@ -306,7 +303,6 @@ export default function SettingsPrimaryColumn({ controller }) {
             <legend className="section-title-row">
               <div>
                 <h2>표시 설정</h2>
-                <p className="eyebrow">Display</p>
               </div>
             </legend>
 

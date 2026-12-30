@@ -14,8 +14,8 @@
 .arena-filter-bar .arena-start-date-filter button.sat.active,
 .arena-filter-bar .arena-start-date-filter button.sun.active {
   border-color: transparent;
-  background: transparent;
-  color: var(--accent-text);
+  background: var(--ui-selection-bg);
+  color: var(--ui-selection-ink);
   font-weight: var(--font-weight-title);
 }
 

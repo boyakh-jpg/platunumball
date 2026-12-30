@@ -58,8 +58,111 @@ html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
   --hero-copy-color: var(--text);
   --hero-title-shadow: none;
   --hero-copy-shadow: none;
-  --ui-page-hero-image: var(--bg-home-court);
-  --ui-page-hero-position: center 46%;
+  --ui-hero-backdrop: none;
+  --ui-hero-base: var(--ui-box-bg);
+}
+
+.home-court-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--rb-text);
+  --shot-duration: 14s;
+}
+
+.home-court-art svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  width: min(55%, 388px);
+  mask-image: linear-gradient(to bottom, currentColor 69%, transparent 100%);
+}
+
+.home-court-shot {
+  transform: translate(162px, 65px);
+}
+
+.home-court-spin {
+  transform: rotate(-28deg);
+}
+
+.home-court-net {
+  transform-origin: 341px 113px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-court-shot {
+    animation: home-court-shot var(--shot-duration) linear infinite;
+  }
+
+  .home-court-spin {
+    animation: home-court-spin var(--shot-duration) linear infinite;
+  }
+
+  .home-court-net {
+    animation: home-court-swish var(--shot-duration) ease-in-out infinite;
+  }
+
+  .home-court-print {
+    animation: home-court-print var(--shot-duration) ease-in-out infinite alternate;
+  }
+}
+
+/* Start on the rising part of the arc. The ball clears the front rim at 56%. */
+@keyframes home-court-shot {
+  0%, 100% { transform: translate(162px, 65px) scale(1); }
+  10% { transform: translate(197px, 55px) scale(.98); }
+  20% { transform: translate(232px, 53px) scale(.96); }
+  30% { transform: translate(267px, 59px) scale(.94); }
+  40% { transform: translate(299px, 74px) scale(.92); }
+  50% { transform: translate(327px, 99px) scale(.9); }
+  56% { transform: translate(340px, 121px) scale(.88); }
+  62% { transform: translate(350px, 150px) scale(.87); }
+  68% { transform: translate(358px, 188px) scale(.86); }
+  74% { transform: translate(364px, 234px) scale(.85); }
+  76% { transform: translate(366px, 251px) scale(.85); }
+  77% { transform: translate(50px, 165px) scale(1.06); }
+  84% { transform: translate(91px, 116px) scale(1.04); }
+  92% { transform: translate(130px, 82px) scale(1.02); }
+  0%, 66%, 88%, 100% { opacity: 1; }
+  74%, 77% { opacity: 0; }
+}
+
+@keyframes home-court-spin {
+  from { transform: rotate(-28deg); }
+  to { transform: rotate(-388deg); }
+}
+
+@keyframes home-court-swish {
+  0%, 56%, 90%, 100% { transform: none; }
+  67% { transform: skewX(8deg) scale(1.12, 1.16); }
+  74% { transform: skewX(-5deg) scale(.94, .97); }
+  82% { transform: skewX(2deg) scale(1.02, 1.04); }
+}
+
+@keyframes home-court-print {
+  to { transform: translate(-15px, 7px); }
+}
+
+@container (max-width: 720px) {
+  .home-court-art {
+    justify-self: stretch;
+    width: 100%;
+    position: relative;
+    z-index: auto;
+    height: clamp(106px, 41cqi, 146px);
+    margin-block-start: calc(-1 * var(--ui-page-hero-padding));
+    margin-inline: 0;
+  }
+
+  .home-court-art svg {
+    width: min(100%, 370px);
+    inset-inline-end: 50%;
+    transform: translateX(50%);
+    mask-image: linear-gradient(to bottom, currentColor 56%, transparent 84%);
+  }
 }
 
 .rank-home .rank-summary-grid,
@@ -237,9 +340,10 @@ html[data-theme="light"] .rank-home .rank-summary-grid {
     background: transparent;
   }
 
-  .rank-home .rank-summary-grid .home-rank-board-head,
-  html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
-    --ui-page-hero-image: var(--bg-home-court);
-    --ui-page-hero-position: center 46%;
+}
+
+@media (max-width: 379px) {
+  .home-start-actions {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

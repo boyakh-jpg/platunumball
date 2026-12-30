@@ -24,40 +24,39 @@ html[data-theme] .ui-design-app .ui-design-borderless-list > :not(.match-receipt
 html[data-theme]
   .ui-design-app
   .section-card.ui-design-category-surface:not(.match-receipt-card):not(.settings-fieldset-card):not(.workflow-fieldset) {
-  border-width: var(--ui-stroke-width) 0 0;
-  border-style: solid;
-  border-color: var(--rb-line) transparent transparent;
-  border-radius: 0;
-  padding: var(--ui-card-padding, var(--card-padding)) 0 0;
-  background: transparent;
+  border: 0;
+  border-radius: var(--ui-card-radius);
+  padding: var(--ui-card-padding, var(--section-padding));
+  background: var(--ui-box-bg);
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
 html[data-theme] .ui-design-app fieldset.workflow-fieldset {
-  --workflow-fieldset-padding: var(--card-padding);
+  --workflow-fieldset-padding: var(--section-padding);
   position: relative;
   display: grid;
   min-inline-size: 0;
   gap: var(--space-6);
   margin: 0;
-  padding: var(--space-4) var(--workflow-fieldset-padding) var(--workflow-fieldset-padding);
+  padding: var(--workflow-fieldset-padding);
   border: var(--ui-stroke-width) solid var(--ui-fieldset-border);
   border-radius: var(--ui-fieldset-radius);
-  background: transparent;
+  background: var(--ui-box-bg);
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
 html[data-theme] .ui-design-app fieldset.workflow-fieldset > legend.section-title-row:first-child {
+  float: inline-start;
   display: block;
-  inline-size: auto;
-  max-inline-size: calc(100% - var(--space-4));
+  inline-size: 100%;
   min-inline-size: 0;
   margin: 0;
-  padding-inline: var(--space-2);
+  padding: 0 0 var(--space-6);
+  border-bottom: var(--ui-stroke-width) solid var(--rb-line);
 }
 
 html[data-theme] .ui-design-app :is(
@@ -87,7 +86,7 @@ html[data-theme] .ui-design-app :is(
   fieldset.settings-fieldset-card,
   fieldset.workflow-fieldset
 ) > legend.section-title-row:first-child .eyebrow {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-inline-size: 0;
   color: var(--ui-fieldset-legend-support-color);
   font-weight: var(--font-weight-support);
@@ -103,6 +102,25 @@ html[data-theme] .ui-design-app .workflow-fieldset-status-row {
 }
 
 @media (max-width: 720px) {
+  html[data-theme] .ui-design-app :is(
+    fieldset.settings-fieldset-card,
+    fieldset.workflow-fieldset
+  ) > legend.section-title-row:first-child > :first-child {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .section-title-row > :only-child,
+  .workflow-fieldset-status-row > :only-child {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  html[data-theme] .app-main .ui-button-block,
+  .form-grid > .ui-button {
+    justify-self: center;
+  }
+
   html[data-theme] .ui-design-app fieldset.workflow-fieldset {
     gap: var(--space-5);
   }
@@ -154,9 +172,9 @@ html[data-theme] .ui-design-app :is(
   .ui-design-choice-list > [aria-selected="true"]
 ) {
   border-color: transparent;
-  background: transparent;
-  color: var(--accent-text);
-  box-shadow: none;
+  background: var(--ui-selectable-selected-bg);
+  color: var(--ui-selectable-selected-color);
+  box-shadow: inset var(--ui-status-rail-width) 0 var(--ui-selection);
   transform: none;
 }
 
@@ -195,37 +213,37 @@ html[data-theme] .app-main .ui-button-block:not(.provider-button):not(.match-rec
   }
 }
 
-.app-main .page-header {
+.app-main .page-header,
+.app-main .team-hub-hero,
+.app-main .arena-recruit-hero {
   --ui-hero-backdrop: none;
-  --ui-hero-base: var(--rb-bg);
+  --ui-hero-base: var(--ui-box-bg);
   --ui-image-hero-title-color: var(--text);
   --ui-image-hero-copy-color: var(--muted);
   --ui-image-hero-title-shadow: none;
   --ui-image-hero-copy-shadow: none;
   --hero-title-size: var(--masthead-title-size);
-  --ui-page-hero-image: var(--page-hero-bg, var(--bg-court));
-  --ui-page-hero-position: var(--page-hero-bg-position, var(--hero-bg-position-court));
+}
+.app-main .page-header {
+  --ui-hero-inline-padding: var(--ui-masthead-inset);
   min-height: var(--ui-page-hero-min-height);
-  padding: var(--ui-page-hero-padding) var(--ui-hero-inline-padding, 0);
+  padding: var(--ui-page-hero-padding) var(--ui-hero-inline-padding);
   box-shadow: var(--ui-page-hero-shadow);
   border: var(--ui-hero-border-width) solid var(--ui-hero-border);
-  border-radius: 0;
+  border-radius: var(--ui-card-radius);
 }
 
-.page-header::before {
+.page-header h1::before,
+.team-hub-hero h1::before,
+.arena-hero-copy h1::before {
   content: "";
-  position: absolute;
-  inset: 0 0 0 var(--masthead-art-start);
-  background: var(--ui-hero-art);
-  clip-path: ellipse(100% 154% at 100% 50%);
-  pointer-events: none;
-}
-
-@container (max-width: 720px) {
-  .page-header {
-    --masthead-art-start: 60%;
-    --ui-hero-inline-padding: var(--app-main-pad-x, var(--page-gutter));
-  }
+  display: inline-block;
+  vertical-align: -0.03em;
+  inline-size: 0.55em;
+  block-size: 0.9em;
+  margin-inline-end: 0.28em;
+  background: var(--ui-selection);
+  clip-path: polygon(35% 0, 65% 0, 30% 100%, 0 100%, 35% 0, 76% 0, 100% 0, 65% 100%, 41% 100%, 76% 0);
 }
 
 html[data-theme] .app-main .page-header :is(p, small):not(.eyebrow) {
@@ -241,31 +259,35 @@ html[data-theme] .app-main .page-header .ui-page-hero__copy > .ui-button {
 }
 
 .ui-page-header__actions {
+  --action-justify: flex-end;
+  align-self: center;
   max-width: 100%;
   margin-inline-start: auto;
-  justify-content: flex-end;
+}
+
+.ui-page-hero:where(:has(.ui-page-header__actions)) {
+  --hero-copy-align: start;
+  --hero-copy-margin: 0;
 }
 
 html[data-theme] .app-main .team-hub-hero {
-  --ui-page-hero-image: var(--bg-ball);
-  --ui-page-hero-position: var(--hero-bg-position-ball);
   min-height: var(--ui-page-hero-min-height);
-  padding: var(--ui-page-hero-padding);
+  padding: var(--ui-page-hero-padding) var(--ui-masthead-inset);
 }
 
 html[data-theme] .app-main :is(.home-hero-board) {
-  --ui-liquid-glass-surface-bg: var(--ui-hero-information-surface-bg);
+  --ui-liquid-glass-surface-bg: var(--surface);
   border-color: transparent;
-  background: var(--ui-hero-information-surface-bg);
+  background: var(--ui-box-bg);
   box-shadow: none;
 }
 
 html[data-theme] .app-main .team-hub-board {
-  --ui-liquid-glass-surface-bg: var(--ui-hero-information-surface-bg);
+  --ui-liquid-glass-surface-bg: var(--ui-box-bg);
   border-block: var(--ui-divider-width) solid var(--ui-divider-color);
   border-inline: 0;
   border-radius: 0;
-  background: var(--ui-hero-information-surface-bg);
+  background: var(--ui-liquid-glass-surface-bg);
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -367,10 +389,6 @@ html[data-theme] .app-main .tournament-hero {
   --ui-page-hero-position: var(--hero-bg-position-ball);
 }
 
-html[data-theme] .app-main .arena-recruit-hero {
-  --ui-page-hero-image: var(--bg-recruiting, var(--bg-ball));
-  --ui-page-hero-position: var(--hero-bg-position-ball);
-}
 
 html[data-theme] .app-main .landing-hero {
   --ui-page-hero-image: var(--bg-action);
@@ -448,9 +466,7 @@ html[data-theme] .auth-shell {
     max(16px, env(safe-area-inset-right))
     max(16px, env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
-  background:
-    var(--bg-court) center / cover no-repeat,
-    var(--rb-bg);
+  background: var(--rb-bg);
 }
 
 html[data-theme] .auth-card {
@@ -705,7 +721,6 @@ html[data-theme] .ui-design-host .ui-design-list > * {
 
   html[data-theme] .app-main .team-hub-hero {
     min-height: var(--ui-page-hero-min-height-mobile);
-    padding: var(--ui-page-hero-padding);
   }
 
   html[data-theme] .ui-design-host .ui-design-hero {

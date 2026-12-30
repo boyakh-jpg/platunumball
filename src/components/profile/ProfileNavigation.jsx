@@ -12,12 +12,10 @@ export default function ProfileNavigation({ app, guestPreview = false }) {
     if (!guestPreview) loadAdminContext?.();
   }, [guestPreview, loadAdminContext]);
   const items = getProfileNavigationItems({ adminLevel: app.adminContext?.level, guestPreview });
-  return (
-    <nav className="ui-action-row profile-navigation" aria-label={shellCopy.profileNavigation}>
-      {items.map((item) => {
-        const Icon = item.icon;
-        return <Button key={item.to} as={Link} to={item.to} variant="secondary"><Icon size={18} aria-hidden="true" />{shellCopy[item.labelKey]}</Button>;
-      })}
-    </nav>
-  );
+  const links = items.map((item) => {
+    const Icon = item.icon;
+    return <Button key={item.to} as={Link} to={item.to} variant="secondary"><Icon size={18} aria-hidden="true" />{shellCopy[item.labelKey]}</Button>;
+  });
+  if (!guestPreview) return links;
+  return <nav className="ui-action-row profile-navigation" aria-label={shellCopy.profileNavigation}>{links}</nav>;
 }

@@ -54,8 +54,8 @@ return (
       className="om-match-page"
       hero={<PageHeader title="일정" actions={
           <>
-            <Button as={Link} to="/app/create"><PlusCircle size={18} /> 방 만들기</Button>
-            <Button as={Link} to="/app/create?intent=record" variant="secondary"><ClipboardCheck size={18} /> 기록하기</Button>
+            <Button as={Link} to="/app/create"><PlusCircle className="ui-action-icon" size={18} /> 방 만들기</Button>
+            <Button as={Link} to="/app/create?intent=record" variant="secondary"><ClipboardCheck className="ui-action-icon" size={18} /> 기록하기</Button>
           </>
       } />}
     >
@@ -145,7 +145,6 @@ return (
             <fieldset className="om-calendar-summary">
               <legend className="om-calendar-heading">
                 <strong>내 경기 일정</strong>
-                <span className="eyebrow">SCHEDULE</span>
               </legend>
               <section className="om-calendar-filter-bar" aria-label="경기 필터">
                 <div className="om-calendar-filter-row">
@@ -233,7 +232,6 @@ return (
         {panelMode === "tournament" ? <section className="om-tournament-panel" aria-label="비공개 대회">
         <div className="section-title-row om-list-head">
           <div>
-            <span className="eyebrow">PRIVATE EVENT</span>
             <h2>비공개 대회</h2>
           </div>
           <div className="om-tournament-head-actions">
@@ -376,7 +374,6 @@ return (
       {isCalendarPanel ? <section className="om-match-list" aria-label="경기 목록">
         <div className="section-title-row om-list-head">
           <div>
-            <span className="eyebrow">{selectedView.code}</span>
             <h2>{dateFilter ? `${scheduleTitle} · ${formatDateLabel(dateFilter)}` : scheduleTitle}</h2>
           </div>
           <div className="ui-action-row">

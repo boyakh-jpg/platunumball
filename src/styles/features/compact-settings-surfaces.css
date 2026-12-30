@@ -366,28 +366,29 @@ html[data-theme="light"] .rank-mode-pill {
 }
 
 .settings-page fieldset.settings-fieldset-card {
-  --settings-card-padding: var(--card-padding);
+  --settings-card-padding: var(--section-padding);
 
   position: relative;
   min-inline-size: 0;
   gap: var(--space-6);
   margin: 0;
-  padding: var(--space-4) var(--settings-card-padding) var(--settings-card-padding);
+  padding: var(--settings-card-padding);
   border-width: var(--ui-stroke-width);
   border-style: solid;
   border-color: var(--ui-fieldset-border);
   border-radius: var(--ui-fieldset-radius);
-  background: transparent;
+  background: var(--ui-box-bg);
   box-shadow: none;
 }
 
 .settings-page fieldset.settings-fieldset-card > legend.section-title-row:first-child {
+  float: inline-start;
   display: block;
-  width: auto;
-  max-width: calc(100% - var(--space-4));
+  width: 100%;
   min-width: 0;
   margin: 0;
-  padding-inline: var(--space-2);
+  padding: 0 0 var(--space-6);
+  border-bottom: var(--ui-stroke-width) solid var(--rb-line);
 }
 
 .settings-page .settings-fieldset-status-row {
@@ -549,9 +550,6 @@ html[data-theme="light"] .referee-hover-tier > span {
   background-image: none;
 }
 
-html[data-theme="light"] .settings-page fieldset.settings-fieldset-card {
-  background: transparent;
-}
 
 @media (max-width: 720px) {
   .settings-page fieldset.settings-fieldset-card {

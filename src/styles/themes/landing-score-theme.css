@@ -216,11 +216,6 @@
     min-height: 100vh;
     padding: 22px 16px 28px;
   }
-
-  .page-header {
-    align-items: stretch;
-    flex-direction: column;
-  }
 }
 
 @media (max-width: 640px) {
@@ -279,8 +274,20 @@
     grid-column: 2 / -1;
   }
 
+  .ranking-row {
+    row-gap: var(--space-1);
+    column-gap: var(--space-4);
+    padding-inline: 0;
+  }
+
+  .ranking-row > :is(.rank, .ranking-name) {
+    grid-row: span 2;
+  }
+
   .ranking-score {
-    min-width: 42px;
+    grid-column: -2;
+    min-width: 0;
+    font-variant-numeric: tabular-nums;
   }
 }
 

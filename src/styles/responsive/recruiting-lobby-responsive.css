@@ -51,11 +51,11 @@
 }
 /* 2026-07-14 compact queue and room content without changing shell or slot sizing. */
 .arena-queue-controls {
-  gap: var(--ui-control-group-gap);
+  gap: var(--ui-action-gap);
   padding: var(--space-2) 0;
 }
 .arena-queue-controls > .arena-filter-bar {
-  gap: var(--ui-control-group-gap);
+  gap: var(--ui-action-gap);
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -76,7 +76,8 @@ html[data-theme="light"] .arena-filter-bar .arena-start-date-filter {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "region-sido region-district"
-      "queue mode"
+      "queue queue"
+      "mode mode"
       "date date";
     align-items: center;
   }
@@ -99,6 +100,7 @@ html[data-theme="light"] .arena-filter-bar .arena-start-date-filter {
 
   .arena-filter-bar .arena-queue-filter {
     grid-area: queue;
+    justify-content: safe center;
   }
 
   .arena-filter-bar .arena-mode-filter {

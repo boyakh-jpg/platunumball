@@ -1,5 +1,5 @@
 .match-list-card {
-  --ui-card-padding: 0;
+  --ui-card-padding: var(--space-2) var(--space-6) var(--space-2) var(--space-2);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr) minmax(92px, 116px);
@@ -12,25 +12,12 @@
   overflow: hidden;
 }
 
-.match-list-card::before {
-  position: absolute;
-  inset: var(--ui-status-rail-inset) auto var(--ui-status-rail-inset) 0;
-  width: var(--ui-status-rail-width);
-  border-radius: var(--ui-status-rail-radius);
-  background: var(--rb-orange);
-  content: "";
-}
-
-.match-list-card[data-status-tone="blue"]::before {
-  background: var(--rb-blue);
-}
-
-.match-list-card[data-status-tone="neutral"]::before {
-  background: var(--rb-soft);
-}
-
 .match-list-card[data-clickable="true"] {
   cursor: pointer;
+}
+
+.match-list-card[data-clickable="true"]:is(:hover, :focus-within) {
+  --ui-match-surface-bg: var(--ui-selection-soft);
 }
 
 .match-list-card__main {
@@ -39,7 +26,7 @@
   align-content: center;
   gap: var(--space-2);
   min-width: 0;
-  padding: var(--space-5) var(--space-7) var(--space-5) var(--space-8);
+  padding: var(--space-4) var(--space-6);
 }
 
 .match-list-card__badges {
@@ -218,7 +205,7 @@
   --ui-card-action-align: center;
   --ui-card-action-min-height: var(--ui-button-touch-height);
   --ui-card-action-height: var(--ui-button-touch-height);
-  margin-block: var(--space-3);
+  margin-block: var(--space-1);
   width: 100%;
   min-width: 0;
   font-weight: var(--font-weight-control);
@@ -241,7 +228,6 @@
 
 @container (max-width: 760px) {
   .match-list-card {
-    --ui-card-padding: 0;
     grid-template-columns: minmax(0, 1fr) minmax(80px, 5.5rem);
     grid-template-areas:
       "main main"
@@ -251,7 +237,7 @@
 
   .match-list-card__main {
     gap: var(--space-2);
-    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-6);
+    padding: var(--space-3) var(--space-4) var(--space-1);
   }
 
   .match-list-card__title {

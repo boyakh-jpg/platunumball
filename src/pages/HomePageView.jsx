@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ArrowRight, ArrowUpRight, Bell, BookOpenCheck, CalendarDays, FlaskConical, MessageSquareText, Trophy, UsersRound } from "lucide-react";
 import Badge from "../components/common/Badge.jsx";
 import Button from "../components/common/Button.jsx";
@@ -44,6 +44,107 @@ function renderGuestSearchItem(item) {
   );
 }
 
+// Project alternating rings of knots so the net wraps around the ball.
+const netRings = [
+  [341, 113, 70, 11], [343, 132, 60, 10], [347, 152, 47, 8],
+  [350, 173, 39, 7], [352, 194, 35, 6], [353, 213, 36, 6],
+];
+
+function projectNet() {
+  const layers = { front: [], back: [] };
+  const step = Math.PI / 12;
+  for (let i = 0; i < 24; i += 2) {
+    for (const direction of [-1, 1]) {
+      let last;
+      netRings.forEach(([x, y, width, depth], row) => {
+        const angle = (i + row * direction) * step;
+        const knot = `${(x + width * Math.cos(angle)).toFixed(1)} ${(y + depth * Math.sin(angle)).toFixed(1)}`;
+        if (last) {
+          const near = Math.sin(angle - direction * step / 2) > 0;
+          layers[near ? "front" : "back"].push(`M${last}L${knot}`);
+        }
+        last = knot;
+      });
+    }
+  }
+  return { front: layers.front.join(""), back: layers.back.join("") };
+}
+
+const net = projectNet();
+
+function HomeCourtArt() {
+  const id = useId();
+  const dots = `url(#${id}-dots)`;
+  const board = "M272 10 501 -60V141L272 101Z";
+  return (
+    <div className="home-court-art" aria-hidden="true">
+      <svg viewBox="0 0 480 234" fill="none" focusable="false">
+        <defs>
+          <pattern id={`${id}-dots`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+            <circle cx="2.5" cy="2.5" r="1.35" fill="currentColor" />
+          </pattern>
+          <pattern id={`${id}-leather`} width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M1 1h.1M3 3h.1" stroke="var(--ui-action-ink)" strokeWidth="1.3" strokeLinecap="round" />
+          </pattern>
+          <clipPath id={`${id}-ball`}><circle r="44" /></clipPath>
+        </defs>
+
+        <g className="home-court-print">
+          <path d="M28 202 376 -21h78L106 202Z" fill={dots} opacity=".13" />
+          <path d="M6 159 231 11 77 135ZM145 144 403 -16 298 61Z" fill="currentColor" opacity=".08" />
+          <path d="M41 151 245 18M149 162 396 6" stroke="currentColor" opacity=".24" />
+          <path d="M39 138Q167 -14 314 84" stroke="var(--ui-selection)" strokeDasharray="2 7" strokeWidth="2" />
+        </g>
+
+        <g strokeLinejoin="round">
+          <path d="m378 58 134 27v27L378 81Z" fill="currentColor" opacity=".15" />
+          <path d="M266 15 272 10v91l229 40v8l-235-42Z" fill="currentColor" opacity=".32" />
+          <path d={board} fill="var(--ui-box-bg)" stroke="currentColor" strokeWidth="5" />
+          <path d={board} fill={dots} opacity=".18" />
+          <path d="M282 18 494 -42v171L282 94Z" stroke="currentColor" strokeWidth="1.5" opacity=".55" />
+          <path d="m298 95 64-104 26-7-70 114Zm31 4 74-120 8-2-75 123Z" fill="currentColor" opacity=".085" />
+          <path d="M336 92V38l91-11v75Z" stroke="currentColor" strokeWidth="5" />
+          <path d="m266 101 235 41v9l-235-42Z" fill="var(--ui-selection)" />
+          <path d="m363 109 3-22 39 4-4 24Z" fill="var(--ui-action-ink)" stroke="var(--ui-selection)" strokeWidth="3" />
+          <path d="M365 99l-20 8 49 8 7-13Z" fill="var(--ui-selection)" />
+          <path d="M373 94h.1m24 3h.1" stroke="var(--rb-cream)" strokeWidth="4" strokeLinecap="round" />
+        </g>
+
+        <g stroke="currentColor" className="home-court-net">
+          <path d={net.back} strokeWidth="1.6" opacity=".35" />
+        </g>
+        <ellipse cx="341" cy="113" rx="70" ry="11" stroke="var(--ui-action-ink)" strokeWidth="9" />
+        <ellipse cx="341" cy="113" rx="70" ry="11" stroke="var(--rb-orange)" strokeWidth="6" />
+
+        <g className="home-court-shot">
+          <circle r="45" fill="var(--action-primary-bg)" stroke="var(--ui-action-ink)" strokeWidth="3" />
+          <g clipPath={`url(#${id}-ball)`}>
+            <path d="M-45-12Q3-62 33-30Q48 32-41 32L-49 8Z" fill="var(--rb-orange-2)" />
+            <path d="M-50 3C-13 32 32 2 30-42L55-20V53H-42Z" fill="var(--rb-orange)" />
+            <path d="M-45 0C-30 43 34 20 42-19L51 45H-46Z" fill="var(--ui-action-ink)" opacity=".33" />
+            <path d="M-48-25C-44 25 23 43 47-27V46H-48Z" fill={dots} color="var(--ui-action-ink)" opacity=".9" />
+            <circle r="44" fill={`url(#${id}-leather)`} opacity=".32" />
+            <g className="home-court-spin" stroke="var(--ui-action-ink)" strokeWidth="3.1">
+              <path d="M-8-46C10-23 11 16-8 46M-46-5Q-5-23 46-4" />
+              <path d="M-36-29C-6-34-11 30-33 32M27-37C10-25 13 22 37 28" />
+            </g>
+            <path d="M-37-12Q-27-37 0-39Q-27-31-37-12" fill="var(--rb-cream)" />
+            <path d="M6 41Q32 35 41 9" stroke="var(--action-primary-bg)" strokeWidth="2" />
+          </g>
+        </g>
+
+        <g className="home-court-net" stroke="currentColor" strokeLinejoin="round">
+          <path d={net.front} stroke="var(--ui-box-bg)" strokeWidth="4" opacity=".6" />
+          <path d={net.front} strokeWidth="2.25" />
+        </g>
+        <path d="M271 113a70 11 0 0 0 140 0" stroke="var(--ui-action-ink)" strokeWidth="10" />
+        <path d="M271 113a70 11 0 0 0 140 0" stroke="var(--rb-orange)" strokeWidth="7" />
+        <path d="M272 111a69 11 0 0 0 138 0" stroke="var(--action-primary-bg)" strokeWidth="2" />
+      </svg>
+    </div>
+  );
+}
+
 function GuestHomePage() {
   const [query, setQuery] = useState("");
   return (
@@ -56,6 +157,7 @@ function GuestHomePage() {
       <div className="page-stack home-left-rail">
         <section className="rank-summary-grid">
           <div className="home-rank-board-head ui-page-hero ui-design-app-hero">
+            <HomeCourtArt />
             <div className="rank-hero-top ui-page-hero__copy"><div><h1>오늘 농구를 시작하세요</h1><p>경기를 찾고, 함께 뛰고, 내 기록을 쌓으세요.</p></div></div>
             <aside className="home-hero-board ui-liquid-glass" aria-label="공개 코트 요약">
               <Link className="home-hero-next" to="/app/recruiting"><span><CalendarDays size={16} /> 경기 찾기</span><strong>공개 매칭 둘러보기</strong><em>시간과 구장이 맞는 경기를 찾아보세요.</em><ArrowUpRight size={18} aria-hidden="true" /></Link>
@@ -136,6 +238,7 @@ export default function HomePageView({
       <div className="page-stack home-left-rail">
         <section className="rank-summary-grid">
           <div className="home-rank-board-head ui-page-hero ui-design-app-hero">
+            <HomeCourtArt />
             <div className="rank-hero-top ui-page-hero__copy">
               <div>
                 <h1>{user.name}님의 코트</h1>

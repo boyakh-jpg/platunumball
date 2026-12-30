@@ -130,7 +130,6 @@ export default function ProfileRecords({ app }) {
       <Card className="section-card">
         <div className="section-title-row">
           <div>
-            <p className="eyebrow">History</p>
             <h2>최근 6개월 경기 기록</h2>
           </div>
         </div>
@@ -188,7 +187,6 @@ export default function ProfileRecords({ app }) {
         <Card className="section-card">
           <div className="section-title-row">
             <div>
-              <p className="eyebrow">Archive</p>
               <h2>6개월 초과 · 최근 5년</h2>
             </div>
             <Badge tone="neutral">목록 {visibleArchivedRecords.length}경기</Badge>

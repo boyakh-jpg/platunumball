@@ -168,13 +168,13 @@ const legacyStyleSources = [
   readCssTree("src/styles/recruiting-arena.css"),
 ].join("\n");
 
-test("앱은 분류 박스 없는 표준 디자인을 사용하고 비교 데모만 두 CSS를 전환한다", () => {
+test("앱은 공용 섹션 표면을 사용하고 비교 데모만 두 CSS를 전환한다", () => {
   const designLeaks = styleFiles
     .filter((file) => file !== "src/styles/tokens.css")
     .filter((file) => !file.endsWith("design-classic.css") && !file.endsWith("design-editorial.css"))
     .filter((file) => !/\/themes\/design-(?:classic|editorial)-/.test(file))
     .filter((file) => /\[data-design=/.test(read(file)));
-  const editorialAppStyles = editorialDesignStyles.split("/* Full application contract.")[1] ?? "";
+  const editorialAppStyles = editorialApplicationStyles;
 
   assert.match(globalStyleManifest, /@import "\.\/design-classic\.css";\s*@import "\.\/design-editorial\.css";/);
   assert.match(classicDesignStyles, /\[data-design="classic"\] \.ui-design-page/);
@@ -239,17 +239,17 @@ test("앱은 분류 박스 없는 표준 디자인을 사용하고 비교 데모
     assert.doesNotMatch(source, /BOXTIER_LETTER_DARK_URL|BOXTIER_LETTER_LIGHT_URL|brand-letter-fallback/);
   }
   assert.doesNotMatch(pageSources.home, /STANDARD_HOME_LAYOUT|ui-design-home-page|ui-design-main-hero/);
-  assert.match(
+  assert.doesNotMatch(
     editorialAppStyles,
-    /\.ui-design-category-surface\.ui-design-surface:not\(\.settings-fieldset-card\):not\(\.workflow-fieldset\)\s*\{[\s\S]*?border-width:\s*var\(--ui-stroke-width\) 0 0;[\s\S]*?background:\s*transparent;[\s\S]*?box-shadow:\s*none;/,
+    /\.ui-design-category-surface\.ui-design-surface[^{]*\{[^}]*border-width:\s*var\(--ui-stroke-width\) 0 0;/,
   );
   assert.match(editorialAppStyles, /\.ui-design-surface:not\(\.settings-fieldset-card\):not\(\.workflow-fieldset\)\s*\{[\s\S]*?border-width:\s*var\(--ui-card-border-width\);/);
   assert.match(tokenStyles, /\[data-design="editorial"\] \.ui-design-app\s*\{[\s\S]*?--ui-card-border-width:\s*0px;[\s\S]*?--ui-button-border-width:\s*0px;[\s\S]*?--ui-control-group-border-width:\s*0px;[\s\S]*?--ui-room-modal-border-width:\s*0px;[\s\S]*?--ui-room-panel-border-width:\s*0px;[\s\S]*?--ui-hero-border-width:\s*0px;[\s\S]*?\}/);
-  assert.match(editorialAppStyles, /--ui-design-section-rule-space:\s*calc\(var\(--card-padding\) \* 2\);/);
-  assert.match(editorialAppStyles, /--ui-design-soft-surface-bg:\s*color-mix\(in srgb,\s*var\(--rb-bg-2\) 86%,\s*var\(--rb-bg\)\);/);
+  assert.doesNotMatch(editorialAppStyles, /--ui-design-section-rule-space/);
+  assert.match(editorialAppStyles, /--ui-design-soft-surface-bg:\s*var\(--ui-box-bg\);/);
   assert.match(editorialAppStyles, /\.ui-design-info-surface:not\(\.settings-fieldset-card\):not\(\.workflow-fieldset\),[\s\S]*?html\[data-theme\][\s\S]*?\.ui-design-borderless-list > \*\s*\{[\s\S]*?border-width:\s*var\(--ui-design-surface-border-width\);[\s\S]*?border-radius:\s*var\(--ui-card-radius\);[\s\S]*?background-color:\s*var\(--ui-design-soft-surface-bg\);/);
   assert.match(editorialAppStyles, /\.ui-design-info-surface\.ui-design-info-accent\s*\{[\s\S]*?border-inline-start:\s*4px solid var\(--ui-info-accent, transparent\);/);
-  assert.match(editorialAppStyles, /\.ui-design-record-surface\.ui-design-info-surface\s*\{[\s\S]*?border:\s*0;[\s\S]*?border-radius:\s*0;[\s\S]*?background:\s*transparent;[\s\S]*?box-shadow:\s*none;/);
+  assert.match(editorialAppStyles, /\.ui-design-record-surface\.ui-design-info-surface\s*\{[\s\S]*?border:\s*0;[\s\S]*?border-radius:\s*var\(--ui-data-cell-radius\);[\s\S]*?background:\s*var\(--ui-result-surface-bg, transparent\);[\s\S]*?box-shadow:\s*none;/);
   assert.match(editorialAppStyles, /html\[data-theme\][\s\S]*?\.ui-design-soft-surface\s*\{[\s\S]*?border-width:\s*var\(--ui-card-border-width\);[\s\S]*?background:\s*var\(--ui-design-soft-surface-bg\);/);
   assert.match(editorialAppStyles, /\.ui-design-borderless-surface,[\s\S]*?\.ui-design-borderless-list > \*\s*\{[\s\S]*?border-width:\s*var\(--ui-design-surface-border-width\);/);
   assert.match(editorialAppStyles, /\.ui-design-choice-list > \*\s*\{[\s\S]*?border-width:\s*var\(--ui-button-border-width\);[\s\S]*?background:\s*var\(--ui-design-choice-bg\);/);
@@ -267,10 +267,10 @@ test("앱은 분류 박스 없는 표준 디자인을 사용하고 비교 데모
   assert.doesNotMatch(pageSources.matches, /om-view-card ui-design-soft-surface/);
   assert.match(pageSources.matches, /<fieldset className="om-calendar-summary">/);
   assert.match(pageSources.matches, /<legend className="om-calendar-heading">/);
-  assert.match(matchesStyles, /\.om-schedule-rail \.om-view-grid\s*\{[^}]*gap:\s*var\(--space-3\);[^}]*border:\s*0;/);
+  assert.match(matchesStyles, /\.om-schedule-rail \.om-view-grid\s*\{[^}]*gap:\s*var\(--ui-action-gap\);[^}]*border:\s*0;/);
   assert.match(matchesStyles, /\.om-schedule-workspace \.om-schedule-rail \.om-view-card\s*\{[^}]*border:\s*0;[^}]*background:\s*color-mix\(in srgb,\s*var\(--ui-control-bg\) 58%,\s*transparent\);/);
-  assert.match(matchesStyles, /\.om-schedule-workspace \.om-schedule-rail \.om-view-card\.active\s*\{[^}]*background:\s*color-mix\(in srgb,\s*var\(--rb-orange-2\) 12%,\s*var\(--ui-control-bg\)\);/);
-  assert.match(matchesStyles, /\.om-schedule-workspace \.om-schedule-rail > \.om-calendar-summary\s*\{[^}]*padding:\s*var\(--space-5\) var\(--space-6\) var\(--space-6\) var\(--space-10\);/);
+  assert.match(matchesStyles, /\.om-schedule-workspace \.om-schedule-rail \.om-view-card\.active\s*\{[^}]*color:\s*var\(--ui-selection-ink\);[^}]*background:\s*var\(--ui-selection-bg\);/);
+  assert.match(matchesStyles, /\.om-schedule-workspace \.om-schedule-rail > \.om-calendar-summary\s*\{[^}]*padding:\s*var\(--section-padding\);/);
   assert.match(matchesStyles, /\.om-schedule-workspace\.is-calendar\s*\{[^}]*justify-content:\s*space-between;/);
   assert.match(matchesStyles, /\.om-schedule-workspace > \.om-calendar-panel\s*\{[^}]*height:\s*100%;[^}]*align-self:\s*stretch;/);
   assert.match(matchesStyles, /\.om-schedule-workspace \.om-calendar-box\s*\{[^}]*height:\s*100%;[^}]*grid-template-rows:\s*auto auto minmax\(0, 1fr\);/);
@@ -941,7 +941,7 @@ test("설정 메인은 운영·테스트 카드를 숨기고 표시 설정을 �
   );
   assert.match(
     globalSurfaceStyles,
-    /\.settings-page fieldset\.settings-fieldset-card\s*\{[^}]*margin:\s*0;[^}]*border-width:\s*var\(--ui-stroke-width\);[^}]*border-color:\s*var\(--ui-fieldset-border\);[^}]*border-radius:\s*var\(--ui-fieldset-radius\);[^}]*background:\s*transparent;/,
+    /\.settings-page fieldset\.settings-fieldset-card\s*\{[^}]*margin:\s*0;[^}]*border-width:\s*var\(--ui-stroke-width\);[^}]*border-color:\s*var\(--ui-fieldset-border\);[^}]*border-radius:\s*var\(--ui-fieldset-radius\);[^}]*background:\s*var\(--ui-box-bg\);/,
   );
   assert.doesNotMatch(
     globalSurfaceStyles,
@@ -955,7 +955,7 @@ test("설정 메인은 운영·테스트 카드를 숨기고 표시 설정을 �
     primitiveStyles,
     /\.section-card\.ui-design-category-surface:not\(\.match-receipt-card\):not\(\.settings-fieldset-card\)/,
   );
-  assert.match(
+  assert.doesNotMatch(
     editorialApplicationStyles,
     /\.ui-design-category-surface\.ui-design-surface:not\(\.settings-fieldset-card\)/,
   );
@@ -1008,7 +1008,7 @@ test("방 생성과 경기 입력 workflow는 실제 fieldset 흐름을 사용�
   assert.equal(countClassToken(workflowSources, "workflow-fieldset"), 8);
   assert.match(
     primitiveStyles,
-    /fieldset\.workflow-fieldset\s*\{[^}]*display:\s*grid;[^}]*margin:\s*0;[^}]*border:\s*var\(--ui-stroke-width\) solid var\(--ui-fieldset-border\);[^}]*border-radius:\s*var\(--ui-fieldset-radius\);[^}]*background:\s*transparent;/,
+    /fieldset\.workflow-fieldset\s*\{[^}]*display:\s*grid;[^}]*margin:\s*0;[^}]*border:\s*var\(--ui-stroke-width\) solid var\(--ui-fieldset-border\);[^}]*border-radius:\s*var\(--ui-fieldset-radius\);[^}]*background:\s*var\(--ui-box-bg\);/,
   );
   assert.doesNotMatch(
     primitiveStyles,
@@ -1024,7 +1024,7 @@ test("방 생성과 경기 입력 workflow는 실제 fieldset 흐름을 사용�
 
   assert.equal(workflowLegends.length, 8);
   workflowLegends.forEach((legend) => {
-    assert.match(legend, /^\s*<div>\s*<h2(?:\s[^>]*)?>[\s\S]*?<\/h2>\s*<p className="eyebrow">[\s\S]*?<\/p>\s*<\/div>\s*$/);
+    assert.match(legend, /^\s*<div>\s*<h2(?:\s[^>]*)?>[\s\S]*?<\/h2>\s*(?:<p className="eyebrow">[\s\S]*?<\/p>\s*)?<\/div>\s*$/);
     assert.doesNotMatch(legend, /<Badge|<button|<a\s/);
   });
   assert.match(
@@ -1041,8 +1041,18 @@ test("방 생성과 경기 입력 workflow는 실제 fieldset 흐름을 사용�
   );
   assert.match(
     primitiveStyles,
-    /:is\(\s*fieldset\.settings-fieldset-card,\s*fieldset\.workflow-fieldset\s*\) > legend\.section-title-row:first-child \.eyebrow\s*\{[^}]*flex:\s*1 1 auto;[^}]*min-inline-size:\s*0;[^}]*color:\s*var\(--ui-fieldset-legend-support-color\);[^}]*white-space:\s*normal;[^}]*overflow-wrap:\s*anywhere;/,
+    /:is\(\s*fieldset\.settings-fieldset-card,\s*fieldset\.workflow-fieldset\s*\) > legend\.section-title-row:first-child \.eyebrow\s*\{[^}]*flex:\s*0 1 auto;[^}]*min-inline-size:\s*0;[^}]*color:\s*var\(--ui-fieldset-legend-support-color\);[^}]*white-space:\s*normal;[^}]*overflow-wrap:\s*anywhere;/,
   );
+});
+
+test("홈 전용 슛 장면은 앞뒤 그물 사이를 지나며 모션 허용 시에만 움직인다", () => {
+  const dashboard = read("src/styles/responsive/home-dashboard-responsive.css");
+  assert.match(homePageSource, /d=\{net\.back\}[\s\S]*?className="home-court-shot"[\s\S]*?className="home-court-spin"[\s\S]*?d=\{net\.front\}/);
+  const motion = dashboard.match(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/)?.[0] ?? "";
+  for (const part of ["shot", "spin", "swish"]) {
+    assert.match(motion, new RegExp("animation: home-court-" + part + " var\\(--shot-duration\\)"));
+  }
+  assert.doesNotMatch(dashboard.replace(motion, ""), /animation:\s*home-court-/);
 });
 
 test("고정 설명은 제목·상태·조작 문구를 반복하지 않는다", () => {
@@ -1279,11 +1289,11 @@ test("공용 방의 A/B 출전·후보 슬롯은 같은 간격과 반응형 정�
 test("공용 방모달은 배경 페이지와 섞이지 않는 전용 표면을 사용한다", () => {
   assert.match(
     tokenStyles,
-    /--ui-room-modal-bg:\s*color-mix\(in srgb,\s*var\(--rb-bg-2\) 92%,\s*transparent\);/,
+    /--ui-room-modal-bg:\s*var\(--surface\);/,
   );
   assert.match(
     tokenStyles,
-    /html\[data-theme="light"\][\s\S]*--ui-room-modal-bg:\s*var\(--card-bg-strong\);/,
+    /html\[data-theme="light"\][\s\S]*--ui-room-modal-bg:\s*var\(--surface\);/,
   );
   assert.match(
     recruitingStyles,
@@ -1304,6 +1314,8 @@ test("공용 빈 상태와 일정 filter 높이는 canonical control token을 �
     matchesStyles,
     /\.om-calendar-filter-label\s*\{[^}]*font-size:\s*var\(--font-size-meta\);/,
   );
+  assert.match(matchesStyles, /\.om-calendar-filter-row \.segmented-control\s*\{[^}]*flex-wrap:\s*wrap;/);
+  assert.doesNotMatch(matchesStyles, /\.om-calendar-filter-row \.segmented-control\s*\{[^}]*flex-wrap:\s*nowrap;/);
   const filterButtonRules = [
     ...matchesStyles.matchAll(/\.om-calendar-filter-row \.segmented-control button\s*\{([^}]*)\}/g),
   ];
@@ -1341,10 +1353,13 @@ test("목록 카드는 Card, Button, ui-panel primitive를 사용한다", () => 
 
 test("목록 정보면, 결과색, 카드 action은 공용 토큰과 primitive를 사용한다", () => {
   assert.match(tokenStyles, /--ui-information-surface-bg:\s*var\(--ui-data-cell-bg\);/);
-  assert.match(tokenStyles, /--ui-result-win-bg:\s*color-mix\(/);
-  assert.match(tokenStyles, /--ui-result-loss-bg:\s*color-mix\(/);
-  assert.match(tokenStyles, /--ui-result-draw-bg:\s*color-mix\(/);
-  assert.match(primitiveStyles, /\.ui-card\.ui-match-list-surface\s*\{[^}]*background:\s*var\(--ui-information-surface-bg\);/);
+  assert.match(tokenStyles, /--ui-result-win-bg:\s*var\(--ui-information-surface-bg\)/);
+  assert.match(tokenStyles, /--ui-result-loss-bg:\s*var\(--ui-information-surface-bg\)/);
+  assert.match(tokenStyles, /--ui-result-draw-bg:\s*var\(--ui-information-surface-bg\)/);
+  assert.match(primitiveStyles, /\.ui-card\.ui-match-list-surface\s*\{[^}]*--ui-design-soft-surface-bg:\s*var\(--ui-match-surface-bg, var\(--ui-box-bg\)\);[^}]*background:\s*var\(--ui-design-soft-surface-bg\);/);
+  assert.match(tokenStyles, /--ui-schedule-entry-bg:\s*color-mix\(in srgb, var\(--bg\) 92%, var\(--rb-text\)\);/);
+  assert.match(allStyleSources, /\.om-match-list\s*\{[^}]*--ui-match-surface-bg:\s*var\(--ui-schedule-entry-bg\);/);
+  assert.doesNotMatch(allStyleSources, /\.(?:match-list-card|ui-match-list-surface|om-view-card)::before/);
   assert.match(primitiveStyles, /:not\(\.ui-match-list-surface\)/);
   assert.match(primitiveStyles, /\.ui-button\.ui-button-card-action\s*\{[^}]*min-height:\s*var\(--ui-card-action-min-height, 100%\);[^}]*align-self:\s*var\(--ui-card-action-align, stretch\);/);
   const fullHeightActionLayouts = matchListStyles.match(/"main action"\s*"summary action"/g) ?? [];
@@ -1353,7 +1368,7 @@ test("목록 정보면, 결과색, 카드 action은 공용 토큰과 primitive�
   assert.equal(compactActionLayouts.length, 2);
   assert.match(matchListStyles, /\.match-list-card__action\s*\{[^}]*--ui-card-action-align:\s*center;[^}]*--ui-card-action-height:\s*var\(--ui-button-touch-height\);/);
   assert.doesNotMatch(matchListStyles, /\.match-list-card__action\.ui-button-card-action\s*\{/);
-  assert.match(tokenStyles, /--ui-match-card-min-height:\s*88px;/);
+  assert.match(tokenStyles, /--ui-match-card-min-height:\s*68px;/);
   assert.match(matchListStyles, /\.match-list-card\s*\{[^}]*min-height:\s*var\(--ui-match-card-min-height\);/);
   assert.match(matchListStyles, /\.match-list-summary\s*\{[^}]*min-height:\s*var\(--ui-match-summary-min-height\);/);
 });
@@ -1370,9 +1385,9 @@ test("목록 카드 feature CSS는 primitive 표면을 다시 정의하지 않�
 });
 
 test("경기 목록 상태선과 팀명 줄바꿈은 공용 규칙을 사용한다", () => {
-  assert.match(
+  assert.doesNotMatch(
     matchListStyles,
-    /\.match-list-card::before\s*\{[^}]*inset:\s*var\(--ui-status-rail-inset\) auto var\(--ui-status-rail-inset\) 0;[^}]*width:\s*var\(--ui-status-rail-width\);[^}]*border-radius:\s*var\(--ui-status-rail-radius\);/,
+    /\.match-list-card[^{]*::before\s*\{/,
   );
   assert.match(
     matchListStyles,
@@ -1396,7 +1411,7 @@ test("경기 목록 제목과 요약은 데스크톱 여백과 모바일 밀도�
   assert.match(titleBody, /max-block-size:\s*1\.96em;/);
   assert.match(titleBody, /font-size:\s*var\(--ui-match-list-title-size\);/);
   assert.doesNotMatch(titleBody, /(?:^|\n)\s*block-size:\s*1\.96em;/m);
-  assert.match(mainBody, /padding:\s*var\(--space-5\) var\(--space-7\) var\(--space-5\) var\(--space-8\);/);
+  assert.match(mainBody, /padding:\s*var\(--space-4\) var\(--space-6\);/);
   assert.match(matchListStyles, /\.match-list-badge\s*\{[^}]*min-height:\s*var\(--ui-match-badge-min-height\);/);
   assert.match(tokenStyles, /--ui-match-badge-min-height:\s*18px;/);
   assert.match(tokenStyles, /--ui-match-summary-min-height:\s*0px;/);
@@ -1411,7 +1426,7 @@ test("경기 목록 제목과 요약은 데스크톱 여백과 모바일 밀도�
   );
   assert.match(
     matchListStyles,
-    /@container \(max-width: 760px\)[\s\S]*?\.match-list-card__main\s*\{[^}]*gap:\s*var\(--space-2\);[^}]*padding:\s*var\(--space-3\) var\(--space-4\) var\(--space-3\) var\(--space-6\);/,
+    /@container \(max-width: 760px\)[\s\S]*?\.match-list-card__main\s*\{[^}]*gap:\s*var\(--space-2\);[^}]*padding:\s*var\(--space-3\) var\(--space-4\) var\(--space-1\);/,
   );
   assert.match(
     matchListStyles,
@@ -1626,9 +1641,9 @@ test("hero inner boards share one restrained solid surface system", () => {
   assert.doesNotMatch(pageSources.season, /season-(?:hero|rule-board|summary-item|content-grid|side-rail|metric-card)|ui-liquid-glass/);
   assert.match(pageSources.playerDetail, /className="player-tier-hero"/);
   assert.doesNotMatch(pageSources.playerDetail, /rank-tier-statement ui-liquid-glass/);
-  assert.match(visualSystemStyles, /:is\(\.arena-recruit-hero\)[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\) minmax\(0,\s*var\(--ui-hero-status-width\)\);/);
+  assert.match(visualSystemStyles, /:is\(\.arena-recruit-hero\)[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\) minmax\(210px,\s*30%\) auto;/);
   assert.match(visualSystemStyles, /:is\(\.arena-hero-panel\)[\s\S]*?width:\s*min\(100%,\s*var\(--ui-hero-status-width\)\);/);
-  assert.match(visualSystemStyles, /:is\(\.arena-hero-actions\)[\s\S]*?height:\s*var\(--ui-button-height\);/);
+  assert.match(pageSources.recruiting, /ui-action-row ui-page-header__actions arena-hero-actions/);
   assert.match(visualSystemStyles, /\.eyebrow\s*\{[^}]*color:\s*var\(--hero-eyebrow-color\);/);
   assert.match(visualSystemStyles, /html\[data-theme\] \.app-main \.ui-page-hero\s*\{[^}]*--hero-title-color:\s*var\(--ui-image-hero-title-color\);[^}]*--hero-copy-color:\s*var\(--ui-image-hero-copy-color\);[^}]*--hero-title-shadow:\s*var\(--ui-image-hero-title-shadow\);[^}]*--hero-copy-shadow:\s*var\(--ui-image-hero-copy-shadow\);/);
   assert.match(primitiveStyles, /:is\(\.ui-liquid-glass,\s*\.page-header > \.ui-button,\s*\.ui-page-header__actions > \.ui-button-secondary\)\s*\{[^}]*--hero-title-color:\s*var\(--ui-liquid-glass-color\);[^}]*--hero-copy-color:\s*var\(--ui-liquid-glass-muted-color\);[^}]*--hero-title-shadow:\s*none;[^}]*--hero-copy-shadow:\s*none;/);
@@ -1672,8 +1687,10 @@ test("hero inner boards share one restrained solid surface system", () => {
   assert.doesNotMatch(primitiveStyles, /\.ui-page-hero:not\(\.rank-summary-grid\)\s*\{[^}]*min-height:\s*0;/);
   assert.match(
     homeDashboardResponsiveStyles,
-    /\.rank-summary-grid \.home-rank-board-head\s*\{[^}]*--ui-page-hero-image:\s*var\(--bg-home-court\);/,
+    /\.rank-summary-grid \.home-rank-board-head\s*\{[^}]*--ui-hero-backdrop:\s*none;/,
   );
+  assert.match(homeDashboardResponsiveStyles, /@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.home-court-shot\s*\{[^}]*animation:\s*home-court-shot/);
+  assert.match(homeDashboardResponsiveStyles, /@keyframes home-court-swish/);
   assert.doesNotMatch(homeDashboardResponsiveStyles, /var\(--ui-schedule-hero-mask\)/);
 });
 
@@ -1694,7 +1711,7 @@ test("page heroes keep shared structure and useful copy without implementation t
 
   assert.doesNotMatch(heroSources, /kicker/);
   assert.doesNotMatch(allStyleSources, /kicker/);
-  assert.match(pageSources.recruiting, /ui-page-hero__copy[\s\S]*<h1>대기 매칭<\/h1>[\s\S]*참가 방법/);
+  assert.match(pageSources.recruiting, /ui-page-hero__copy[\s\S]*<h1>대기 매칭<\/h1>[\s\S]*날짜와 지역/);
   assert.match(pageSources.teams, /ui-page-hero__copy[\s\S]*<h1>팀<\/h1>/);
   assert.match(heroSources, /className="eyebrow">Study guide</);
   assert.doesNotMatch(heroSources, /공용 방 모달|저장 통로|같은 값|현재 알파 테스트|서버 원본|내부 보정값|실제 공용 방 모달|현재 서비스 화면/);
@@ -1729,13 +1746,13 @@ test("page heroes keep shared structure and useful copy without implementation t
     appSource,
   ].forEach((source) => assert.match(source, /<PageHeader\b/));
   [
-    pageSources.profile,
     pageSources.teams,
     read("src/pages/TeamDetailView.jsx"),
     pageSources.profileRecords,
     read("src/pages/ProfileAchievements.jsx"),
     appSource,
   ].forEach((source) => assert.match(source, /navigation=\{<MyNavigation\s*\/>\}/));
+  assert.match(pageSources.profile, /navigation=\{<MyNavigation><ProfileNavigation app=\{app\} \/><\/MyNavigation>\}/);
   assert.doesNotMatch(appShellSource, /<MyNavigation\b/);
 
   const standardizedHeroSources = [
@@ -1785,7 +1802,7 @@ test("shared primitives own application-wide density, surfaces, and modals", () 
   assert.equal(fs.existsSync("src/styles/primitives/app-consistency.css"), false);
   assert.match(
     primitiveStyles,
-    /\.section-card\.ui-design-category-surface:not\(\.match-receipt-card\):not\(\.settings-fieldset-card\):not\(\.workflow-fieldset\)\s*\{[^}]*border-width:\s*var\(--ui-stroke-width\) 0 0;[^}]*background:\s*transparent;[^}]*box-shadow:\s*none;/,
+    /\.section-card\.ui-design-category-surface:not\(\.match-receipt-card\):not\(\.settings-fieldset-card\):not\(\.workflow-fieldset\)\s*\{[^}]*border:\s*0;[^}]*background:\s*var\(--ui-box-bg\);[^}]*box-shadow:\s*none;/,
   );
   assert.match(
     primitiveStyles,
@@ -1842,6 +1859,8 @@ test("팀 허브 대표팀 보드는 팀 전용 너비와 테마 대응 고대�
     read("src/styles/tokens.css"),
     /--rb-yellow:\s*#ffd36c;/,
   );
+  assert.match(primitiveStyles, /\.team-hub-hero,[^{]*\{[^}]*--ui-hero-backdrop:\s*none;[^}]*--ui-hero-base:\s*var\(--ui-box-bg\);/);
+  assert.match(primitiveStyles, /\.team-hub-board\s*\{[^}]*--ui-liquid-glass-surface-bg:\s*var\(--ui-box-bg\);/);
   assert.match(primitiveStyles, /\.ui-liquid-glass :where\(:not\(\.ui-button, \.ui-button \*\)\)\s*\{[^}]*color:\s*inherit;/);
   assert.match(visualSystemStyles, /\.ui-page-hero \.team-hub-board \.team-hub-board-identity em\s*\{[^}]*color:\s*var\(--ui-liquid-glass-muted-color\);/);
   assert.match(
@@ -2388,11 +2407,11 @@ test("shared control families and fixed labels keep canonical ownership", () => 
 
   assert.match(sharedControlStyles, /\.ui-segmented-control button/);
   assert.match(uiControlsStyles, /\.ui-folder-tabs button/);
-  assert.match(uiControlsStyles, /\.ui-folder-tabs\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*100%;[^}]*border-bottom:\s*0;/);
+  assert.match(uiControlsStyles, /\.ui-folder-tabs\s*\{[^}]*width:\s*100%;[^}]*max-width:\s*100%;[^}]*background:\s*var\(--ui-control-group-bg\);/);
   assert.match(uiControlsStyles, /\.ui-folder-tabs button\s*\{[^}]*flex:\s*1 1 0;/);
-  assert.match(uiControlsStyles, /\.ui-folder-tabs button:is\(\[aria-selected="true"\], \[aria-checked="true"\]\)\s*\{[^}]*background:\s*transparent;[^}]*font-weight:\s*var\(--font-weight-title\);[^}]*box-shadow:\s*none;[^}]*transform:\s*none;/);
-  assert.match(uiControlsStyles, /\.ui-segmented-control:not\(\.create-choice-segments\):not\(\[role="radiogroup"\]\):not\(\.ui-filter-row\)\s*\{[^}]*border:\s*0;[^}]*background:\s*transparent;[^}]*box-shadow:\s*none;/);
-  assert.match(uiControlsStyles, /\.ui-segmented-control:not\(\.create-choice-segments\):not\(\[role="radiogroup"\]\) > button:is\(\.active, \[aria-current="page"\], \[aria-selected="true"\]\)\s*\{[^}]*background:\s*transparent;[^}]*font-weight:\s*var\(--font-weight-title\);[^}]*box-shadow:\s*none;/);
+  assert.match(uiControlsStyles, /\.ui-folder-tabs button:is\(\[aria-selected="true"\], \[aria-checked="true"\]\)\s*\{[^}]*background:\s*var\(--ui-selection-bg\);[^}]*font-weight:\s*var\(--font-weight-title\);[^}]*box-shadow:\s*none;[^}]*transform:\s*none;/);
+  assert.match(uiControlsStyles, /\.ui-segmented-control:not\(\.create-choice-segments\):not\(\[role="radiogroup"\]\):not\(\.ui-filter-row\)\s*\{[^}]*border:\s*0;[^}]*background:\s*var\(--ui-control-group-bg\);[^}]*box-shadow:\s*none;/);
+  assert.match(uiControlsStyles, /\.ui-segmented-control:not\(\.create-choice-segments\):not\(\[role="radiogroup"\]\) > button:is\(\.active, \[aria-current="page"\], \[aria-selected="true"\]\)\s*\{[^}]*background:\s*var\(--ui-selection-bg\);[^}]*font-weight:\s*var\(--font-weight-title\);[^}]*box-shadow:\s*none;/);
   assert.match(tokenStyles, /--ui-mobile-filter-control-height:\s*40px;/);
   assert.match(
     uiControlsStyles,

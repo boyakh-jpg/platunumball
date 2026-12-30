@@ -293,8 +293,9 @@
 }
 
 .om-match-list {
+  --ui-match-surface-bg: var(--ui-schedule-entry-bg);
   display: grid;
-  gap: var(--space-4);
+  gap: var(--ui-action-gap);
 }
 
 .om-list-head {

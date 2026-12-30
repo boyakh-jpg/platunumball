@@ -115,18 +115,14 @@
   }
 }
 
-/* Full application contract.
-   Editorial intentionally preserves the classic layout and removes only
-   category-level section surfaces so the two options can be compared cleanly. */
+/* 앱 공통 섹션의 표면과 여백은 ui-content-layout에서 관리한다. */
 [data-design="editorial"] .ui-design-app {
   --ui-design-app-page-gap: var(--page-section-gap);
   --ui-design-app-inner-gap: var(--page-section-gap-mobile);
   --ui-design-app-heading-size: var(--font-size-app-section-title);
   --ui-design-app-section-rule: color-mix(in srgb, var(--text) 18%, transparent);
   --ui-design-surface-border-width: var(--ui-card-border-width);
-  --ui-design-section-rule-space: calc(var(--card-padding) * 2);
-  --ui-design-section-rule-outer-space: var(--page-section-gap);
-  --ui-design-soft-surface-bg: color-mix(in srgb, var(--rb-bg-2) 86%, var(--rb-bg));
+  --ui-design-soft-surface-bg: var(--ui-box-bg);
   --ui-design-choice-bg: color-mix(in srgb, var(--rb-bg-2) 92%, var(--text) 8%);
 }
 
@@ -186,18 +182,6 @@ html[data-theme] [data-design="editorial"] .ui-design-app .ui-design-record-surf
   background: var(--ui-design-soft-surface-bg);
 }
 
-[data-design="editorial"] .ui-design-app .ui-design-category-surface.ui-design-surface:not(.settings-fieldset-card):not(.workflow-fieldset) {
-  border-width: var(--ui-stroke-width) 0 0;
-  border-style: solid;
-  border-color: var(--ui-design-app-section-rule) transparent transparent;
-  border-radius: 0;
-  margin-block-start: var(--ui-design-section-rule-outer-space);
-  padding: var(--ui-design-section-rule-space) 0 0;
-  background: transparent;
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
 
 html[data-theme] .ui-design-host[data-design="editorial"] .ui-design-app .ui-design-soft-surface {
   border-width: var(--ui-card-border-width);
@@ -270,7 +254,8 @@ html[data-theme] [data-design="editorial"] .ui-design-app .ui-design-choice-list
 }
 
 [data-design="editorial"] .ui-design-app .segmented-control button.active {
-  background: var(--ui-button-bg-active);
+  background: var(--ui-selection-bg);
+  color: var(--ui-selection-ink);
 }
 
 html[data-theme] .ui-design-host[data-design="editorial"] .ui-design-app .ui-design-app-hero {
@@ -302,8 +287,7 @@ html[data-theme] .ui-design-host[data-design="editorial"] .ui-design-app .ui-des
 
 @media (max-width: 1079px) {
   [data-design="editorial"] .ui-design-app {
-    --ui-design-section-rule-outer-space: var(--page-section-gap-mobile);
-  }
+    }
 
   [data-design="editorial"] .ui-design-app .ui-design-app-hero {
     width: calc(100% + (2 * var(--app-main-pad-x)));

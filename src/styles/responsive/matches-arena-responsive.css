@@ -185,15 +185,17 @@ html[data-theme] .om-calendar-grid button::after {
   min-width: 0;
 }
 .om-schedule-rail .om-calendar-heading {
-  width: auto;
-  margin-inline-start: var(--space-2);
-  padding-inline: var(--space-3);
+  float: inline-start;
+  width: 100%;
+  padding: 0 0 var(--space-6);
   border: 0;
-  background: var(--rb-bg);
+  border-bottom: var(--ui-stroke-width) solid var(--rb-line);
   color: var(--text);
 }
-.om-schedule-rail .om-calendar-heading .eyebrow {
-  color: var(--accent-text);
+@media (max-width: 720px) {
+  .om-schedule-rail .om-calendar-heading {
+    justify-content: center;
+  }
 }
 .om-calendar-filter-bar,
 html[data-theme="light"] .om-calendar-filter-bar {
@@ -222,11 +224,12 @@ html[data-theme="light"] .om-calendar-filter-bar {
   white-space: nowrap;
 }
 .om-calendar-filter-row .segmented-control {
+  --ui-button-padding-x-sm: var(--space-3);
   display: flex;
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
   overflow: visible;
@@ -278,7 +281,7 @@ html[data-theme="light"] .om-calendar-filter-bar {
 .om-schedule-rail {
   display: grid;
   min-width: 0;
-  gap: var(--space-3);
+  gap: var(--page-column-gap);
 }
 .om-schedule-rail {
   align-content: start;
@@ -308,7 +311,7 @@ html[data-theme="light"] .om-calendar-filter-bar {
 
 .om-schedule-rail .om-view-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
+  gap: var(--ui-action-gap);
   overflow: visible;
   padding: 0;
   border: 0;
@@ -322,9 +325,8 @@ html[data-theme="light"] .om-calendar-filter-bar {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
-  min-height: 60px;
-  padding: var(--space-4) var(--space-5) var(--space-4) var(--space-6);
-  padding-inline-start: calc(var(--space-6) + var(--ui-status-rail-width) + var(--space-2));
+  min-height: var(--ui-button-touch-height);
+  padding: var(--space-3) var(--space-6);
   border: 0;
   border-radius: var(--ui-control-radius);
   background: color-mix(in srgb, var(--ui-control-bg) 58%, transparent);
@@ -333,22 +335,9 @@ html[data-theme="light"] .om-calendar-filter-bar {
 }
 
 .om-schedule-workspace .om-schedule-rail .om-view-card.active {
-  color: var(--accent-text);
-  background: color-mix(in srgb, var(--rb-orange-2) 12%, var(--ui-control-bg));
+  color: var(--ui-selection-ink);
+  background: var(--ui-selection-bg);
   box-shadow: none;
-}
-
-.om-schedule-workspace .om-schedule-rail .om-view-card::before {
-  position: absolute;
-  inset: var(--ui-status-rail-inset) auto var(--ui-status-rail-inset) 0;
-  width: var(--ui-status-rail-width);
-  border-radius: var(--ui-status-rail-radius);
-  background: var(--ui-divider-subtle);
-  content: "";
-}
-
-.om-schedule-workspace .om-schedule-rail .om-view-card.active::before {
-  background: var(--rb-orange-2);
 }
 
 .om-schedule-workspace .om-schedule-rail .om-view-icon,
@@ -377,10 +366,10 @@ html[data-theme="light"] .om-calendar-filter-bar {
 .om-schedule-workspace .om-schedule-rail > .om-calendar-summary {
   min-width: 0;
   margin: 0;
-  padding: var(--space-5) var(--space-6) var(--space-6) var(--space-10);
-  border: var(--ui-stroke-width) solid var(--rb-line);
-  border-radius: var(--radius-md);
-  background: transparent;
+  padding: var(--section-padding);
+  border: var(--ui-stroke-width) solid var(--ui-fieldset-border);
+  border-radius: var(--ui-fieldset-radius);
+  background: var(--ui-box-bg);
   box-shadow: none;
 }
 
@@ -388,7 +377,7 @@ html[data-theme="light"] .om-calendar-filter-bar {
   .om-schedule-workspace {
     grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
     align-items: stretch;
-    gap: var(--space-2);
+    gap: var(--page-column-gap);
   }
 
   .om-schedule-workspace.is-calendar {
@@ -434,13 +423,6 @@ html[data-theme="light"] .om-calendar-filter-bar {
 
   .om-calendar-filter-row {
     grid-template-columns: 44px minmax(0, 1fr);
-  }
-
-  .om-calendar-filter-row .segmented-control {
-    width: 100%;
-    max-width: 100%;
-    flex-wrap: nowrap;
-    overflow: visible;
   }
 
   .om-calendar-filter-row .om-relation-filter-grid,
@@ -531,15 +513,7 @@ html[data-theme="light"] .om-calendar-summary {
   border-radius: var(--radius-md);
   background: var(--rb-surface);
   box-shadow: none;
-  padding: 14px 14px 14px 18px;
-}
-.om-tournament-card::before {
-  position: absolute;
-  inset: 12px auto 12px 0;
-  width: 4px;
-  border-radius: 999px;
-  background: var(--rb-orange);
-  content: "";
+  padding: var(--space-6);
 }
 .om-tournament-card h3 {
   max-width: 100%;

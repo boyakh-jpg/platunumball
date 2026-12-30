@@ -103,7 +103,6 @@ export default function ProfileRecordSummaryCard({
     <Card className="section-card profile-records-summary">
       <div className="section-title-row">
         <div>
-          <p className="eyebrow">RECORD SUMMARY</p>
           <h2>{summaryTitle}</h2>
         </div>
         <Badge tone={recordFolder === "personal" ? "gold" : "green"}>최근 6개월 {recentSummary.games}경기</Badge>

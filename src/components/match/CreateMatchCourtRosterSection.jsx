@@ -27,7 +27,6 @@ export function CreateMatchCourtRosterSection({ context }) {
           <legend className="section-title-row">
             <div>
               <h2>코트 검색</h2>
-              <p className="eyebrow">Court Finder</p>
             </div>
           </legend>
           <div className="workflow-fieldset-status-row">
@@ -189,7 +188,6 @@ export function CreateMatchCourtRosterSection({ context }) {
           <legend className="section-title-row">
             <div>
               <h2>{isSoloRecord ? "개인 스탯" : isMatchRecordRoom ? "기록을 만든 뒤 할 일" : isTournamentRoom ? "초대 팀 선택" : isTeamRoom ? "방 생성 후 팀 선택" : "개인전 매칭 기준"}</h2>
-              <p className="eyebrow">{isSoloRecord ? "Solo Record" : isMatchRecordRoom ? "Record Setup" : isTournamentRoom || isTeamRoom ? "Team Finder" : "Match Criteria"}</p>
             </div>
           </legend>
           {isSoloRecord ? (

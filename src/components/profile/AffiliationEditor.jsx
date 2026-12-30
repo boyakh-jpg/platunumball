@@ -82,7 +82,6 @@ export default function AffiliationEditor({ user, affiliations = [], actions }) 
     <Card className="section-card profile-affiliation-card">
       <div className="section-title-row">
         <div>
-          <p className="eyebrow">Affiliation</p>
           <h2>소속</h2>
         </div>
         <Badge tone={currentId ? "blue" : "neutral"}>{currentId ? `${user.affiliationMemberCount ?? 0}명` : "선택 사항"}</Badge>

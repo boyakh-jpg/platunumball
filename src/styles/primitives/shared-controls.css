@@ -49,7 +49,6 @@ html[data-theme="light"] .profile-side-grid > .card {
 .rank-home .home-rank-board-head .button:hover,
 .provider-test:hover {
   background: var(--button-primary-hover-bg);
-  color: #fff;
 }
 .button-icon,
 .provider-button,
@@ -63,13 +62,6 @@ html[data-theme="light"] .profile-side-grid > .card {
   border: var(--ui-button-border-width) solid var(--control-border);
   background: var(--button-secondary-bg);
   color: var(--rb-text);
-}
-.ui-segmented-control button.active,
-.team-picker.selected,
-.court-search-popover button.selected,
-.report-player-picker button.selected {
-  background: var(--button-primary-bg);
-  color: #fff;
 }
 input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"]):where(:not(.ui-control-xs)) {
   box-sizing: border-box;
@@ -199,10 +191,9 @@ button.ui-choice-tile {
 }
 
 button.ui-choice-tile:is(.active, .selected),
-.provider-test,
 .settings-page .section-card button.active:not(.favorite-toggle-button) {
-  background: var(--button-primary-bg);
-  color: #fff;
+  background: var(--ui-selection-bg);
+  color: var(--ui-selection-ink);
 }
 button.ui-choice-tile:is(.active, .selected) :is(svg, strong, span, em) {
   color: inherit;
@@ -210,12 +201,12 @@ button.ui-choice-tile:is(.active, .selected) :is(svg, strong, span, em) {
 .provider-test,
 .create-submit-row .button:not(.button-secondary) {
   background: var(--button-primary-bg);
-  color: #fff;
+  color: var(--ui-button-color-active);
 }
 .provider-test:hover,
 .create-submit-row .button:not(.button-secondary):hover {
   background: var(--button-primary-hover-bg);
-  color: #fff;
+  color: var(--ui-button-color-active);
 }
 .section-card > .eyebrow,
 .section-card .eyebrow,

@@ -3,19 +3,9 @@
 .app-main {
   --app-main-pad-x: var(--page-gutter);
 }
-@media (max-width: 1079px) {
-  .app-main {
-    --app-main-pad-x: var(--page-gutter);
-  }
-}
 @media (max-width: 1020px) {
   .app-main {
-    --app-main-pad-x: 16px;
-  }
-}
-@media (max-width: 430px) {
-  .app-main {
-    --app-main-pad-x: 12px;
+    --app-main-pad-x: var(--page-gutter-mobile);
   }
 }
 @media (max-width: 1079px) {
@@ -370,9 +360,34 @@ html[data-theme="light"] .landing-hero h1 {
 /* 2026-07-02 final hero guard: no image wash/blur and one title font. */
 .rank-home .rank-summary-grid,
 html[data-theme="light"] .rank-home .rank-summary-grid {
-  background:
-    var(--bg-home-court) var(--hero-bg-position-court) / var(--hero-bg-size) no-repeat,
-    var(--rb-bg-2);
   backdrop-filter: none;
   filter: none;
+}
+
+@container (max-width: 720px) {
+  .app-main .page-header {
+    gap: var(--ui-action-gap);
+    border-radius: 0;
+  }
+
+  .ui-page-hero__copy {
+    justify-items: var(--hero-copy-align, center);
+    text-align: var(--hero-copy-align, center);
+    margin-inline: var(--hero-copy-margin, auto);
+    text-wrap: balance;
+  }
+
+  .ui-page-hero__copy :is(h1, h2, p) {
+    margin-inline: var(--hero-copy-margin, auto);
+  }
+}
+
+@container (max-width: 440px) {
+  .ui-page-header__actions {
+    --ui-button-padding-x: var(--space-4);
+  }
+
+  .ui-action-icon {
+    display: none;
+  }
 }

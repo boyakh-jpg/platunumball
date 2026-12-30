@@ -41,7 +41,6 @@ export function installRemoteAssetVariables() {
   style.textContent = `
 :root {
   --bg-court: ${cssUrl("/assets/rankball-court-hero-v2.webp")};
-  --bg-home-court: ${cssUrl("/assets/rankball-court-hero-v3.webp")};
   --bg-action: ${cssUrl("/assets/main-night-v6.webp")};
   --bg-create: ${cssUrl("/assets/rankball-create-match-night-v2.webp")};
   --bg-profile: ${cssUrl("/assets/rankball-profile-night-v2.webp")};
@@ -57,7 +56,6 @@ export function installRemoteAssetVariables() {
 
 html[data-theme="light"] {
   --bg-court: ${cssUrl("/assets/rankball-court-hero-day-v2.webp")};
-  --bg-home-court: ${cssUrl("/assets/rankball-court-hero-day-v3.webp")};
   --bg-action: ${cssUrl("/assets/main-day-v6.webp")};
   --bg-create: ${cssUrl("/assets/rankball-create-match-day-v2.webp")};
   --bg-profile: ${cssUrl("/assets/rankball-profile-day-v2.webp")};

@@ -308,9 +308,7 @@ html[data-theme="light"] .sidebar-profile {
 
 html[data-theme="light"] .badge,
 html[data-theme="light"] .favorite-toggle-button,
-html[data-theme="light"] .segmented-control,
-html[data-theme="light"] .nav-item:hover,
-html[data-theme="light"] .nav-item.active {
+html[data-theme="light"] .segmented-control {
   border-color: rgba(32, 56, 68, 0.15);
   background: rgba(255, 255, 255, 0.66);
   color: var(--text);

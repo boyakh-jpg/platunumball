@@ -19,7 +19,6 @@ export function CreateMatchIntentSection({ context }) {
           <legend className="section-title-row">
             <div>
               <h2 className="create-choice-heading">{isRecordCreateIntent ? "어떤 기록을 남길까요?" : "누구와 경기하나요?"}</h2>
-              <p className="eyebrow">Room visibility</p>
             </div>
           </legend>
           <div className="workflow-fieldset-status-row">
