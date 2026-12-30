@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Card from "../components/common/Card.jsx";
 import Badge from "../components/common/Badge.jsx";
@@ -80,6 +81,7 @@ export default function Affiliations({ app }) {
           <p className="eyebrow">Affiliations</p>
           <h1>소속별 랭킹</h1>
         </div>
+        <HeroArtwork motif="trophy" placement="side" />
       </header>
 
       {directoryLoadState === "error" ? (

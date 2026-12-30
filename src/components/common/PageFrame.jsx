@@ -1,3 +1,5 @@
+import HeroArtwork from "./HeroArtwork.jsx";
+
 export default function PageFrame({ hero, navigation, children, className = "" }) {
   return (
     <div className={`page-stack ui-page-frame ${className}`.trim()}>
@@ -8,7 +10,7 @@ export default function PageFrame({ hero, navigation, children, className = "" }
   );
 }
 
-export function PageHeader({ title, description, actions }) {
+export function PageHeader({ title, description, actions, motif }) {
   return (
     <header className="page-header ui-page-hero ui-design-app-hero">
       <div className="ui-page-hero__copy">
@@ -16,6 +18,7 @@ export function PageHeader({ title, description, actions }) {
         {description ? <p>{description}</p> : null}
       </div>
       {actions ? <div className="ui-action-row ui-page-header__actions">{actions}</div> : null}
+      <HeroArtwork motif={motif} placement={actions ? "center" : "side"} />
     </header>
   );
 }

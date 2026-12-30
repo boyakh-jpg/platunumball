@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import Badge from "../components/common/Badge.jsx";
@@ -124,6 +125,7 @@ export default function Rankings({ app }) {
         <Badge tone={tab === "region" ? "blue" : "gold"}>
           {promotionView ? season.name : tab === "region" ? myRegion : "전국 기준"}
         </Badge>
+        <HeroArtwork motif="trophy" />
       </header>
       <Card className="section-card ranking-filter-card">
         <RankingTabs value={tab} options={promotionView ? promotionTabs : readOnly ? tabs.filter((item) => item.id !== "region") : tabs} onChange={setTab} />

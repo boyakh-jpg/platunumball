@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, PlusCircle } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
@@ -289,6 +290,7 @@ export default function Teams({ app }) {
               </div>
             </div>
           ) : null}
+          <HeroArtwork motif="jersey" placement="panel" />
         </section>
       )}
       navigation={<MyNavigation />}

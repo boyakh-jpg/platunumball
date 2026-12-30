@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import {
   useCallback,
   useEffect,
@@ -195,6 +196,7 @@ function GuestRecruiting({ app }) {
           </div>
           <Button as={Link} to={loginPath}>로그인하면 참가 가능</Button>
         </div>
+        <HeroArtwork motif="shoe" placement="lobby" />
       </section>
 
       <section className="arena-queue-controls ui-design-soft-surface">

@@ -105,6 +105,7 @@ export default function ProfileRecords({ app }) {
       className="profile-records-page"
       hero={(
         <PageHeader
+          motif="basket"
           title="내 기록"
           actions={<Button as={Link} variant="secondary" to="/app/profile">프로필로</Button>}
         />

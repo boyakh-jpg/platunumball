@@ -156,7 +156,7 @@ export default function SettingsPageView({ controller, auth }) {
   return (
     <PageFrame
       className={`settings-page settings-section-${settingsSection}${selectedReportCourtRequest ? " settings-report-open" : ""}`}
-      hero={<PageHeader title={sectionMeta.title} actions={settingsSection !== "main" ? (
+      hero={<PageHeader motif="whistle" title={sectionMeta.title} actions={settingsSection !== "main" ? (
           <Button as={Link} variant="secondary" to="/app/settings">설정</Button>
       ) : null} />}
     >

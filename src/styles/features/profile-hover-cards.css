@@ -349,7 +349,9 @@ span.referee-hover-card {
   display: grid;
   width: min(360px, calc(100vw - 24px));
   min-width: min(320px, calc(100vw - 24px));
-  max-height: calc(100vh - 24px);
+  top: var(--hover-anchor-top);
+  left: var(--hover-anchor-left);
+  max-height: var(--hover-anchor-height, calc(100vh - 24px));
   gap: var(--space-6);
   overflow: hidden;
   pointer-events: none;

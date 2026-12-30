@@ -12,26 +12,122 @@
   padding: var(--ui-page-hero-padding);
 }
 
-:where(.app-main) :is(.page-header, .team-hub-hero, .arena-recruit-hero)::before {
-  content: "";
+/* Printed line work is placed in the clear space of each header. */
+.hero-art {
   position: absolute;
-  inset: 0;
   z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: min(100%, 10rem);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  color: var(--text);
   pointer-events: none;
-  background: var(--text);
-  mask: url("../primitives/court-play.svg") center / clamp(26rem, 60%, 44rem) auto no-repeat;
-  opacity: 0.19;
+  opacity: 0.46;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  :where(.app-main) :is(.page-header, .team-hub-hero, .arena-recruit-hero)::before {
-    animation: court-play-drift 24s ease-in-out infinite alternate;
+.hero-art--side {
+  left: 73%;
+}
+
+.hero-art--lobby {
+  left: 38%;
+  height: min(82%, 7rem);
+}
+
+.hero-art--panel {
+  left: 84%;
+  height: min(90%, 12rem);
+}
+
+@media (max-width: 1279px) {
+  .hero-art--panel {
+    top: 18%;
+    left: 78%;
+    height: 34%;
   }
 }
 
-@keyframes court-play-drift {
-  from { transform: translateX(-3%); }
-  to { transform: translateX(3%); }
+.hero-art--detail {
+  left: 74%;
+  opacity: 0.17;
+}
+
+@media (max-width: 1079px) {
+  .hero-art {
+    opacity: 0.22;
+  }
+
+  .hero-art--side {
+    left: 77%;
+    opacity: 0.4;
+  }
+
+  .hero-art--detail {
+    top: 25%;
+    opacity: 0.11;
+  }
+}
+
+@container (max-width: 1080px) {
+  .hero-art--lobby {
+    top: 34%;
+    left: 34%;
+    height: 50%;
+  }
+}
+
+@container (max-width: 840px) {
+  .hero-art--lobby {
+    top: 28%;
+    left: 47%;
+    height: 48%;
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 620px) {
+  .hero-art--center,
+  .hero-art--lobby {
+    opacity: 0.15;
+  }
+
+  .hero-art--panel {
+    left: 82%;
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art__trails {
+    animation: hero-trail-shift 24s ease-in-out infinite alternate;
+  }
+
+  .hero-art__subject {
+    transform-origin: center;
+    animation: hero-ink-float 14s ease-in-out infinite alternate;
+  }
+
+  .hero-art__net {
+    transform-origin: 0 0;
+    animation: hero-net-sway 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-trail-shift {
+  from { transform: translate(-5%, 5%); }
+  to { transform: translate(5%, -5%); }
+}
+
+@keyframes hero-ink-float {
+  from { transform: translate(-1%, 1.5%) rotate(-2deg); }
+  to { transform: translate(1%, -1.5%) rotate(2deg); }
+}
+
+@keyframes hero-net-sway {
+  from { transform: skewX(-5deg); }
+  to { transform: skewX(4deg); }
 }
 
 .page-header::after {
@@ -39,7 +135,7 @@
   content: none;
 }
 
-.page-header > * {
+.page-header > :where(:not(.hero-art)) {
   position: relative;
   z-index: 1;
 }

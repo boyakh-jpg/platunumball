@@ -125,6 +125,7 @@ export default function ProfileAchievements({ app }) {
       className="profile-achievements-page"
       hero={(
         <PageHeader
+          motif="trophy"
           title="아이콘 업적"
           actions={<Button as={Link} variant="secondary" to="/app/profile">프로필로</Button>}
         />

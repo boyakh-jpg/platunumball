@@ -1675,7 +1675,7 @@ test("hero inner boards share one restrained solid surface system", () => {
   );
   assert.match(
     primitiveStyles,
-    /\.ui-page-hero:not\(\.rank-summary-grid, \.page-header, \.team-hub-hero, \.arena-recruit-hero\)::before,\s*html\[data-theme\] \.app-main \.ui-page-hero:not\(\.rank-summary-grid\)::after,[\s\S]*?\.auth-shell\)::after\s*\{[^}]*content:\s*none;[^}]*display:\s*none;/,
+    /\.ui-page-hero:not\(\.rank-summary-grid\)::before,\s*html\[data-theme\] \.app-main \.ui-page-hero:not\(\.rank-summary-grid\)::after,[\s\S]*?\.auth-shell\)::after\s*\{[^}]*content:\s*none;[^}]*display:\s*none;/,
   );
   assert.doesNotMatch(`${tokenStyles}\n${primitiveStyles}\n${pageFrameSource}`, /ui-page-hero-(?:media-height|compact-media-height)|ui-page-hero--compact/);
   assert.doesNotMatch(primitiveStyles, /\.ui-page-hero:not\(\.rank-summary-grid\)\s*\{[^}]*min-height:\s*0;/);
@@ -2019,11 +2019,9 @@ test("구장 등록 주소와 중복 후보는 폼 흐름 안에서 세로로 �
   assert.doesNotMatch(globalSurfaceStyles, /\.settings-page \.settings-address-results/);
 });
 
-test("구장 프로필 hero는 공용 구장 배경과 항목명이 있는 정보 뱃지를 사용한다", () => {
-  assert.match(
-    visualSystemStyles,
-    /\.card\.court-detail-hero::before\s*\{[\s\S]*?var\(--bg-court\) var\(--hero-bg-position-court\)/,
-  );
+test("구장 프로필 hero는 공용 중립색과 림 그래픽, 항목명이 있는 정보 뱃지를 사용한다", () => {
+  assert.match(courtDetailSource, /<HeroArtwork motif="basket" placement="detail" \/>/);
+  assert.match(primitiveStyles, /\.court-detail-hero\s*\{[^}]*--ui-hero-backdrop:\s*none;[^}]*--ui-hero-base:\s*var\(--ui-box-bg\);/);
   assert.match(courtDetailSource, /실내외 · \{court\.type/);
   assert.match(courtDetailSource, /바닥 · \{getCourtSurfaceLabel\(court\)\}/);
   assert.match(courtDetailSource, /코트 형태 · \{getCourtLayoutLabel\(court\)\}/);

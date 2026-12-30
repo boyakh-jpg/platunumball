@@ -231,9 +231,7 @@ html[data-theme] .ui-button.ui-button-secondary:active:not(:disabled) {
   scrollbar-width: none;
 }
 
-.ui-folder-tabs::-webkit-scrollbar {
-  display: none;
-}
+.ui-folder-tabs::-webkit-scrollbar { display: none; }
 
 .ui-option-grid {
   display: grid;
@@ -244,9 +242,7 @@ html[data-theme] .ui-button.ui-button-secondary:active:not(:disabled) {
   min-width: 0;
 }
 
-.ui-option-grid.is-three {
-  --ui-option-columns: 3;
-}
+.ui-option-grid.is-three { --ui-option-columns: 3; }
 
 .ui-option-grid > button {
   min-width: 0;
@@ -790,6 +786,11 @@ html[data-theme] .ui-design-app .ui-filter-row > * {
 }
 
 @media (max-width: 720px) {
+  .ui-folder-tabs button {
+    padding-inline: var(--space-1);
+    font-size: var(--font-size-caption);
+  }
+
   .ui-folder-tabs button,
   html[data-theme] .app-main .ui-segmented-control:not(.create-choice-segments):not([role="radiogroup"]):not(.ui-filter-row) > button,
   html[data-theme] .ui-design-app .ui-filter-row > button {

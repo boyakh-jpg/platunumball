@@ -235,7 +235,7 @@ export default function Notifications({ app }) {
   };
 
   return (
-    <PageFrame hero={<PageHeader title="알림" actions={
+    <PageFrame hero={<PageHeader motif="whistle" title="알림" actions={
         <Button variant="secondary" disabled={!totalUnreadCount || Boolean(notificationReadPendingId)} onClick={() => { void readNotifications("all", app.actions.markAllNotificationsRead); }}>
           {notificationReadPendingId === "all" ? "처리 중" : "모두 읽음"}
         </Button>

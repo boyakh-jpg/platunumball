@@ -160,8 +160,6 @@ html[data-theme="light"] .rank-mode-pill {
 .player-hover-team > span,
 .team-hover-tier,
 .team-hover-stats > span,
-.court-hover-address,
-.court-hover-note,
 .referee-hover-tier > span {
   background-color: rgba(255, 255, 255, 0.045);
   background-image: none;
@@ -543,8 +541,6 @@ html[data-theme="light"] .player-hover-tier-grid > span,
 html[data-theme="light"] .player-hover-team > span,
 html[data-theme="light"] .team-hover-tier,
 html[data-theme="light"] .team-hover-stats > span,
-html[data-theme="light"] .court-hover-address,
-html[data-theme="light"] .court-hover-note,
 html[data-theme="light"] .referee-hover-tier > span {
   background-color: var(--ui-control-group-bg);
   background-image: none;

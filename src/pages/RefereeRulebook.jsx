@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { ArrowLeft, BookOpen, ClipboardCheck, ShieldCheck } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import Badge from "../components/common/Badge.jsx";
@@ -112,6 +113,7 @@ export default function RefereeRulebook({ theme = "dark" }) {
         <Button as={Link} variant="secondary" to="/app/settings">
           <ArrowLeft size={16} /> 설정
         </Button>
+        <HeroArtwork motif="whistle" />
       </header>
 
       <Card className="referee-rulebook-intro">

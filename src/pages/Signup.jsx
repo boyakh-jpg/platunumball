@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
@@ -232,6 +233,7 @@ export default function Signup({ app, auth }) {
           <h1>가입 정보 설정</h1>
         </div>
         {!setupRequired ? <Button as={Link} variant="secondary" to={redirectTo}><ArrowLeft size={17} /> 프로필로</Button> : null}
+        <HeroArtwork motif="jersey" placement="side" />
       </header>
 
       <div className="content-grid signup-setup-grid">

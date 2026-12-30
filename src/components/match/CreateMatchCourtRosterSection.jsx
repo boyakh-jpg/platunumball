@@ -1,3 +1,4 @@
+import { Info, X } from "lucide-react";
 import InlineValidatedInput from "../common/InlineValidatedInput.jsx";
 import { CreationDisclosure } from "./MatchCreationWizard.jsx";
 
@@ -126,10 +127,10 @@ export function CreateMatchCourtRosterSection({ context }) {
                 </div>
                 <div className="create-selected-court-actions">
                   <Button type="button" variant="secondary" size="sm" onClick={() => setCourtDetailCourtId(selectedCourt.id)}>
-                    구장 정보
+                    <Info size={16} /> 구장 정보
                   </Button>
                   <Button type="button" variant="secondary" size="sm" onClick={clearSelectedCourt}>
-                    선택 취소
+                    <X size={16} /> 선택 취소
                   </Button>
                 </div>
               </div>

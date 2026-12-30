@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CalendarDays } from "lucide-react";
@@ -205,6 +206,7 @@ export default function Recorder({ app }) {
             <span className="eyebrow">PLAY</span>
             <h1>플레이</h1>
           </div>
+          <HeroArtwork motif="whistle" placement="side" />
         </header>
 
         {!matches.length ? recorderPending ? (

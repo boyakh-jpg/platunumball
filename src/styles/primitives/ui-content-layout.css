@@ -215,7 +215,8 @@ html[data-theme] .app-main .ui-button-block:not(.provider-button):not(.match-rec
 
 .app-main .page-header,
 .app-main .team-hub-hero,
-.app-main .arena-recruit-hero {
+.app-main .arena-recruit-hero,
+.court-detail-hero {
   --ui-hero-backdrop: none;
   --ui-hero-base: var(--ui-box-bg);
   --ui-image-hero-title-color: var(--text);
@@ -524,7 +525,7 @@ html[data-theme] .provider-test > span {
   font-size: var(--font-size-caption);
 }
 
-html[data-theme] .app-main .ui-page-hero:not(.rank-summary-grid, .page-header, .team-hub-hero, .arena-recruit-hero)::before,
+html[data-theme] .app-main .ui-page-hero:not(.rank-summary-grid)::before,
 html[data-theme] .app-main .ui-page-hero:not(.rank-summary-grid)::after,
 html[data-theme] :is(.guest-landing-hero, .auth-shell)::before,
 html[data-theme] :is(.guest-landing-hero, .auth-shell)::after {

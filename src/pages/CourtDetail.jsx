@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Building2, CalendarDays, Clock3, ExternalLink, Flag, MapPin, Phone, Star, Trophy } from "lucide-react";
@@ -295,7 +296,7 @@ export default function CourtDetail({ app, courtId: courtIdProp = "", embedded =
             {typeof court.paid === "boolean" ? <Badge>이용료 · {court.paid ? "유료" : "무료"}</Badge> : null}
           </div>
         </div>
-        <div className="ui-action-row court-detail-actions">
+        <div className="ui-action-row ui-action-row-equal court-detail-actions">
           <Button as="a" variant="secondary" size="sm" className="court-map-link ui-liquid-glass" href={mapUrl} target="_blank" rel="noreferrer">
             지도 보기 <ExternalLink size={15} />
           </Button>
@@ -303,6 +304,7 @@ export default function CourtDetail({ app, courtId: courtIdProp = "", embedded =
             <Flag size={15} /> 정보 수정 신고
           </Button>
         </div>
+        <HeroArtwork motif="basket" placement="detail" />
       </Card>
 
       {correctionOpen ? (

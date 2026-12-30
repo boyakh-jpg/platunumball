@@ -141,7 +141,7 @@ export default function AdminPageView({ controller }) {
   return (
     <PageFrame
       className="admin-page"
-      hero={<PageHeader title={RECEIPT_SHELL_COPY.ko.admin} />}
+      hero={<PageHeader motif="whistle" title={RECEIPT_SHELL_COPY.ko.admin} />}
       navigation={<nav className="admin-section-tabs" aria-label="관리자 업무">
         <div className="ui-filter-row" role="group" aria-label="관리자 업무 그룹">
           {ADMIN_SECTION_GROUPS.map((group) => {

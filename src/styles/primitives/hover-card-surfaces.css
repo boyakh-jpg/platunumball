@@ -23,6 +23,7 @@
 
 .player-hover-head em,
 .player-hover-team em,
+.court-hover-head em,
 .court-hover-address span,
 .court-hover-note span,
 .referee-hover-head em,
@@ -118,17 +119,14 @@
   height: 48px;
   place-items: center;
   overflow: hidden;
-  border: var(--ui-stroke-width) solid color-mix(in srgb, var(--rb-orange) 58%, var(--card-border));
   border-radius: var(--radius-md);
-  background: var(--rb-orange);
-  color: #fff;
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--rb-orange) 24%, transparent);
+  background: color-mix(in srgb, var(--rb-orange) 13%, transparent);
+  color: var(--accent-text);
 }
 
 .court-hover-icon svg {
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 2px 4px rgba(75, 30, 0, 0.38));
 }
 
 .court-hover-icon-compact {
@@ -136,59 +134,91 @@
   height: 28px;
   flex: 0 0 auto;
   border-radius: var(--radius-xs);
-  box-shadow: 0 5px 12px color-mix(in srgb, var(--rb-orange) 20%, transparent);
 }
 
-.court-hover-address,
-.court-hover-note {
+.court-hover-head strong {
+  font-size: 1.08rem;
+  line-height: 1.32;
+}
+
+.court-hover-address {
   display: grid;
-  gap: var(--space-2);
-  border: var(--ui-stroke-width) solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.045);
-  padding: 8px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  color: var(--muted);
 }
 
-.court-hover-address b,
-.court-hover-note b {
-  color: var(--status-warning-text);
-  font-size: 0.72rem;
-  font-weight: 950;
+.court-hover-address svg {
+  margin-top: 0.1em;
 }
 
 .court-hover-address span,
 .court-hover-note span {
   overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.court-hover-note {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.court-hover-note b {
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.court-hover-activity,
+.court-hover-activity > span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.court-hover-activity {
+  justify-content: space-between;
+  border-top: var(--ui-stroke-width) solid var(--ui-card-border);
+  padding-top: var(--space-6);
+}
+
+.court-hover-activity,
+.court-hover-missing,
+.court-hover-stats em {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.court-hover-activity b,
+.court-hover-stats b {
+  color: var(--text);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.court-hover-activity svg {
+  color: var(--status-warning-text);
 }
 
 .court-hover-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ui-control-group-gap);
 }
 
 .court-hover-stats > span {
-  display: grid;
-  gap: var(--space-1);
-  border: var(--ui-stroke-width) solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.045);
-  padding: 8px;
-}
-
-.court-hover-stats b {
-  color: var(--text);
-  font-size: 0.8rem;
-}
-
-.court-hover-stats em {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 3px;
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-style: normal;
-  font-weight: 850;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  border-radius: var(--radius-xs);
+  padding: var(--space-4) var(--space-5);
+}
+
+.court-hover-stats > span:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .referee-hover-grade {

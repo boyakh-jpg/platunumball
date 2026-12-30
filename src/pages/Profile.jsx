@@ -239,6 +239,7 @@ export default function Profile({ app }) {
       className="profile-page"
       hero={(
         <PageHeader
+          motif="jersey"
           title="프로필"
           actions={(
             <>

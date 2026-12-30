@@ -3,12 +3,8 @@
   span.team-hover-card.touch-open,
   span.court-hover-card.touch-open,
   span.referee-hover-card.touch-open {
-    top: auto;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    left: 12px;
     min-width: 0;
     max-width: calc(100% - 24px);
-    max-height: min(78dvh, 560px);
     border-radius: var(--radius-md);
     padding: 14px;
   }
@@ -40,10 +36,6 @@
   }
 
   span.player-hover-card.touch-open .player-hover-tier-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  span.court-hover-card.touch-open .court-hover-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

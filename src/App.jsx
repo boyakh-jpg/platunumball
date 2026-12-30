@@ -283,7 +283,7 @@ export default function App() {
             <Route path="/app/players/:playerId" element={<PlayerDetail app={app} />} />
             <Route path="/app/referees/:refereeId" element={<RefereeDetail app={app} />} />
             <Route path="/app/profile" element={guestPreview ? (
-              <PageFrame hero={<PageHeader title="프로필" />} navigation={<MyNavigation />}>
+              <PageFrame hero={<PageHeader motif="jersey" title="프로필" />} navigation={<MyNavigation />}>
                 <ProfileNavigation app={app} guestPreview />
                 <GuestAccessNotice title="내 정보는 로그인 후 확인할 수 있습니다" description="로그인하면 프로필, 랭크, 업적과 경기 기록을 불러옵니다." />
               </PageFrame>

@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { CalendarDays, ChevronDown, ChevronUp, ClipboardCheck, PlusCircle, SlidersHorizontal } from "lucide-react";
@@ -52,6 +53,7 @@ export default function RecruitingPageView({
             <ClipboardCheck className="ui-action-icon" size={18} /> 기록하기
           </Button>
         </div>
+        <HeroArtwork motif="shoe" placement="lobby" />
       </section>
 
       <section ref={queueControlsRef} tabIndex={-1} aria-label="경기 찾기 조건" className={queueControlsOpen ? "arena-queue-controls ui-design-soft-surface" : "arena-queue-controls ui-design-soft-surface collapsed"}>

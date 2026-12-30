@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Eye, Flame, Image as ImageIcon, MessageCircle, PenLine, Pin, ThumbsUp } from "lucide-react";
@@ -67,6 +68,7 @@ export default function Community({ app }) {
         <div className="ui-page-hero__copy">
           <h1>게시판</h1>
         </div>
+        <HeroArtwork motif="shoe" placement="side" />
       </header>
 
       {controller.popularPosts.length ? (

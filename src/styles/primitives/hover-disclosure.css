@@ -103,7 +103,10 @@ button.ui-choice-tile,
 }
 .court-hover-card.touch-open .court-hover-actions .hover-card-action {
   min-width: 0;
-  padding-inline: 8px;
+  min-height: var(--ui-button-height-sm);
+  padding-inline: var(--space-4);
+  background: var(--ui-button-bg-active);
+  color: var(--ui-button-color-active);
   white-space: nowrap;
 }
 .court-hover-card.touch-open .court-hover-actions .hover-card-action-secondary {

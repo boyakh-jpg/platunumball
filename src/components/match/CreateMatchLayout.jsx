@@ -1,3 +1,4 @@
+import HeroArtwork from "../common/HeroArtwork.jsx";
 import { useLayoutEffect, useRef } from "react";
 import { CreateMatchIntentSection } from "./CreateMatchIntentSection.jsx";
 import { CreateMatchDetailsSection } from "./CreateMatchDetailsSection.jsx";
@@ -81,6 +82,7 @@ export function CreateMatchLayout({ context }) {
             </label>
           ) : null}
         </div>
+        <HeroArtwork motif="basket" placement="side" />
       </header> : null}
 
       <MatchCreationWizardNav currentStep={wizardStep} steps={creationWizardSteps} onStepChange={goToWizardStep} disabled={submitting} />

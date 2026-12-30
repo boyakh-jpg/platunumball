@@ -1,9 +1,9 @@
-import { ExternalLink, MapPin, MapPinned, Navigation, Star } from "lucide-react";
+import { ChevronRight, MapPin, MapPinned, Navigation, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import HoverPortal, { HoverCardCloseButton, HoverCardTrigger } from "../common/HoverPortal.jsx";
 import useHoverCardInteraction from "../../hooks/useHoverCardInteraction.js";
 import { COURTS } from "../../lib/constants.js";
-import { getCourtKindLabel, getCourtLayoutLabel, getCourtMapUrl, getCourtPaidLabel, getCourtSurfaceLabel } from "../../lib/courts.js";
+import { getCourtAddress, getCourtKindLabel, getCourtLayoutLabel, getCourtLocationNote, getCourtMapUrl, getCourtPaidLabel, getCourtSurfaceLabel } from "../../lib/courts.js";
 import { getCourtHashtag } from "../../lib/handles.js";
 
 export function CourtIdentityIcon({ compact = false, className = "" }) {
@@ -23,9 +23,16 @@ function resolveCourt(court, courtName = "") {
     region: "",
     type: "",
     addressText: "",
-    locationNote: "등록된 위치 정보가 없습니다.",
+    locationNote: "",
   };
 }
+
+const courtFacts = [
+  ["형태", getCourtLayoutLabel],
+  ["바닥", getCourtSurfaceLabel],
+  ["유형", getCourtKindLabel],
+  ["비용", getCourtPaidLabel],
+];
 
 export default function CourtHoverCard({ court, courtId = "", courtName = "", children, className = "" }) {
   const resolvedCourt = resolveCourt(court, courtName);
@@ -49,8 +56,16 @@ export default function CourtHoverCard({ court, courtId = "", courtName = "", ch
   const averageRating = Number(reviewSummary.adjustedRating ?? reviewSummary.averageRating ?? resolvedCourt.adjustedRating ?? resolvedCourt.rating ?? 0);
   const completedMatchCount = Number(resolvedCourt.completedMatchCount ?? 0);
   const recentReviews = reviewSummary.recentReviews ?? resolvedCourt.recentReviews ?? [];
-  const ratingLabel = reviewCount && averageRating ? `${averageRating.toFixed(1)} 보정` : "리뷰 없음";
-  const address = resolvedCourt.roadAddress || resolvedCourt.addressText || resolvedCourt.jibunAddress;
+  const address = [getCourtAddress(resolvedCourt), resolvedCourt.detailAddress].filter(Boolean).join(" ");
+  const locationNote = getCourtLocationNote(resolvedCourt.locationNote);
+  const context = [resolvedCourt.region, resolvedCourt.type || resolvedCourt.indoorOutdoor].filter(Boolean).join(" · ");
+  const facts = [];
+  const missing = [];
+  for (const [label, format] of courtFacts) {
+    const value = format(resolvedCourt);
+    if (value === format()) missing.push(label);
+    else facts.push([label, value]);
+  }
 
   return (
     <HoverCardTrigger
@@ -77,25 +92,51 @@ export default function CourtHoverCard({ court, courtId = "", courtName = "", ch
           <span>
             <strong>{resolvedCourt.name}</strong>
             <span className="hover-hashtag">{getCourtHashtag(resolvedCourt)}</span>
-            <em>{resolvedCourt.region || "지역 미정"} · {resolvedCourt.type || "유형 미정"}</em>
+            {context ? <em>{context}</em> : null}
           </span>
         </span>
         <span className="court-hover-address">
-          <b>주소</b>
-          <span>{[address, resolvedCourt.detailAddress].filter(Boolean).join(" ") || "주소 등록 필요"}</span>
+          <MapPin size={15} aria-hidden="true" />
+          <span>{address}</span>
         </span>
-        <span className="court-hover-note">
-          <b>찾아가는 메모</b>
-          <span>{resolvedCourt.locationNote || "현장 접근 메모 없음"}</span>
+        <span className="court-hover-activity">
+          <span>
+            <Star size={14} fill={reviewCount ? "currentColor" : "none"} aria-hidden="true" />
+            {reviewCount && averageRating ? <b>보정 {averageRating.toFixed(1)}</b> : null}
+            {reviewCount ? `리뷰 ${reviewCount}개` : "리뷰 없음"}
+          </span>
+          <span>이용 기록 <b>{completedMatchCount}경기</b></span>
         </span>
-        <span className="court-hover-stats">
-          <span><b>{getCourtSurfaceLabel(resolvedCourt)}</b><em>바닥</em></span>
-          <span><b>{getCourtLayoutLabel(resolvedCourt)}</b><em>형태</em></span>
-          <span><b>{getCourtKindLabel(resolvedCourt)}</b><em>유형</em></span>
-          <span><b>{getCourtPaidLabel(resolvedCourt)}</b><em>비용</em></span>
-          <span><b>{completedMatchCount}경기</b><em>이용 기록</em></span>
-          <span><b>{ratingLabel}</b><em><Star size={12} /> 리뷰 {reviewCount}개</em></span>
+        {facts.length ? (
+          <span className="court-hover-stats">
+            {facts.map(([label, value]) => (
+              <span key={label}><em>{label}</em><b>{value}</b></span>
+            ))}
+          </span>
+        ) : null}
+        {missing.length ? <span className="court-hover-missing">{missing.join(" · ")} 확인 필요</span> : null}
+        <span className="court-hover-actions">
+          {courtPath ? (
+            <Link className="ui-compact-action hover-card-action" to={courtPath} onClick={(event) => {
+              event.stopPropagation();
+              closePinned();
+            }}>
+              구장 정보 <ChevronRight size={16} />
+            </Link>
+          ) : null}
+          <a className="ui-compact-action hover-card-action hover-card-action-secondary" href={mapUrl} target="_blank" rel="noreferrer" onClick={(event) => {
+            event.stopPropagation();
+            closePinned();
+          }}>
+            <Navigation size={16} /> 지도 보기
+          </a>
         </span>
+        {locationNote ? (
+          <span className="court-hover-note">
+            <b>찾아가는 메모</b>
+            <span>{locationNote}</span>
+          </span>
+        ) : null}
         {recentReviews.length ? (
           <span className="court-hover-reviews">
             <b>최근 리뷰</b>
@@ -107,22 +148,6 @@ export default function CourtHoverCard({ court, courtId = "", courtName = "", ch
             ))}
           </span>
         ) : null}
-        <span className="court-hover-actions">
-          {courtPath ? (
-            <Link className="ui-compact-action hover-card-action" to={courtPath} onClick={(event) => {
-              event.stopPropagation();
-              closePinned();
-            }}>
-              <MapPin size={16} /> 상세 프로필 보기
-            </Link>
-          ) : null}
-          <a className="ui-compact-action hover-card-action hover-card-action-secondary" href={mapUrl} target="_blank" rel="noreferrer" onClick={(event) => {
-            event.stopPropagation();
-            closePinned();
-          }}>
-            <Navigation size={16} /> 지도 보기 <ExternalLink size={14} />
-          </a>
-        </span>
       </HoverPortal>
     </HoverCardTrigger>
   );

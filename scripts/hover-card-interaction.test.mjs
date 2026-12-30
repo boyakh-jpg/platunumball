@@ -80,7 +80,11 @@ test("matching host and court actions do not fall through to the room card", asy
   assert.doesNotMatch(recruiting, /<PlayerHoverCard user=\{host\} teams=\{app\.state\.teams\} as="span">/);
   assert.match(recruiting, /courtId=\{post\.courtId\}/);
   assert.match(room, /courtId=\{selectedPost\.courtId\}/);
-  assert.match(court, /상세 프로필 보기/);
+  assert.match(court, /구장 정보/);
+  assert.match(court, /getCourtAddress\(resolvedCourt\)/);
+  assert.match(court, /recentReviews\.slice\(0, 3\)/);
+  assert.match(court, /missing\.join\(" · "\)/);
+  assert.doesNotMatch(court, /등록된 위치 정보가 없습니다|현장 접근 메모 없음/);
   assert.match(court, /지도 보기/);
   assert.match(disclosure, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
   assert.match(disclosure, /\.hover-card-action:only-child \{\s*grid-column: 1 \/ -1;/);

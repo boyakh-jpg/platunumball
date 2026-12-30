@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, CalendarClock, ClipboardCheck, MapPin, Swords, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -140,6 +141,7 @@ export default function Season({ app }) {
           <p>{season.name} · {season.subtitle}</p>
         </div>
         <Badge tone="gold">진행 중</Badge>
+        <HeroArtwork motif="trophy" placement="side" />
       </header>
 
       {canonicalRankings.loading && !canonicalRankings.data ? (

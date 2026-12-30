@@ -844,7 +844,7 @@ test("tokens.css exclusively owns global custom properties and border widths", (
   assert.deepEqual(literalBorders, []);
 });
 
-test("important is limited to inline-position and inline-layout overrides", () => {
+test("important is limited to the map picker footer layout", () => {
   const violations = [];
   let declarationCount = 0;
 
@@ -855,25 +855,13 @@ test("important is limited to inline-position and inline-layout overrides", () =
       const rule = declaration.parent;
       const context = getAtRuleContext(rule);
       const selector = normalizeSelector(rule.selector);
-      const allowedHoverPosition = (
-        file === "src/styles/features/rating-notifications.css"
-        && context === "@media (hover: none), (pointer: coarse)"
-        && selector.includes("span.player-hover-card.touch-open")
-        && ["top", "left", "max-height"].includes(declaration.prop)
-      );
-      const allowedMobilePortal = (
-        file === "src/styles/features/match-create-responsive.css"
-        && context === "@media (max-width: 1079px)"
-        && selector === ".hover-portal-card.touch-open"
-        && ["top", "bottom", "max-height"].includes(declaration.prop)
-      );
       const allowedInlineFooter = (
         file === "src/styles/features/admin-court-controls.css"
         && context === "@media (max-width: 520px)"
         && selector === ".naver-pin-picker-footer"
         && declaration.prop === "align-items"
       );
-      if (!allowedHoverPosition && !allowedMobilePortal && !allowedInlineFooter) {
+      if (!allowedInlineFooter) {
         violations.push(
           `${file}:${declaration.source.start.line} ${context} ${selector} ${declaration.prop}`,
         );
@@ -881,7 +869,7 @@ test("important is limited to inline-position and inline-layout overrides", () =
     });
   }
 
-  assert.equal(declarationCount, 4);
+  assert.equal(declarationCount, 1);
   assert.deepEqual(violations, []);
 });
 

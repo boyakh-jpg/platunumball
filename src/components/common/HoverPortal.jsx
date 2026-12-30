@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
+import { X } from "lucide-react";
 import { createPortal } from "react-dom";
 
 function getPosition(anchor, width, cardHeight) {
@@ -85,7 +86,7 @@ export function HoverCardCloseButton({ onClose }) {
         onClose();
       }}
     >
-      X
+      <X size={17} aria-hidden="true" />
     </button>
   );
 }
@@ -153,7 +154,12 @@ export default function HoverPortal({
       aria-hidden={position ? undefined : true}
       className={className}
       role="tooltip"
-      style={position ?? measuringStyle}
+      style={position ? {
+        "--hover-anchor-top": `${position.top}px`,
+        "--hover-anchor-left": `${position.left}px`,
+        "--hover-anchor-height": `${position.maxHeight}px`,
+        width: position.width,
+      } : measuringStyle}
     >
       {children}
     </span>,

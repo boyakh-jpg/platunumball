@@ -306,23 +306,6 @@ html[data-theme="light"] .rank-home .rank-tier-rail .rank-mode-pill {
   -webkit-backdrop-filter: var(--ui-profile-popup-backdrop-filter);
   backdrop-filter: var(--ui-profile-popup-backdrop-filter);
 }
-.card.court-detail-hero {
-  position: relative;
-  isolation: isolate;
-  background: var(--card-bg-strong);
-}
-.card.court-detail-hero::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: var(--bg-court) var(--hero-bg-position-court) / var(--hero-bg-size) no-repeat;
-  content: "";
-  pointer-events: none;
-}
-.card.court-detail-hero > * {
-  position: relative;
-  z-index: 1;
-}
 .court-hover-card :is(em, i) {
   font-style: normal;
 }
@@ -332,7 +315,6 @@ html[data-theme="light"] .rank-home .rank-tier-rail .rank-mode-pill {
   padding: 0;
 }
 .court-hover-card .court-hover-stats > span {
-  border-color: var(--ui-card-border);
   background: var(--ui-control-bg);
 }
 .ui-segmented-control,

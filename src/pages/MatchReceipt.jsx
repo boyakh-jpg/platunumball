@@ -1,3 +1,4 @@
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, CheckCircle2, Copy, Download, House, ImagePlus, MapPin, RotateCcw, Share2, Swords, Trash2, XCircle } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -1281,6 +1282,7 @@ export default function MatchReceipt({ auth, app }) {
             <House aria-hidden="true" size={17} /> {receiptCopy.home}
           </Button>
         </nav>
+        <HeroArtwork motif="basket" placement="side" />
       </header>
       <div className="match-receipt-page-controls">
         <div className="match-receipt-locale-switch" role="group" aria-label="Receipt language">
