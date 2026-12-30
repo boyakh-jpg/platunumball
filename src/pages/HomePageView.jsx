@@ -58,7 +58,7 @@ function GuestHomePage() {
           <div className="home-rank-board-head ui-page-hero ui-design-app-hero">
             <div className="rank-hero-top ui-page-hero__copy"><div><h1>오늘 농구를 시작하세요</h1><p>경기를 찾고, 함께 뛰고, 내 기록을 쌓으세요.</p></div></div>
             <aside className="home-hero-board ui-liquid-glass" aria-label="공개 코트 요약">
-              <Link className="home-hero-next" to="/app/recruiting"><span><CalendarDays size={16} /> COURT OPEN</span><strong>공개 매칭 둘러보기</strong><em>실제 모집 중인 경기방을 확인하세요.</em><ArrowUpRight size={18} aria-hidden="true" /></Link>
+              <Link className="home-hero-next" to="/app/recruiting"><span><CalendarDays size={16} /> 경기 찾기</span><strong>공개 매칭 둘러보기</strong><em>시간과 구장이 맞는 경기를 찾아보세요.</em><ArrowUpRight size={18} aria-hidden="true" /></Link>
               <div className="home-hero-stats"><span><strong>찾기</strong><em>내 주변 경기</em></span><span><strong>참가</strong><em>함께 농구</em></span><span><strong>기록</strong><em>내 랭크 성장</em></span></div>
             </aside>
           </div>
@@ -115,7 +115,7 @@ export default function HomePageView({
         <SearchPicker
           value={query}
           onChange={setQuery}
-          placeholder="이름, 팀명, 코트명, 경기 일련번호를 바로 검색"
+          placeholder="선수, 팀, 구장, 경기 번호 검색"
           items={searchResults}
           remoteSearchType="all"
           mapRemoteItem={mapRemoteHomeSearchItem}
@@ -138,7 +138,7 @@ export default function HomePageView({
           <div className="home-rank-board-head ui-page-hero ui-design-app-hero">
             <div className="rank-hero-top ui-page-hero__copy">
               <div>
-                <h1>{user.name}님의 오늘 코트 현황</h1>
+                <h1>{user.name}님의 코트</h1>
                 <p>{user.region} · {user.position} · 통합 {getPlayerRatingSummary(user)}</p>
               </div>
             </div>
@@ -151,9 +151,9 @@ export default function HomePageView({
                   openMatchRoom(nextUpcomingMatch.id);
                 } : undefined}
               >
-                <span><CalendarDays size={16} /> {nextUpcomingMatch ? "NEXT MATCH" : "COURT OPEN"}</span>
-                <strong>{nextUpcomingLine ? `${nextUpcomingLine.side.name} vs ${nextUpcomingLine.opponent.name}` : "예정된 경기 없음"}</strong>
-                <em>{nextUpcomingMatch ? `${getRoomScheduleLabel(nextUpcomingMatch)} · ${nextUpcomingMatch.court || "구장 미정"}` : "새 매칭을 찾아 다음 경기를 잡으세요."}</em>
+                <span><CalendarDays size={16} /> {nextUpcomingMatch ? "다음 경기" : "경기 찾기"}</span>
+                <strong>{nextUpcomingLine ? `${nextUpcomingLine.side.name} vs ${nextUpcomingLine.opponent.name}` : "다음 경기는 어디서?"}</strong>
+                <em>{nextUpcomingMatch ? `${getRoomScheduleLabel(nextUpcomingMatch)} · ${nextUpcomingMatch.court || "구장 미정"}` : "모집 중인 경기 보기"}</em>
                 <ArrowUpRight size={18} aria-hidden="true" />
               </Link>
               <div className="home-hero-stats">

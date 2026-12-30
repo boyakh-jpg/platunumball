@@ -46,7 +46,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1);
+  gap: var(--space-4);
   min-width: 0;
 }
 
@@ -58,13 +58,13 @@
   justify-content: center;
   min-height: var(--ui-match-badge-min-height);
   max-width: 100%;
-  border: var(--ui-stroke-width) solid color-mix(in srgb, var(--match-list-badge-color) 30%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--match-list-badge-color) 14%, transparent);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: color-mix(in srgb, var(--match-list-badge-color) 11%, transparent);
   color: var(--match-list-badge-text);
-  padding: 2px 6px;
-  font-size: 10px;
-  font-weight: 950;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-control);
   line-height: 1;
   white-space: nowrap;
 }
@@ -75,7 +75,8 @@
 }
 
 .match-list-badge[data-tone="neutral"] {
-  --match-list-badge-color: var(--rb-muted);
+  --match-list-badge-color: transparent;
+  padding-inline: 0;
   --match-list-badge-text: var(--rb-muted);
 }
 
@@ -100,15 +101,21 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2);
   min-width: 0;
   margin: 0;
   overflow: visible;
   color: var(--rb-muted);
-  font-size: 12px;
-  font-weight: 800;
+  font-size: var(--font-size-body-sm);
+  font-weight: var(--font-weight-body);
   line-height: 1.25;
   white-space: normal;
+}
+
+.match-list-card__schedule {
+  color: var(--rb-text);
+  font-weight: var(--font-weight-title);
+  font-variant-numeric: tabular-nums;
 }
 
 .match-list-card__meta svg {
@@ -199,23 +206,22 @@
 .match-list-summary__detail {
   min-width: 0;
   color: var(--rb-muted);
-  font-size: 11px;
-  font-weight: 850;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-support);
   line-height: 1.15;
   overflow-wrap: anywhere;
   white-space: normal;
 }
 
-.match-list-summary__detail {
-  color: var(--status-warning-text);
-}
-
 .match-list-card__action {
   grid-area: action;
-  align-self: stretch;
+  --ui-card-action-align: center;
+  --ui-card-action-min-height: var(--ui-button-touch-height);
+  --ui-card-action-height: var(--ui-button-touch-height);
+  margin-block: var(--space-3);
   width: 100%;
   min-width: 0;
-  font-weight: 950;
+  font-weight: var(--font-weight-control);
 }
 
 @container (min-width: 761px) and (max-width: 959px) {
@@ -236,9 +242,9 @@
 @container (max-width: 760px) {
   .match-list-card {
     --ui-card-padding: 0;
-    grid-template-columns: minmax(0, 1fr) minmax(88px, 104px);
+    grid-template-columns: minmax(0, 1fr) minmax(80px, 5.5rem);
     grid-template-areas:
-      "main action"
+      "main main"
       "summary action";
     gap: 0;
   }
@@ -271,9 +277,9 @@
 
 @media (max-width: 560px) {
   .match-list-card {
-    grid-template-columns: minmax(0, 1fr) minmax(88px, 104px);
+    grid-template-columns: minmax(0, 1fr) minmax(80px, 5.5rem);
     grid-template-areas:
-      "main action"
+      "main main"
       "summary action";
   }
 

@@ -57,7 +57,7 @@ export default function RecruitingPageView({
       <section ref={queueControlsRef} tabIndex={-1} aria-label="경기 찾기 조건" className={queueControlsOpen ? "arena-queue-controls ui-design-soft-surface" : "arena-queue-controls ui-design-soft-surface collapsed"}>
         <div className="section-title-row arena-queue-controls-head">
           <div>
-            <strong>매치방 · {posts.length}개 표시</strong>
+            <strong>매칭방 {posts.length}개</strong>
           </div>
           <Button
             type="button"
@@ -130,7 +130,6 @@ export default function RecruitingPageView({
                   </button>
                 ))}
               </div>
-              <span className="arena-filter-count">{posts.length}개 표시</span>
             </section>
           </>
         ) : (
@@ -183,7 +182,7 @@ export default function RecruitingPageView({
               meta={(
                 <>
                   <CalendarDays size={15} />
-                  {getRoomScheduleLabel(post)} · <CourtHoverCard court={postCourt} courtId={post.courtId} courtName={post.court}>{post.court}</CourtHoverCard> ·{" "}
+                  <strong className="match-list-card__schedule">{getRoomScheduleLabel(post)}</strong> · <CourtHoverCard court={postCourt} courtId={post.courtId} courtName={post.court}>{post.court}</CourtHoverCard> ·{" "}
                   {hostTeam ? (
                     <TeamHoverCard team={hostTeam} as="span">{hostTeam.name}</TeamHoverCard>
                   ) : post.teamId && hostTeamName ? (

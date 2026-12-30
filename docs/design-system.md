@@ -4,7 +4,7 @@
 
 ## 2026-08-15 전역 타이포·상태 위계
 
-1. 사용자 표시 글자 굵기는 공용 의미 토큰을 사용한다. 보조 문구 `600`, 본문 `700`, control `800`, 제목 `900`을 기본으로 하며 화면별 숫자 override를 추가하지 않는다.
+1. 사용자 표시 글자 굵기는 공용 의미 토큰을 사용한다. 보조 문구 `500`, 본문 `560`, control `660`, 제목 `780`을 기본으로 하며 화면별 숫자 override를 추가하지 않는다.
 2. page hero는 유지한다. 제목 크기는 공용 반응형 토큰과 자연 줄바꿈을 사용하며 강제 줄바꿈, 고정 높이, 화면별 font-size override, `!important`를 사용하지 않는다. 이미지 hero의 제목·본문은 공용 image-hero 색상 토큰을 사용하고 light/dark 본문색이 덮어쓰지 않는다. 배경 전체를 가리는 gradient mask·glass surface·장식 shadow는 사용하지 않으며, 필요한 대비는 공용 text-shadow 토큰으로만 보완한다.
 3. 카드 제목만으로 의미가 분명하면 반복 영문 eyebrow와 설명을 추가하지 않는다. 비회원 제한 안내는 같은 화면에서 한 번만 제공한다.
 4. 비동기 화면은 `로딩 → 오류 → 빈 상태 → 콘텐츠` 중 하나만 표시한다. 전역 overlay loader는 최초 원격 초기화에만 사용하고 화면 데이터 갱신과 action은 해당 영역의 상태로 처리한다.
@@ -218,8 +218,8 @@
 
 ## 2026-07-25 전역 타이포그래피 굵기
 
-1. 모든 페이지의 별도 굵기 지정이 없는 사용자 표시 텍스트는 `--font-weight-body: 700`을 기본 굵기로 사용한다. 설명과 상태는 `--font-weight-support: 600`, 버튼과 입력 control은 `--font-weight-control: 800`, 제목은 `--font-weight-title: 900`을 사용한다.
-2. 스포츠 디스플레이는 기존 `700`을 유지한다. 캡션·비활성 보조 정보만 `--font-weight-min: 500`까지 허용한다.
+1. 모든 페이지의 별도 굵기 지정이 없는 사용자 표시 텍스트는 `--font-weight-body: 560`을 기본 굵기로 사용한다. 설명과 상태는 `--font-weight-support: 500`, 버튼과 입력 control은 `--font-weight-control: 660`, 제목은 `--font-weight-title: 780`을 사용한다.
+2. 스포츠 디스플레이는 `--font-weight-sports: 900`을 유지한다. 캡션·비활성 보조 정보만 `--font-weight-min: 500`까지 허용한다.
 3. 아이콘, 로고, 일러스트처럼 실제 문자가 아닌 그래픽만 굵기 기준에서 제외한다. 화면별 숫자 굵기를 추가하지 않고 공용 의미 토큰을 사용한다.
 
 ## 2026-07-25 대회 심판·지역 승인 UI
@@ -269,7 +269,7 @@
 
 1. 홈·일정·매칭·플레이·팀·프로필의 일반 content surface는 `Card`/`.ui-card`를 기준으로 한다. 배경, 테두리, radius, shadow, padding은 `--ui-card-*`와 `--ui-card-padding`에서만 정하고 page CSS가 같은 외형을 다시 선언하지 않는다. 이미지가 핵심인 hero·랭크 spotlight만 예외다.
 2. 일반 버튼은 `Button`/`.ui-button`의 `md 42px`, `sm 34px` 높이를 사용한다. 버튼과 상태 badge의 라벨은 기본 한 줄이며 모바일에서도 글자 단위로 접지 않는다. 공용 `.ui-action-row`의 자식은 내용 너비를 유지하고 실제 가로 공간이 부족할 때만 다음 줄로 이동한다. 가로 전체 확장은 `.ui-button-block`만 추가하며 홈·일정·매칭별 CTA class로 높이·색상·radius를 덮지 않는다.
-3. 일정·매칭·플레이 목록은 `MatchListCard` 하나를 사용한다. 외부 surface는 숫자 셀과 같은 `--ui-information-surface-bg`, 내부 요약은 같은 면색 위의 옅은 구분선, action은 `Button.ui-button-card-action`이 담당한다. 카드 action은 모든 너비에서 오른쪽 action rail로 카드 전체 높이를 채운다. 좁은 화면에서는 정보와 요약만 왼쪽에서 두 행으로 쌓는다. `match-list-card.css`에는 grid·gap·줄바꿈·상태 bar 같은 배치만 둔다.
+3. 일정·매칭·플레이 목록은 `MatchListCard` 하나를 사용한다. 외부 surface는 숫자 셀과 같은 `--ui-information-surface-bg`, 내부 요약은 같은 면색 위의 옅은 구분선, action은 `Button.ui-button-card-action`이 담당한다. 경기 목록 버튼은 오른쪽에서 공용 터치 높이로 중앙 정렬한다. 좁은 화면에서는 제목을 전폭으로 펼치고 요약 옆에 버튼을 둔다. `match-list-card.css`에는 grid·gap·줄바꿈·상태 bar 같은 배치만 둔다.
 4. `om-match-card`, `om-match-create`, `arena-hero-cta`, `home-search-create-button`, `wide-button`은 폐기한다. 해당 selector를 다시 추가하거나 feature CSS에서 공용 surface·CTA 외형을 덮으면 빌드의 `design-system-guards`가 실패해야 한다.
 5. 공통 디자인 변경은 primitive를 먼저 수정해 전 화면에 반영한다. 화면별 예외가 필요하면 정보 구조나 배치 차이인지 먼저 확인하고, 단순 외형 차이면 예외 selector를 만들지 않는다.
 6. 승·패·무 결과 행은 공용 정보 면색 대신 `--ui-result-win-bg`, `--ui-result-loss-bg`, `--ui-result-draw-bg`를 사용한다. 색상 의미는 상태 rail과 함께 유지하고 별도 테두리 박스를 추가하지 않는다.
@@ -505,7 +505,7 @@
 
 ## 2026-07-14 공통 화면 밀도
 
-1. 1차 페이지 최상위 섹션 간격은 데스크톱 `14px`, 모바일 `12px`를 쓴다.
+1. 1차 페이지 최상위 섹션 간격은 데스크톱 `20px`, 모바일 `14px`를 쓴다.
 2. 페이지 좌우 gutter는 `12px ~ 22px`, 2열 column 간격은 `14px`, 기본 카드 padding은 `14px`를 쓴다.
 3. 중첩 `page-stack`, 카드 목록, 설정/폼 섹션도 같은 간격 토큰을 우선 사용해 페이지별 임의 여백을 만들지 않는다.
 4. 공간 밀도를 줄여도 hero의 의도된 높이, 팀 hub hero 예외, 버튼 터치 높이, 방 슬롯 고정 크기는 유지한다.
@@ -610,8 +610,8 @@
 1. 영수증을 제외한 경기 표시 글꼴은 `--sports-display-font` 하나를 사용한다. 페이지 hero 제목, 경기 카드 대진명, 방 모달 팀명·VS·점수, 경기시계·샷클락, 티어·디비전·순위처럼 짧은 스포츠 결과에서 한글은 `KBL Jump Condensed`, 영문·숫자는 `Anton`으로 분리 렌더링한다.
 2. `Pretendard Variable`은 읽기·조작용이다. 본문, 설명, 버튼, badge, tab, input, select, 표, 알림, 채팅, 규칙·방장·초대 같은 기능 패널 제목과 로그인 문구에는 `--font-body`를 사용한다.
 3. 선수·팀 이름도 경기 대진·점수판처럼 표시되는 경우만 `--sports-display-font`를 쓰고, 프로필·검색·목록·입력에서는 Pretendard를 쓴다. 문장 전체나 두 줄 이상 설명에는 스포츠 표시 글꼴을 쓰지 않는다.
-4. Pretendard 크기는 `caption 0.72rem`, `badge 0.75rem`, `control 0.78rem`, `meta 0.82rem`, `body-sm 0.875rem`, `body 1rem`, `title-sm 1.05rem`, `title-md 1.25rem`, `section-title 1.5rem` 토큰을 사용한다. 페이지별 임의의 근접값을 새로 만들지 않는다.
-5. 굵기는 `support 700`, `body 800`, `control 900`, `title 900`을 기본으로 한다. `600`은 장문 보조 설명의 최저선일 뿐 기본값으로 사용하지 않으며, 모든 사용자 표시 텍스트는 `600` 미만을 금지한다.
+4. Pretendard 크기는 `caption 0.72rem`, `badge 0.75rem`, `control 0.8125rem`, `meta 0.82rem`, `body-sm 0.875rem`, `body 1rem`, `title-sm 1.05rem`, `title-md 1.25rem`, `section-title 1.5rem` 토큰을 사용한다. 페이지별 임의의 근접값을 새로 만들지 않는다.
+5. 보조·본문·컨트롤·제목의 굵기는 공용 의미 토큰을 따른다. 경기 숫자와 스포츠 제목만 별도 디스플레이 굵기를 사용한다.
 6. KBL Jump EB Condensed와 Anton은 `--font-weight-sports: 900`으로 맞춘다. 공용 `BoxTier Sports Display` face는 한글·영문·숫자의 행 메트릭을 `ascent 80% / descent 20% / line-gap 0%`로 통일하고, Anton 글리프만 KBL 한글의 실제 글리프 상·하단에 맞춘 전용 파생 파일을 사용한다. 영수증의 Anton 원본은 보정하지 않는다.
 7. 음수 `letter-spacing`과 런타임 `transform` 가로 축소는 쓰지 않는다. KBL Jump EB Condensed는 원본 폭을 유지하고, 공용 스포츠 표시용 Anton 파생 face만 원본 대비 가로 `5%`, 세로 `8%` 확대하고 `0.145em` 아래로 내려 한글과 시각 높이·굵기·기준선을 맞춘다. 무료 대체 글꼴이나 원본 파일 변경 없이 hero 제목·팀명·VS·점수·티어·순위 같은 짧은 경기 표시 전체는 `--sports-display-width-scale: 1.08`과 이를 사용하는 `--sports-display-width-transform`으로 추가 확대한다. 변환 기준점은 제목·팀명은 왼쪽, 점수·VS는 가운데로 둔다. 한 줄 팀명은 말줄임 경계를 유지하되 `--sports-display-team-line-height: 1.08`을 사용해 한글·영문 글리프 상하단을 자르지 않는다.
 8. 영수증 미리보기·Story·Feed 출력물은 `--receipt-sports-display-font`의 기존 `KBO Dia Gothic` 규칙을 유지한다.
@@ -1492,7 +1492,7 @@ UI 수정 전:
 ## 2026-06-25 목록카드 중간폭 표준
 
 1. 경기/매칭 방 목록카드는 충분한 데스크탑 폭에서만 정보/요약/버튼 3열을 유지한다.
-2. `960px` 미만에서는 정보와 요약을 왼쪽에 두 행으로 쌓고, action rail은 오른쪽에서 두 행 전체 높이를 채운다.
+2. `761~959px`에서는 정보·요약을 왼쪽 두 행에, 버튼을 오른쪽 중앙에 둔다. `760px` 이하는 첫 행에 시간·구장·상태, 다음 행에 요약과 동작을 배치한다.
 3. 태그, 일시, 구장, 방장/팀 메타가 좁은 첫 열에 갇혀 줄바꿈되면 카드 폭 문제로 본다.
 4. native select 옵션 목록은 브라우저가 흰 배경으로 펼칠 수 있으므로 option/optgroup 글자색을 어두운색으로 고정한다.
 5. 프로필 공유카드는 오른쪽에 큰 티어 엠블럼을 두고, 링크 복사는 현재 페이지가 아니라 `/app/players/{userId}` 공개 프로필 URL을 복사한다.
@@ -1563,7 +1563,7 @@ UI 수정 전:
 ## 2026-06-27 경기 카드 좁은 화면
 
 1. `760px` 이하에서도 `match-list-summary`는 정보 열 너비를 사용하고 카드 밖으로 넘치지 않는다.
-2. `match-list-card__action`은 오른쪽 action rail에 고정해 카드 전체 높이를 채우며 정보·요약과 겹치지 않는다.
+2. `match-list-card__action`은 요약 오른쪽에 놓고 `--ui-button-touch-height`로 가운데 정렬한다.
 
 ## 2026-06-30 invite selection hover
 
@@ -1766,7 +1766,7 @@ UI 수정 전:
 ## 2026-07-14 메뉴 공통 레이아웃
 
 1. 1차 메뉴 콘텐츠 최대폭은 `--page-content-max: 1440px`를 쓴다.
-2. 최상위 섹션 간격은 데스크톱 `14px`, `1079px` 이하는 `12px`를 쓴다.
+2. 최상위 섹션 간격은 데스크톱 `20px`, `1079px` 이하는 `14px`를 쓴다.
 3. 홈의 의도된 우측 레일을 제외한 2열 콘텐츠는 `1180px` 이하에서 1열로 전환한다.
 4. 경기와 매칭 hero는 데스크톱 `214px / 24px`, 모바일 `174px / 16px` 프레임을 함께 쓴다.
 5. 모바일 카드 배지는 잘라 숨기지 않고 줄바꿈하며, 전체폭 액션은 공용 버튼 높이를 쓴다.
@@ -1779,7 +1779,7 @@ UI 수정 전:
 12. 팀 hero 순위판은 강조 글자색만 유지하고 외곽 표면은 공용 card 토큰을 사용한다.
 13. 앱 셸은 `1079px` 이하에서 사이드바를 하단 내비게이션으로 전환한다.
 14. Home 우측 레일은 viewport가 아니라 실제 `app-main` 컨테이너 폭이 좁으면 1열로 전환한다.
-15. 경기 목록 카드는 content container `960px` 미만에서 정보·요약을 왼쪽 두 행으로 쌓고 오른쪽 action rail은 카드 전체 높이를 채운다.
+15. 경기 목록 카드는 콘텐츠 너비 `960px` 미만에서 두 행으로 쌓는다. `760px` 이하에서는 정보가 첫 행 전체를 쓰고 요약과 버튼이 둘째 행을 나눠 쓴다.
 16. 모바일 방 모달 버튼은 공용 터치 높이를 지키며 방 관리 정보와 세 액션을 두 행으로 배치한다.
 17. 방 모달은 외부 배경 클릭으로 닫히고 내부 클릭은 열린 상태를 유지한다.
 17-1. 방 모달 backdrop은 페이지 콘텐츠의 `max-width`와 자동 margin 영향을 받지 않고 viewport 전체를 덮는다. 기본 `0.82`의 near-opaque 검정으로 본문을 분리하며 데스크톱 예약 스크롤바 gutter까지 가린다. 아래로 닫기 제스처 중에만 opacity를 낮춘다.
@@ -1876,7 +1876,7 @@ UI 수정 전:
 
 ## 2026-07-16 운영 화면 추가 반응형 규칙
 
-1. 경기 목록과 비공개 대회 카드의 열 전환은 viewport가 아니라 `.app-main` content container 폭을 기준으로 한다. 공용 경기 목록은 `960px` 이상에서 3열이고 그 미만에서는 정보·요약 왼쪽 열과 전체 높이 action rail로 전환한다. 비공개 대회 카드는 기존 `1181px` 이상 3열, `761~1180px` 2열, `760px` 이하 1열 규칙을 유지한다.
+1. 경기 목록과 비공개 대회 카드의 열 전환은 viewport가 아니라 `.app-main` content container 폭을 기준으로 한다. 공용 경기 목록은 `960px` 이상에서 3열이고 그 미만에서는 2행으로 바뀐다. `760px` 이하에서는 제목이 두 열을 모두 사용한다. 비공개 대회 카드는 기존 `1181px` 이상 3열, `761~1180px` 2열, `760px` 이하 1열 규칙을 유지한다.
 2. 터치 hover 카드는 anchor 위치와 무관하게 화면 아래 sheet로 열고 최대 높이는 `min(78dvh, 560px)`를 사용한다. 데스크톱 anchor 배치용 inline 높이가 터치 sheet 높이를 줄이지 않는다.
 2-1. 터치 hover 카드의 좌우 안전 여백은 `window.innerWidth`가 아니라 실제 문서 `clientWidth`를 기준으로 계산한다. 세로 스크롤바가 viewport를 줄여도 오른쪽 테두리가 화면 밖으로 나가면 안 된다.
 3. 홈 처리 항목 제목은 최대 두 줄로 표시한다. 긴 팀명이나 경기명이 한 줄 말줄임으로 핵심 대진을 숨기지 않아야 한다.
@@ -1935,7 +1935,7 @@ UI 수정 전:
 3. 일반 경기성 목록의 대진·점수·인원 요약은 플레이 메뉴를 기준으로 공용 `match-list-summary` 패널 하나에 표시한다. 패널은 공용 room panel 토큰만 사용하고 메뉴·상태별 별도 배경을 만들지 않는다.
 4. 팀명과 점수는 sports display 글꼴을 사용하며, 일반 목록 팀명은 최대 두 줄 안에서 모두 보여준다. 절반 폭의 리그 fixture만 긴 팀명에 세 줄을 허용한다. 점수는 팀명과 같거나 더 큰 시각 위계를 유지한다.
 5. 목록 배지는 의미별 공용 tone을 사용한다. 상태는 상태 tone, 경기 방식은 blue, 공개 범위는 public green/private violet, 개인·팀 구분은 green/orange, 정규전은 gold, 심판 없음은 neutral을 쓴다. 색상은 `tokens.css` 변수만 사용한다.
-6. 카드 반응형은 공용 CSS에서만 관리한다. 콘텐츠 container `960px` 이상은 정보/요약/액션 3열, `959px` 이하는 정보와 요약을 왼쪽 두 행으로 두고 action rail이 오른쪽에서 카드 전체 높이를 채운다. 페이지별 카드 breakpoint나 descendant override를 추가하지 않는다.
+6. 카드 반응형은 공용 CSS에서만 관리한다. 콘텐츠 container `960px` 이상은 정보/요약/액션 3열, `761~959px`은 두 행의 우측 중앙에 버튼을 두고 `760px` 이하에서는 요약 옆에 버튼을 둔다. 페이지별 카드 breakpoint나 descendant override를 추가하지 않는다.
 
 7. `MatchListSummary`의 팀명은 두 줄 높이를 고정하되 참여 정보와 상태 상세는 하나의 support row에서 함께 흐르게 한다. 요약 영역은 별도 최소 높이를 예약하지 않고, 긴 문구가 실제 너비를 넘을 때만 support row를 줄바꿈한다. 모바일은 정보 사이 `--space-2`, 본문 상하 `--space-3`, 요약 상하 `--space-2`의 compact 리듬을 유지한다. 공백 제거를 이유로 제목·메타·요약을 맞붙이지 않는다.
 
@@ -2742,7 +2742,7 @@ UI 수정 전:
 ## 2026-08-07 공용 보조 버튼 대비
 
 1. 공용 보조 버튼은 방 만들기의 비활성 선택·취소·뒤로가기와 같은 `--surface-3` 회색을 `--button-secondary-bg`와 `--ui-button-secondary-bg`로 재사용한다. 영수증을 포함한 모든 일반 화면의 `.ui-button-secondary`는 화면별 색상 덮어쓰기를 두지 않는다.
-2. hover·pressed는 공용 `--ui-button-secondary-hover-bg`, `--ui-button-secondary-pressed-bg`만 사용한다. 주요 동작, 위험 동작, 선택 상태, 승패 상태, 카드 전체 높이의 `방 보기`처럼 의미가 있는 action은 해당 semantic variant를 유지한다.
+2. hover·pressed는 공용 `--ui-button-secondary-hover-bg`, `--ui-button-secondary-pressed-bg`만 사용한다. 주요 동작, 위험 동작, 선택 상태, 승패 상태, 경기 목록의 `방 보기`처럼 의미가 있는 action은 해당 semantic variant를 유지한다.
 3. `.ui-liquid-glass` 내부 보조 버튼만 공용 `--ui-liquid-glass-button-bg`, `--ui-liquid-glass-button-color`를 사용한다. 홈 보조 버튼과 같은 중립 계열을 유지하고, 다크는 불투명 중립 표면과 밝은 글자, 라이트는 흰 표면과 짙은 글자를 사용한다. 파란 강조색과 화면별 덮어쓰기는 두지 않는다.
 
 ## 2026-08-06 탭·진행 목록 공용 소유권
@@ -2891,8 +2891,8 @@ UI 수정 전:
 32. canonical 개인·팀 티어 라벨은 전 화면에서 `GOLD 3` 같은 대문자 영문으로 표시한다. 심판 등급, 업적 이름, 일반 설명 문구는 이 규칙의 대상이 아니다.
 33. `/`와 `/start`는 비로그인 전용 동일 랜딩을 사용한다. 인증 확인 중에는 로고와 `기록 불러오는 중...`만 표시하고, 인증 사용자는 랜딩을 노출하지 않은 채 `replace`로 `/app`에 이동한다.
 34. 공개 랜딩은 `서비스 첫 화면 → 경기 기록 3단계 → 로그인 이점` 세 구역만 사용한다. 서비스는 `아마추어 농구 경기 기록`으로 정의하고, 첫 제목은 `농구 끝나면, 기록이 남는다.`를 사용한다. 영수증과 매칭을 핵심 정의로 올리지 않으며 열린 경기·팀·시즌·랭킹 표·통계·선수 배경과 별도 회원가입 action은 넣지 않는다.
-35. 랜딩 헤더는 약 64px 높이로 상단 고정하며 로고와 테두리형 `로그인` 버튼만 둔다. 모바일도 같은 짧은 문구를 유지하며 헤더 메뉴를 추가하지 않는다.
-36. 첫 화면은 설명, `영수증 만들어보기`·`경기 기록 시작하기`, 실제 제품 데모 영상을 함께 제공한다. 영상은 바깥 카드·테두리·상하 설명 띠 없이 세로 원본과 같은 `9:16` 영역에 노출한다. 가로 영상 상자 안에서 작게 축소하지 않으며, 전용 영역은 최대 `24rem` 너비로 제한한다. 데모는 canonical `assetUrl()`로 WebM을 우선 연결하고 MP4와 poster를 fallback으로 제공한다. 세 파일은 production 빌드의 공용 R2 동기화에 포함하고 영상 MIME·고정 이름 재검증 캐시·CSP의 공개 R2 media 허용을 함께 유지한다. 세로 모바일 녹화본은 데스크톱·모바일 모두 `contain`으로 전체 화면을 보존하며 자르거나 회전하지 않는다. 영상은 `muted`, `playsinline`, autoplay와 reduced-motion 정지·poster 대체를 보장한다. 다음 구역은 `모인다 / 경기한다 / 기록된다`만 보여 주고 같은 CTA나 데모를 반복하지 않는다.
+35. 랜딩 헤더는 약 64px 높이로 상단 고정하며 로고와 중성 배경의 `로그인` 버튼만 둔다. 모바일도 같은 짧은 문구를 유지하며 헤더 메뉴를 추가하지 않는다.
+36. 첫 화면은 농구공을 망점으로 표현한 그래픽 위에 세로 영상을 배치한다. 헤드라인과 함께 설명, `영수증 만들어보기`·`경기 기록 시작하기`, 실제 제품 데모 영상을 함께 제공한다. 영상은 바깥 카드·테두리·상하 설명 띠 없이 세로 원본과 같은 `9:16` 영역에 노출한다. 가로 영상 상자 안에서 작게 축소하지 않으며, 전용 영역은 최대 `24rem` 너비로 제한한다. 데모는 canonical `assetUrl()`로 WebM을 우선 연결하고 MP4와 poster를 fallback으로 제공한다. 세 파일은 production 빌드의 공용 R2 동기화에 포함하고 영상 MIME·고정 이름 재검증 캐시·CSP의 공개 R2 media 허용을 함께 유지한다. 세로 모바일 녹화본은 데스크톱·모바일 모두 `contain`으로 전체 화면을 보존하며 자르거나 회전하지 않는다. 영상은 `muted`, `playsinline`, autoplay와 reduced-motion 정지·poster 대체를 보장한다. 다음 구역은 `모인다 / 경기한다 / 기록된다`만 보여 주고 같은 CTA나 데모를 반복하지 않는다.
 37. 모바일 랜딩은 헤드라인·설명 → 핵심 CTA와 보조 둘러보기 → 세로 데모 영상 순으로 쌓는다. 데모는 컨테이너 너비 안에서 축소하고 회전시키지 않으며, 화면 하단 고정 action을 두지 않는다.
 38. 랜딩 footer는 개인정보처리방침·약관·Instagram만 남긴 compact 형식을 사용한다. 데이터 출처 링크는 앱 footer에서 유지한다.
 39. 랜딩 후속 구역의 제목과 설명은 첫 화면보다 명확히 작게 유지한다. 제목은 최대 `2.25rem`, 설명 본문은 최대 `0.8rem`으로 제한한다.
@@ -2940,10 +2940,10 @@ UI 수정 전:
 2. 기본 button과 일반 한 줄 input·date·select는 같은 공용 `--control-height`를 사용한다. 작은 control은 `--control-height-sm`을 사용하며 명시적 `.ui-control-xs`와 숫자 stepper는 전용 크기 규칙을 유지한다. file·range·textarea는 일반 한 줄 높이 규칙에서 제외한다. control의 좌우 여백과 segmented group 간격도 공용 control 토큰만 사용한다.
 3. badge는 공용 `--ui-badge-padding`을 사용한다. 화면별로 큰 pill, 과도한 둥근 카드, 설명용 eyebrow를 추가해 정보 위계를 부풀리지 않는다.
 4. 밀도 조정은 글자 크기와 control 외형만 바꾸며 기능, 클릭 경로, 목록의 우선순위, hero의 시각 정체성을 바꾸지 않는다.
-5. 일반 표면은 중성 면과 여백으로 묶고 장식용 테두리, 중첩 카드, 유리 굴절, 과한 그림자를 만들지 않는다. 선은 표·목록·탭의 정렬과 구획을 설명할 때만 사용한다. 다크 배경은 푸른 기가 있는 charcoal 단계로 구분해 완전한 검정에 가깝게 낮추지 않는다.
+5. 일반 표면은 중성 면과 여백으로 묶고 장식용 테두리, 중첩 카드, 유리 굴절, 과한 그림자를 만들지 않는다. 선은 표·목록·탭의 정렬과 구획을 설명할 때만 사용한다. 다크는 먹색, 라이트는 미색을 바탕으로 쓴다. 주황은 주요 행동과 선택 항목에 집중한다. 데스크톱 상단에는 현재 메뉴와 알림·설정 이름을 표시하고, 모바일에서는 로고 홈 링크와 아이콘으로 줄인다.
 6. folder tab과 segmented control의 활성 상태는 텍스트 색과 굵기로만 표시한다. 하단선, 위·좌·우 테두리를 이어 붙인 `∩`형 외곽선, 들뜬 위치 이동, 별도 pill·배경 면을 금지한다. 역할이 같은 전환 그룹은 컨테이너 전체 너비를 채우고 각 항목은 같은 너비를 사용한다. 라벨 최소 너비를 확보할 수 없는 화면에서만 가로 이동으로 보존한다. 입력 선택용 radiogroup·grid는 이 너비 규칙에서 제외한다.
 7. action은 기본적으로 내용 너비를 사용한다. 폼 제출이나 모바일의 단일 핵심 과업처럼 전체 폭이 동작 이해에 필요한 경우에만 block button을 사용한다.
-8. page hero 제목과 본문은 공용 hero 색상·크기 토큰을 사용한다. light·dark 모두 hero 컨테이너와 내부 정보 면에 그림자를 사용하지 않는다. 320px, 390px, 768px, 1024px, 1080px, 1440px에서 이미지 crop, 글자 대비, 줄바꿈, control 높이·시작선·끝선과 상단 action 가림 여부를 확인한다. hero의 정보 위계는 유지하되 일반 본문 크기로 확장하지 않는다.
+8. page hero 제목과 본문은 공용 hero 색상·크기 토큰을 사용한다. light·dark 모두 hero 컨테이너와 내부 정보 면에 그림자를 사용하지 않는다. 320px, 390px, 768px, 1024px, 1080px, 1440px에서 이미지 crop, 글자 대비, 줄바꿈, control 높이·시작선·끝선과 상단 action 가림 여부를 확인한다. hero의 정보 위계는 유지하되 일반 본문 크기로 확장하지 않는다. 일반 `PageHeader`는 제목과 설명을 테마 배경 위에 놓고 사진을 오른쪽에 둔다. 경기 정보와 주요 동작을 함께 보여주는 별도 히어로는 전폭 구성을 유지한다.
 9. 선택적 설명은 공용 `HelpDisclosure`의 `?`에 넣고 데스크톱 hover·focus, 터치 click으로 연다. 필수 조건, 오류, 위험, 현재 상태, 접근성 라벨은 항상 보이게 유지한다.
 10. 새 button·field·card·tab은 공용 primitive와 token을 사용한다. 화면별 색상·높이·radius·테두리를 하드코딩하지 않는다.
 11. 방 모달의 선수 slot 내부와 영수증 미리보기·Story·Feed 출력물은 이 밀도·표면 통일 범위에서 제외하고 전용 규칙을 유지한다.
@@ -2951,7 +2951,7 @@ UI 수정 전:
 13. `.ui-liquid-glass`는 이전 마크업과의 호환을 위한 이름으로만 남긴다. 실제 표면은 테마별 중성 면을 사용하고 blur, backdrop-filter, 굴절, 광택, 장식 테두리, 그림자를 사용하지 않는다. 각 메뉴 hero의 내부 정보 면은 공용 `--ui-hero-information-surface-bg`만 사용해 테마별 중성 면을 80% 불투명도로 표시한다. 투명도는 배경색에만 적용하고 카드 전체 opacity는 변경하지 않는다. 주요 글자는 `--ui-liquid-glass-color`, 보조 문구는 `--ui-liquid-glass-muted-color`를 사용해 light/dark 모두 대비를 유지한다. 일정·매칭 hero의 현황 숫자는 같은 `--sports-display-font`를 사용하고 숫자·라벨 글자는 완전 불투명으로 표시한다.
 14. 승패·무승부 기록 행은 공용 `--ui-result-win-bg`, `--ui-result-loss-bg`, `--ui-result-draw-bg`의 옅은 파스텔 면과 `--ui-status-rail-*`의 짧고 둥근 세로 상태선을 함께 사용한다. 화면별 상태 면색과 선 크기를 만들지 않는다.
 15. 경기 목록 요약의 팀명은 말줄임 없이 두 줄까지 줄바꿈하되 요소 높이는 실제 줄 수만 차지한다. 팀명과 날짜·모드·장소 정보 사이에는 추가 빈 줄을 만들지 않는다. 카드 밀도와 최소 높이는 바깥 행의 `--ui-compact-*` 토큰이 소유하며, 영역을 완전히 넘는 이름만 두 줄 상한 안에서 자른다.
-16. 홈 안내 배너, 처리할 일, 알림, 지역 랭킹의 반복 행은 내부 면색·외곽선·상태선 없이 투명 행과 행 사이 `--ui-divider-subtle` 구획선으로 통일한다. 홈 안내 배너의 마지막 진입 링크는 로그인 여부와 관계없이 마지막 grid 열에 배치한다. 홈 hero의 단색 상황판과 우측 rail의 단일 중성 바탕은 이 규칙에서 제외한다.
+16. 홈 안내 배너, 처리할 일, 알림, 지역 랭킹의 반복 행은 내부 면색·외곽선·상태선 없이 투명 행과 행 사이 `--ui-divider-subtle` 구획선으로 통일한다. 홈 안내 배너의 마지막 진입 링크는 로그인 여부와 관계없이 마지막 grid 열에 배치한다. 홈 hero의 단색 상황판과 우측 rail의 단일 중성 바탕은 이 규칙에서 제외한다. 홈의 다음 경기와 최근 전적은 넓은 화면에서 나란히, 좁은 화면에서 경기부터 순서대로 보여준다.
 17. `Card`, `Button`, `Badge`, `.ui-folder-tabs`, `.ui-segmented-control`, `.ui-page-hero`, `ModalShell`이 애플리케이션의 형태를 소유한다. 공통 시각 규칙은 `tokens.css`, control·modal은 `primitives/ui-controls.css`, 공용 공유 패널은 `primitives/ui-sharing.css`, 콘텐츠·hero·인증 배치는 `primitives/ui-content-layout.css`, 선수 카드의 장식·회전은 `primitives/ui-player-card.css`에 둔다. 페이지·기능별 CSS는 배치와 기능 상태만 정의하며 별도 최종 덮어쓰기 파일과 메뉴별 복제 표면 규칙을 만들지 않는다.
 18. 일반 `.section-card`는 면색·외곽선·그림자 없이 위쪽 구획선과 여백만 사용한다. 반복 정보 행도 면색 대신 간격, `--ui-divider-subtle` 구획선, 짧은 상태 rail로 구분한다. 방 모달 선수 slot 내부, 영수증 미리보기·Story·Feed 출력물, hero의 단색 상황판, 로그인의 단일 인증 면은 전용 규칙을 유지한다.
 19. dark 배경·표면은 공용 색상 토큰만 사용하고 완전한 검정 대신 푸른 기가 있는 charcoal 단계로 구분한다. 모든 이미지 hero는 gradient·overlay·mask·컨테이너 그림자 없이 전체 배경에 원본 이미지를 표시한다. 앱 hero는 이미지용 공용 전경색·글자 그림자로 대비를 확보하며 내부 통계판은 공용 반투명 배경색을 사용한다. 공개 랜딩은 전용 이미지 배치와 글자 안전 영역을 유지한다.
@@ -2976,7 +2976,7 @@ UI 수정 전:
 4. 경기·승패 목록은 `--ui-compact-*`, `--ui-match-*` 밀도 토큰으로 안쪽 여백, 결과 칸, 요약 높이를 공유한다. 최근 승패 행 간격은 기존 조밀 목록의 2배인 12px을 사용한다. 일정·매칭·플레이 목록은 카드 사이 공용 `--space-4` 간격을 사용하고 데스크톱 본문 안쪽 여백을 한 단계 늘린다. 모바일은 정보 누락 없이 공용 compact 안쪽 여백을 유지한다.
 5. 최근 승패의 팀명 행은 왼쪽에서 시작한다. 팀명은 말줄임 없이 두 줄까지 줄바꿈하고 실제 줄 수만 높이를 차지하며, 바로 아래 경기 정보와 4px 간격으로 한 묶음으로 읽힌다. 가운데 정렬이나 점수 중심의 대칭 grid로 되돌리지 않는다.
 6. `form-grid`의 직접 자식인 일반 저장·제출 action도 데스크톱에서는 단일 action 폭 상한을 적용하고 왼쪽 정렬한다. 모바일에서는 폼의 가용 너비를 사용할 수 있다.
-7. `MatchListCard`의 경기 제목은 실제 줄 수만큼만 높이를 차지하고 최대 두 줄까지 표시한다. 제목·팀명·점수는 공용 `--ui-match-list-*` 글자 크기 토큰을 사용하며 page hero 크기로 확대하지 않는다. KBL·Anton 계열 팀명은 공용 sports display 글꼴 메트릭과 `--sports-display-team-line-height`를 유지한다. 본문·요약의 안쪽 여백과 행 간격은 공용 spacing token으로 유지하고, 긴 팀명용 두 줄 높이와 카드 전체 높이를 채우는 우측 action은 보존한다.
+7. `MatchListCard`의 경기 제목은 실제 줄 수만큼만 높이를 차지하고 최대 두 줄까지 표시한다. 제목·팀명·점수는 공용 `--ui-match-list-*` 글자 크기 토큰을 사용하며 page hero 크기로 확대하지 않는다. KBL·Anton 계열 팀명은 공용 sports display 글꼴 메트릭과 `--sports-display-team-line-height`를 유지한다. 본문·요약의 안쪽 여백과 행 간격은 공용 spacing token으로 유지하고, 긴 팀명용 두 줄 높이와 공용 터치 높이의 우측 action은 보존한다.
 8. 인증 화면은 농구 코트 배경을 직접 사용한다. 별도 그라데이션 마스크·글라스 효과를 덧씌우지 않고, 로그인 패널은 공용 불투명 surface로 시인성을 확보한다.
 9. 팀 허브·알림·랭킹처럼 반복되는 정보 목록은 공용 surface를 기능 CSS에서 다시 칠하지 않는다. 행 사이의 공용 divider와 의미 상태색만으로 구분한다.
 10. 영수증의 경기 점수와 개인 PTS·REB는 동일한 숫자 스프라이트를 사용한다. 어두운 전광판의 경기 점수는 밝게, 밝은 종이 위 개인 PTS·REB는 검은 잉크색으로 표시한다. 티어 엠블럼 후광은 정보와 겹치지 않는 범위에서 보존하고 overflow로 잘라내지 않는다. 일련번호 URL 조회 중에는 영수증 편집기·미리보기·QR을 노출하지 않는다. 조회 결과가 없으면 새 영수증 만들기, 일시 오류면 다시 시도를 제공하며 기본 초안으로 대체하지 않는다.
@@ -2987,7 +2987,7 @@ UI 수정 전:
 15. 설정 알림 checkbox 행은 첫 행과 같은 왼쪽 기준선에 맞춘다. 연결된 로그인은 데스크톱 한 rail 너비로 가운데 배치하고 provider action은 설정의 공용 action 폭을 사용한다.
 16. 프로필 링크 복사 control은 공용 control 배경을 사용한다. 프로필 보조 section은 데스크톱에서 양 rail을 균형 있게 쓰되 각 rail 내부 section은 한 열로 배치한다. 프로필 아이콘 카드의 action 묶음은 자기 카드의 가용 폭 안에서 줄바꿈하며 인접 rail을 침범하지 않는다.
 17. 커뮤니티 모바일 목록의 추천 수·날짜는 제목보다 두 단계 작은 메타 크기를 사용하고 제목과 메타 사이 간격은 기존 값의 70%로 줄인다.
-18. 영수증 편집 section은 공용 page 간격과 구획선을 사용한다. 편집 input·select와 지도 선택 action은 공용 control 높이를 사용한다. 쿼터 점수 입력은 `A`, `B` placeholder와 다른 입력과 같은 명시적 테두리를 사용하며, 5열로 고정하지 않고 가용 너비에 맞춰 열 수를 정한다. `560px` 이하에서는 장소 입력과 지도 선택 action을 한 열로 쌓는다. 영수증 fieldset의 선·radius·legend 색은 `--ui-fieldset-*` 토큰을 canonical owner로 삼고 일정의 관계·유형 filter, 설정, 방 만들기·기록하기, 경기방 편집 구획에 재사용한다. 일정에서는 화면 제목을 실제 legend로 배치해 상단선을 끊는다. 설정 화면의 모든 section card는 설정 전용 `settings-fieldset-card` semantic variant와 실제 `<fieldset>/<legend>`로 이 legend형 라운드 외곽선을 재사용하고, 공용 surface·info surface·category surface 초기화 대상에서는 제외한다. 설정과 workflow legend는 `제목 → 보조글` 순서를 유지하고 가용 너비가 부족하면 줄바꿈한다. 제목은 `--ui-fieldset-legend-title-color`의 주황색, 보조글은 `--ui-fieldset-legend-support-color`의 테마 전경색을 사용한다. 제목과 보조글 모두 축소·잘림·말줄임 없이 온전히 표시하며 긴 단어도 가용 폭 안에서 줄바꿈한다. 카드 단위 아이콘·건수·연결 상태 badge는 legend 바로 다음의 공용 `settings-fieldset-status-row`에 두고 fieldset 안쪽 우측 상단에 정렬한다. 내부 panel에만 해당하는 상태는 해당 panel 안에 유지한다. 저장 상태·action은 별도 행으로 분리하고, 데스크톱에서는 상태와 action 열을 고정해 `불러오는 중` 같은 문구가 버튼을 밀지 않으며 모바일에서는 세로 배치한다. legend는 음수 margin·transform·absolute positioning 없이 native fieldset 흐름이 높이를 예약하게 해 앞 section과 다음 입력·체크 컴포넌트를 덮지 않는다. 모바일 checkbox는 모든 행의 시작선과 행 간격을 동일하게 유지한다. 세부 설정 이동 action은 별도 링크 외형을 만들지 않고 공용 `Button` 높이·폰트를 사용한다. 연결 로그인과 계정 action은 `content-grid`의 한 rail card 안에 두고 provider·로그아웃·탈퇴 action은 각 묶음에서 같은 너비를 사용한다. 방 만들기·기록하기와 경기방의 결과 입력·구장 리뷰처럼 여러 입력을 한 주제로 묶는 편집 구획은 공용 `workflow-fieldset` semantic variant와 실제 `<fieldset>/<legend>`를 사용한다. 상태 badge는 `workflow-fieldset-status-row`로 본문 우측 상단에 분리한다. 읽기 전용 최종 확인·점수 요약·목록·단일 action 카드는 일반 Card를 유지한다.
+18. 영수증 편집 section은 공용 page 간격과 구획선을 사용한다. 편집 input·select와 지도 선택 action은 공용 control 높이를 사용한다. 쿼터 점수 입력은 `A`, `B` placeholder와 다른 입력과 같은 명시적 테두리를 사용하며, 5열로 고정하지 않고 가용 너비에 맞춰 열 수를 정한다. `560px` 이하에서는 장소 입력과 지도 선택 action을 한 열로 쌓는다. 영수증 fieldset의 선·radius·legend 색은 `--ui-fieldset-*` 토큰을 canonical owner로 삼고 일정의 관계·유형 filter, 설정, 방 만들기·기록하기, 경기방 편집 구획에 재사용한다. 일정에서는 화면 제목을 실제 legend로 배치해 상단선을 끊는다. 설정 화면의 모든 section card는 설정 전용 `settings-fieldset-card` semantic variant와 실제 `<fieldset>/<legend>`로 이 legend형 라운드 외곽선을 재사용하고, 공용 surface·info surface·category surface 초기화 대상에서는 제외한다. 설정과 workflow legend는 `제목 → 보조글` 순서를 유지하고 가용 너비가 부족하면 줄바꿈한다. 제목은 `--ui-fieldset-legend-title-color`의 기본 글자색, 보조글은 `--ui-fieldset-legend-support-color`의 보조 글자색을 사용한다. 제목과 보조글 모두 축소·잘림·말줄임 없이 온전히 표시하며 긴 단어도 가용 폭 안에서 줄바꿈한다. 카드 단위 아이콘·건수·연결 상태 badge는 legend 바로 다음의 공용 `settings-fieldset-status-row`에 두고 fieldset 안쪽 우측 상단에 정렬한다. 내부 panel에만 해당하는 상태는 해당 panel 안에 유지한다. 저장 상태·action은 별도 행으로 분리하고, 데스크톱에서는 상태와 action 열을 고정해 `불러오는 중` 같은 문구가 버튼을 밀지 않으며 모바일에서는 세로 배치한다. legend는 음수 margin·transform·absolute positioning 없이 native fieldset 흐름이 높이를 예약하게 해 앞 section과 다음 입력·체크 컴포넌트를 덮지 않는다. 모바일 checkbox는 모든 행의 시작선과 행 간격을 동일하게 유지한다. 세부 설정 이동 action은 별도 링크 외형을 만들지 않고 공용 `Button` 높이·폰트를 사용한다. 연결 로그인과 계정 action은 `content-grid`의 한 rail card 안에 두고 provider·로그아웃·탈퇴 action은 각 묶음에서 같은 너비를 사용한다. 방 만들기·기록하기와 경기방의 결과 입력·구장 리뷰처럼 여러 입력을 한 주제로 묶는 편집 구획은 공용 `workflow-fieldset` semantic variant와 실제 `<fieldset>/<legend>`를 사용한다. 상태 badge는 `workflow-fieldset-status-row`로 본문 우측 상단에 분리한다. 읽기 전용 최종 확인·점수 요약·목록·단일 action 카드는 일반 Card를 유지한다.
 19. 매칭의 경기 유형은 고정 선택지 3개인 `전체 / 정규전 / 친선전` 공용 segmented button으로 표시한다. 경기 방식은 선택지가 4개를 넘으므로 지역·날짜 filter와 같은 한 행의 select로 표시한다. 경기 방식 filter는 `1v1`, `2v2`, 일반 `3v3`, `3x3`, `5v5`를 제공하며 `3x3`은 `3v3` 인원과 FIBA 3x3 규칙을 함께 가진 경기만 실제로 분리한다. 같은 경기 방식 filter를 제공하는 기록 화면도 이 공용 목록과 판별 helper를 사용한다. 매칭 hero는 방을 선택해 경기 정보·참가 방법을 확인하도록 안내하고 현황 라벨은 `전체 / 정규전 / 친선전`으로 표시한다. 검색 조건 펼침 버튼은 아이콘과 `조건 바꾸기 / 조건 접기` 문구를 함께 표시한다. 빈 결과에는 `조건 바꾸기`와 `방 만들기`를 제공한다. 조건 바꾸기는 선택값을 유지한 채 조건 영역을 펼치고 그곳으로 키보드 초점을 옮긴다.
 
 ## 2026-08-18 외부 알림·연락 UI

@@ -144,11 +144,6 @@
   padding: 0 8px;
 }
 
-.arena-filter-count {
-  margin-left: 0;
-  white-space: nowrap;
-}
-
 .arena-start-date-filter {
   display: grid;
   grid-auto-columns: minmax(58px, 72px);

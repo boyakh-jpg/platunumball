@@ -39,9 +39,9 @@ export function getEnabledAuthProviders({
 
 export function getLinkedProviderIds(user = {}) {
   const providerIds = [
-    ...(user.identities ?? []).map((identity) => identity?.provider),
-    ...(user.app_metadata?.providers ?? []),
-    user.app_metadata?.provider,
+    ...(user?.identities ?? []).map((identity) => identity?.provider),
+    ...(user?.app_metadata?.providers ?? []),
+    user?.app_metadata?.provider,
   ];
 
   return [...new Set(providerIds)]
@@ -50,10 +50,10 @@ export function getLinkedProviderIds(user = {}) {
 
 export function getAuthProviderProfileName(user = {}) {
   const sources = [
-    ...(Array.isArray(user.identities)
+    ...(Array.isArray(user?.identities)
       ? user.identities.map((identity) => identity?.identity_data)
       : []),
-    user.user_metadata,
+    user?.user_metadata,
   ];
 
   for (const source of sources) {
@@ -73,7 +73,7 @@ export function isKakaoTalkInAppBrowser(
 }
 
 export function getSingleRecoverableProviderId(user = {}) {
-  const identities = Array.isArray(user.identities)
+  const identities = Array.isArray(user?.identities)
     ? user.identities.filter(Boolean)
     : [];
   if (identities.length !== 1) return "";

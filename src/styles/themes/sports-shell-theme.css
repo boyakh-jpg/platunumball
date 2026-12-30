@@ -276,8 +276,8 @@ a:focus-visible {
   line-height: var(--ui-leading-title);
 }
 .auth-test-login {
-  border-color: rgba(101, 217, 159, 0.3);
-  background: rgba(101, 217, 159, 0.08);
+  border-color: var(--line);
+  background: var(--ui-rail-item-hover-bg);
 }
 .auth-test-login select,
 .auth-test-login .provider-button {

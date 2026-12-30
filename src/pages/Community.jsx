@@ -65,7 +65,6 @@ export default function Community({ app }) {
     <div className="page-stack community-page">
       <header className="page-header ui-page-hero ui-design-app-hero">
         <div className="ui-page-hero__copy">
-          <p className="eyebrow">Board</p>
           <h1>게시판</h1>
         </div>
       </header>
@@ -74,8 +73,7 @@ export default function Community({ app }) {
         <section className="community-popular" aria-labelledby="community-popular-title">
           <div className="section-title-row">
             <div>
-              <p className="eyebrow">최근 3일</p>
-              <h2 id="community-popular-title">인기글</h2>
+              <h2 id="community-popular-title">최근 3일 인기글</h2>
             </div>
             <Flame size={20} />
           </div>

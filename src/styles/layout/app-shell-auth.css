@@ -198,8 +198,8 @@ body.rankball-scroll-locked .app-main {
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  padding: 22px;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--space-8);
 }
 
 .brand,
@@ -242,9 +242,44 @@ body.rankball-scroll-locked .app-main {
 
 .app-shell-tools {
   display: flex;
-  justify-content: flex-end;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-8);
+}
+
+.app-shell-section {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-title);
+}
+
+.app-shell-rule {
+  flex: 1;
+  margin-inline: var(--space-6) var(--space-3);
+  border-block-start: var(--ui-stroke-width) solid var(--line);
+}
+
+@media (min-width: 1080px) {
+  .app-shell-brand {
+    display: none;
+  }
+}
+
+@media (max-width: 1079px) {
+  .app-shell-tools {
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .app-shell-brand {
+    margin-inline-end: auto;
+    max-width: 40%;
+  }
+
+  .app-shell-section,
+  .app-shell-rule,
+  .app-tool-label {
+    display: none;
+  }
 }
 
 .app-notification-badge {
@@ -487,8 +522,8 @@ body.rankball-scroll-locked .app-main {
   display: grid;
   gap: var(--space-3);
   color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 900;
+  font-size: var(--ui-button-font-size);
+  font-weight: var(--font-weight-control);
 }
 
 .auth-test-login select {
@@ -498,8 +533,8 @@ body.rankball-scroll-locked .app-main {
 
 .auth-test-login small {
   color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 750;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-support);
   line-height: 1.45;
 }
 

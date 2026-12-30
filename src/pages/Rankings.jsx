@@ -119,7 +119,6 @@ export default function Rankings({ app }) {
     <div className="page-stack rankings-page">
       <header className="page-header ui-page-hero ui-design-app-hero">
         <div className="ui-page-hero__copy">
-          <p className="eyebrow">{promotionView ? "Promotion Race" : "Rankings"}</p>
           <h1>{promotionView ? "시즌 승격권" : "랭크보드"}</h1>
         </div>
         <Badge tone={tab === "region" ? "blue" : "gold"}>
@@ -149,7 +148,6 @@ export default function Rankings({ app }) {
         <Card className="section-card">
           <div className="section-title-row">
             <div>
-              <p className="eyebrow">National Season Ranking</p>
               <h2>전국 {tab === "teams" ? "팀" : "개인"} 승격 경쟁</h2>
             </div>
             <Badge tone="gold">TOP {season.promotionLine ?? 4}</Badge>
@@ -168,7 +166,6 @@ export default function Rankings({ app }) {
           <Card className="section-card">
             <div className="section-title-row">
               <div>
-                <p className="eyebrow">Local Players</p>
                 <h2>{myRegion} 개인 MMR</h2>
               </div>
             </div>
@@ -179,7 +176,6 @@ export default function Rankings({ app }) {
           <Card className="section-card">
             <div className="section-title-row">
               <div>
-                <p className="eyebrow">Local Teams</p>
                 <h2>{myRegion} 팀</h2>
               </div>
             </div>
@@ -193,7 +189,6 @@ export default function Rankings({ app }) {
         <Card className="section-card">
           <div className="section-title-row">
             <div>
-              <p className="eyebrow">National Ranking</p>
               <h2>{rankingTitles[tab]}</h2>
             </div>
             <Badge tone="gold">전국</Badge>

@@ -8,6 +8,36 @@ import { BRAND_NAME } from "../lib/brand.js";
 import { getLoginPath } from "../lib/profileSetup.js";
 import { MATCH_RECEIPT_PATH } from "../lib/receiptLocale.js";
 
+function BasketballPrint() {
+  return (
+    <svg className="guest-landing-print" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="ball-grain" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(24)">
+          <circle cx="2.5" cy="2.5" r="0.8" fill="currentColor" />
+        </pattern>
+        <pattern id="ball-shade" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(24)">
+          <circle cx="3.5" cy="3.5" r="2.6" fill="currentColor" />
+        </pattern>
+        <clipPath id="ball-edge"><circle cx="320" cy="320" r="304" /></clipPath>
+      </defs>
+      <g clipPath="url(#ball-edge)">
+        <circle cx="320" cy="320" r="304" fill="var(--court-print)" />
+        <circle cx="320" cy="320" r="304" fill="url(#ball-grain)" opacity=".55" />
+        <path d="M0 357C110 544 427 580 651 254V650H0Z" fill="url(#ball-shade)" />
+        <path d="M0 487C258 655 537 484 640 334V646H0Z" fill="currentColor" />
+        <g fill="none" stroke="currentColor" strokeWidth="13" transform="rotate(-32 320 320)">
+          <path d="M-15 322Q344 195 663 324M319 -22C435 135 440 507 318 659" />
+          <path d="M50 88C84 221 270 133 272 272S81 351 69 549" />
+          <path d="M551 86C613 164 480 176 484 284S607 411 526 570" />
+        </g>
+        <path d="M56 223C86 127 180 54 270 42C179 75 106 134 56 223Z" fill="var(--court-paper)" />
+      </g>
+      <path d="M30 452A320 320 0 0 0 603 467M458 33A320 320 0 0 1 638 316"
+        stroke="var(--court-print)" strokeWidth="2" fill="none" />
+    </svg>
+  );
+}
+
 function LoginButton({ children = "로그인", className = "", variant = "secondary" }) {
   return (
     <Button
@@ -60,7 +90,10 @@ export default function Landing({ auth }) {
           {auth?.error ? <p className="guest-landing-auth-error">로그인을 완료하지 못했습니다. 다시 시도해주세요.</p> : null}
         </div>
 
-        <LandingDemoFrame />
+        <div className="guest-landing-art">
+          <BasketballPrint />
+          <LandingDemoFrame />
+        </div>
       </section>
 
       <section className="guest-landing-section guest-landing-record-section">

@@ -1,5 +1,5 @@
 .home-guide-card {
-  --ui-card-padding: var(--space-6) var(--space-4) var(--space-6) calc(var(--space-6) + var(--ui-status-rail-width));
+  --ui-card-padding: var(--space-6) var(--space-4);
   --ui-card-bg: transparent;
   --ui-card-border: transparent;
   --ui-card-radius: 0;
@@ -13,15 +13,6 @@
   color: var(--rb-text);
   text-decoration: none;
   transition: color 150ms ease;
-}
-
-.home-guide-card::before {
-  position: absolute;
-  inset: var(--ui-status-rail-inset) auto var(--ui-status-rail-inset) 0;
-  width: var(--ui-status-rail-width);
-  background: var(--rb-orange);
-  border-radius: var(--ui-status-rail-radius);
-  content: "";
 }
 
 html[data-theme] [data-design] .ui-design-app .home-guide-card {

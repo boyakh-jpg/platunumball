@@ -7,7 +7,7 @@
   min-height: var(--ui-page-hero-min-height);
   border: var(--ui-hero-border-width) solid var(--ui-hero-border);
   border-radius: 0;
-  background: var(--page-hero-bg) var(--page-hero-bg-position) / var(--hero-bg-size) no-repeat;
+  --hero-copy-width: calc(var(--masthead-art-start) - var(--space-8));
   box-shadow: var(--ui-page-hero-shadow);
   padding: var(--ui-page-hero-padding);
 }

@@ -278,10 +278,6 @@ html[data-theme="light"] .arena-room-player-slot.empty.invite {
     max-width: none;
   }
 
-  .arena-filter-count {
-    justify-self: end;
-  }
-
   .arena-compose-backdrop {
     align-items: end;
     padding: 20px 0 0;

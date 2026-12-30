@@ -159,12 +159,6 @@ html[data-theme="light"] .arena-side-roster .arena-room-player-slot:not(.empty) 
   gap: 8px;
 }
 
-.arena-filter-count {
-  color: var(--status-warning-text);
-  font-size: 12px;
-  font-weight: 950;
-}
-
 .arena-compose-backdrop {
   align-items: flex-end;
   background: rgba(0, 0, 0, var(--sheet-backdrop-opacity, 0.42));

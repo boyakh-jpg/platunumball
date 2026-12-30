@@ -102,6 +102,8 @@ export default function MatchListCard({
       onClick={onOpen}
     >
       <div className="match-list-card__main">
+        {title ? <h3 className="match-list-card__title">{title}</h3> : null}
+        {meta ? <p className="match-list-card__meta">{meta}</p> : null}
         <div className="match-list-card__badges">
           {badges.map((badge, index) => (
             <MatchListBadge key={`${badge.kind}-${index}`} kind={badge.kind} tone={badge.tone}>
@@ -109,8 +111,6 @@ export default function MatchListCard({
             </MatchListBadge>
           ))}
         </div>
-        {title ? <h3 className="match-list-card__title">{title}</h3> : null}
-        {meta ? <p className="match-list-card__meta">{meta}</p> : null}
       </div>
 
       {summary}

@@ -65,7 +65,7 @@ html[data-theme="light"] .scroll-to-top-button {
   border-radius: 50%;
   background: var(--avatar, var(--green));
   color: #09100e;
-  font-weight: 900;
+  font-weight: var(--font-weight-control);
 }
 
 .avatar.small {
@@ -175,7 +175,7 @@ html[data-theme="light"] .scroll-to-top-button {
   background: transparent;
   color: var(--rb-text);
   padding: 10px 12px;
-  font-weight: 900;
+  font-weight: var(--font-weight-control);
   line-height: 1.45;
   overflow-wrap: anywhere;
   text-decoration: none;
@@ -189,14 +189,14 @@ html[data-theme="light"] .scroll-to-top-button {
 .data-license-note a,
 .data-source-notice a {
   color: var(--accent-text);
-  font-weight: 900;
+  font-weight: var(--font-weight-control);
   text-underline-offset: 3px;
 }
 
 .data-source-notice {
   display: grid;
   gap: var(--space-5);
-  border-left: 3px solid var(--rb-orange);
+  border-block-start: var(--ui-stroke-width) solid var(--rb-line);
   background: transparent;
   padding: 14px 16px;
 }
@@ -231,14 +231,14 @@ html[data-theme="light"] .scroll-to-top-button {
   margin: -2px 0 0;
   color: var(--rb-muted);
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-body);
   line-height: 1.65;
   text-align: center;
 }
 
 .auth-legal-note a {
   color: var(--rb-text);
-  font-weight: 900;
+  font-weight: var(--font-weight-control);
   text-underline-offset: 3px;
 }
 
@@ -287,7 +287,7 @@ html[data-theme="light"] .scroll-to-top-button {
 .legal-brand-link {
   color: var(--rb-text);
   font-size: 0.95rem;
-  font-weight: 1000;
+  font-weight: var(--font-weight-title);
   letter-spacing: 0.06em;
   text-decoration: none;
 }
@@ -310,7 +310,7 @@ html[data-theme="light"] .scroll-to-top-button {
   color: var(--rb-muted);
   padding: 7px 10px;
   font-size: 0.76rem;
-  font-weight: 900;
+  font-weight: var(--font-weight-control);
   line-height: 1.35;
   text-decoration: none;
 }
@@ -336,7 +336,7 @@ html[data-theme="light"] .scroll-to-top-button {
   max-width: 68ch;
   color: var(--rb-muted);
   font-size: clamp(0.94rem, 2vw, 1.05rem);
-  font-weight: 700;
+  font-weight: var(--font-weight-body);
   line-height: 1.75;
 }
 
@@ -366,8 +366,8 @@ html[data-theme="light"] .scroll-to-top-button {
 .legal-document-meta dt,
 .legal-contact-list dt {
   color: var(--rb-muted);
-  font-size: 0.7rem;
-  font-weight: 900;
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-control);
 }
 
 .legal-document-meta dd,
@@ -376,7 +376,7 @@ html[data-theme="light"] .scroll-to-top-button {
   margin: 0;
   color: var(--rb-text);
   font-size: 0.85rem;
-  font-weight: 900;
+  font-weight: var(--font-weight-control);
   overflow-wrap: anywhere;
 }
 
@@ -399,8 +399,8 @@ html[data-theme="light"] .scroll-to-top-button {
 .legal-document-body p,
 .legal-document-body li {
   color: var(--rb-muted);
-  font-size: 0.91rem;
-  font-weight: 700;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
   line-height: 1.82;
 }
 
@@ -424,7 +424,7 @@ html[data-theme="light"] .scroll-to-top-button {
 }
 
 .legal-document-body a {
-  font-weight: 900;
+  font-weight: var(--font-weight-control);
   overflow-wrap: anywhere;
   text-underline-offset: 3px;
 }
@@ -432,7 +432,7 @@ html[data-theme="light"] .scroll-to-top-button {
 .legal-summary,
 .legal-toc,
 .legal-note {
-  border-left: 3px solid var(--rb-orange);
+  border-top: var(--ui-stroke-width) solid var(--rb-line);
   background: transparent;
 }
 
@@ -440,16 +440,17 @@ html[data-theme="light"] .scroll-to-top-button {
 .legal-toc {
   display: grid;
   gap: var(--space-5);
-  padding: 16px 18px;
+  padding: var(--space-8) 0;
 }
 
 .legal-summary > strong,
 .legal-toc > strong {
   font-size: 0.82rem;
-  font-weight: 1000;
+  font-weight: var(--font-weight-title);
 }
 
 .legal-toc ol {
+  font-variant-numeric: tabular-nums;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--space-14);
 }
@@ -483,7 +484,7 @@ html[data-theme="light"] .scroll-to-top-button {
   border-collapse: collapse;
   background: color-mix(in srgb, var(--rb-surface) 92%, transparent);
   color: var(--rb-muted);
-  font-size: 0.78rem;
+  font-size: var(--font-size-meta);
   line-height: 1.65;
 }
 
@@ -508,7 +509,7 @@ html[data-theme="light"] .scroll-to-top-button {
 .legal-table-wrap thead th,
 .legal-table-wrap tbody th {
   color: var(--rb-text);
-  font-weight: 1000;
+  font-weight: var(--font-weight-title);
 }
 
 .legal-table-wrap thead th {
@@ -539,6 +540,7 @@ html[data-theme="light"] .scroll-to-top-button {
   }
 
   .legal-toc ol {
+  font-variant-numeric: tabular-nums;
     grid-template-columns: 1fr;
   }
 }

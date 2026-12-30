@@ -231,9 +231,9 @@ body {
   backdrop-filter: none;
 }
 .sidebar-nav a {
-  min-height: var(--ui-button-height);
+  min-height: var(--ui-button-touch-height);
   border: 0;
-  border-radius: var(--radius-xs);
+  border-radius: var(--ui-button-radius);
   color: var(--rb-muted);
 }
 .sidebar-nav a:hover {
@@ -244,6 +244,11 @@ body {
   background: var(--ui-rail-item-active-bg);
   color: var(--rb-text);
   box-shadow: none;
+}
+
+.sidebar-nav a.active svg,
+.bottom-nav a.active svg {
+  color: var(--accent-text);
 }
 .sidebar-profile {
   border-radius: var(--radius-md);

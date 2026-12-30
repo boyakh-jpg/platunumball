@@ -105,11 +105,6 @@ html[data-theme="light"] .arena-filter-bar .arena-start-date-filter {
     grid-area: mode;
   }
 
-  .arena-filter-bar .arena-filter-count {
-    grid-column: 1 / -1;
-    justify-self: end;
-  }
-
   .arena-filter-bar .arena-start-date-filter {
     grid-area: date;
     grid-auto-flow: row;

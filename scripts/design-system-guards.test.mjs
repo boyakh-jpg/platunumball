@@ -708,10 +708,10 @@ test("모든 페이지는 공용 의미 굵기 위계를 사용하고 명시형 
   const forbiddenWeights = [];
 
   assert.match(tokenStyles, /--font-weight-min:\s*500;/);
-  assert.match(tokenStyles, /--font-weight-support:\s*550;/);
-  assert.match(tokenStyles, /--font-weight-body:\s*650;/);
-  assert.match(tokenStyles, /--font-weight-control:\s*700;/);
-  assert.match(tokenStyles, /--font-weight-title:\s*850;/);
+  assert.match(tokenStyles, /--font-weight-support:\s*500;/);
+  assert.match(tokenStyles, /--font-weight-body:\s*560;/);
+  assert.match(tokenStyles, /--font-weight-control:\s*660;/);
+  assert.match(tokenStyles, /--font-weight-title:\s*780;/);
   assert.match(bodyRule, /font-weight:\s*var\(--font-weight-body\);/);
 
   for (const file of styleFiles) {
@@ -747,10 +747,10 @@ test("모든 페이지는 공용 의미 굵기 위계를 사용하고 명시형 
 
 test("KBL과 Anton은 스포츠 표시, Pretendard는 읽기와 조작 UI에 사용한다", () => {
   assert.match(tokenStyles, /--font-weight-min:\s*500;/);
-  assert.match(tokenStyles, /--font-weight-support:\s*550;/);
-  assert.match(tokenStyles, /--font-weight-body:\s*650;/);
-  assert.match(tokenStyles, /--font-weight-control:\s*700;/);
-  assert.match(tokenStyles, /--font-weight-title:\s*850;/);
+  assert.match(tokenStyles, /--font-weight-support:\s*500;/);
+  assert.match(tokenStyles, /--font-weight-body:\s*560;/);
+  assert.match(tokenStyles, /--font-weight-control:\s*660;/);
+  assert.match(tokenStyles, /--font-weight-title:\s*780;/);
   assert.match(tokenStyles, /--font-weight-sports:\s*900;/);
   assert.match(tokenStyles, /--sports-display-font:\s*"BoxTier Sports Display", "KBL Jump Condensed", "Anton", sans-serif;/);
   assert.match(tokenStyles, /--sports-display-team-line-height:\s*1\.08;/);
@@ -761,7 +761,7 @@ test("KBL과 Anton은 스포츠 표시, Pretendard는 읽기와 조작 UI에 사
   assert.match(tokenStyles, /font-family:\s*"Anton";[^}]*src:\s*url\("\/assets\/fonts\/Anton-Regular\.ttf"\)/s);
   assert.match(tokenStyles, /--receipt-sports-display-font:\s*"KBO Dia Gothic", "Arial Narrow", "Roboto Condensed", sans-serif;/);
   assert.match(tokenStyles, /--font-size-caption:\s*0\.75rem;/);
-  assert.match(tokenStyles, /--font-size-control:\s*0\.78rem;/);
+  assert.match(tokenStyles, /--font-size-control:\s*0\.8125rem;/);
   assert.match(tokenStyles, /--font-size-meta:\s*0\.82rem;/);
   assert.match(tokenStyles, /--font-size-body:\s*0\.9375rem;/);
   assert.match(tokenStyles, /--font-size-section-title:\s*1\.25rem;/);
@@ -829,7 +829,7 @@ test("데스크톱 side rail은 공용 중성 표면과 무테 활성 상태를 
   assert.equal(count(tokenStyles, "--ui-rail-item-hover-bg:"), 2);
   assert.equal(count(tokenStyles, "--ui-rail-item-active-bg:"), 2);
   assert.match(dashboardThemeStyles, /\.sidebar\s*\{[^}]*border-right:\s*0;[^}]*background:\s*var\(--ui-rail-bg\);[^}]*backdrop-filter:\s*none;/);
-  assert.match(dashboardThemeStyles, /\.sidebar-nav a\s*\{[^}]*min-height:\s*var\(--ui-button-height\);[^}]*border:\s*0;/);
+  assert.match(dashboardThemeStyles, /\.sidebar-nav a\s*\{[^}]*min-height:\s*var\(--ui-button-touch-height\);[^}]*border:\s*0;/);
   assert.match(dashboardThemeStyles, /\.sidebar-nav a\.active\s*\{[^}]*background:\s*var\(--ui-rail-item-active-bg\);/);
   assert.match(dashboardThemeStyles, /\.sidebar-profile\s*\{[^}]*border:\s*0;[^}]*background:\s*transparent;/);
   assert.match(compositionThemeStyles, /html\[data-theme="light"\] \.sidebar\s*\{[^}]*background:\s*var\(--ui-rail-bg\);[^}]*border-right-color:\s*transparent;/);
@@ -1029,7 +1029,7 @@ test("방 생성과 경기 입력 workflow는 실제 fieldset 흐름을 사용�
   });
   assert.match(
     tokenStyles,
-    /--ui-fieldset-border:\s*var\(--rb-line\);[\s\S]*?--ui-fieldset-radius:\s*var\(--radius-md\);[\s\S]*?--ui-fieldset-legend-title-color:\s*var\(--accent-text\);[\s\S]*?--ui-fieldset-legend-support-color:\s*var\(--rb-text\);/,
+    /--ui-fieldset-border:\s*var\(--rb-line\);[\s\S]*?--ui-fieldset-radius:\s*var\(--radius-md\);[\s\S]*?--ui-fieldset-legend-title-color:\s*var\(--text\);[\s\S]*?--ui-fieldset-legend-support-color:\s*var\(--muted\);/,
   );
   assert.match(
     primitiveStyles,
@@ -1346,9 +1346,12 @@ test("목록 정보면, 결과색, 카드 action은 공용 토큰과 primitive�
   assert.match(tokenStyles, /--ui-result-draw-bg:\s*color-mix\(/);
   assert.match(primitiveStyles, /\.ui-card\.ui-match-list-surface\s*\{[^}]*background:\s*var\(--ui-information-surface-bg\);/);
   assert.match(primitiveStyles, /:not\(\.ui-match-list-surface\)/);
-  assert.match(primitiveStyles, /\.ui-button\.ui-button-card-action\s*\{[^}]*min-height:\s*var\(--ui-card-action-min-height, 100%\);[^}]*align-self:\s*stretch;/);
+  assert.match(primitiveStyles, /\.ui-button\.ui-button-card-action\s*\{[^}]*min-height:\s*var\(--ui-card-action-min-height, 100%\);[^}]*align-self:\s*var\(--ui-card-action-align, stretch\);/);
   const fullHeightActionLayouts = matchListStyles.match(/"main action"\s*"summary action"/g) ?? [];
-  assert.equal(fullHeightActionLayouts.length, 3);
+  assert.equal(fullHeightActionLayouts.length, 1);
+  const compactActionLayouts = matchListStyles.match(/"main main"\s*"summary action"/g) ?? [];
+  assert.equal(compactActionLayouts.length, 2);
+  assert.match(matchListStyles, /\.match-list-card__action\s*\{[^}]*--ui-card-action-align:\s*center;[^}]*--ui-card-action-height:\s*var\(--ui-button-touch-height\);/);
   assert.doesNotMatch(matchListStyles, /\.match-list-card__action\.ui-button-card-action\s*\{/);
   assert.match(tokenStyles, /--ui-match-card-min-height:\s*88px;/);
   assert.match(matchListStyles, /\.match-list-card\s*\{[^}]*min-height:\s*var\(--ui-match-card-min-height\);/);
@@ -1417,6 +1420,10 @@ test("경기 목록 제목과 요약은 데스크톱 여백과 모바일 밀도�
   assert.doesNotMatch(
     matchListStyles,
     /\.match-list-summary__meta,\s*\.match-list-summary__detail\s*\{[^}]*font-size:\s*10px;/,
+  );
+  assert.match(
+    matchListStyles,
+    /\.match-list-summary__meta,\s*\.match-list-summary__detail\s*\{[^}]*font-size:\s*var\(--font-size-caption\);/,
   );
 });
 
@@ -1567,7 +1574,7 @@ test("home omits Season Zero banner and preserves guide and profile icon entry",
   assert.match(pageSources.home, /isHomeGuideCardVisible\(app\.state\.settings\)/);
   assert.match(read("src/lib/assets.js"), /normalizedPath\.startsWith\("\/assets\/profile-icons\/"\)/);
   assert.match(gettingStartedStyles, /\.home-guide-card\s*\{[^}]*--ui-card-bg:\s*transparent;/s);
-  assert.match(gettingStartedStyles, /\.home-guide-card::before\s*\{[^}]*var\(--ui-status-rail-width\)/s);
+  assert.doesNotMatch(gettingStartedStyles, /\.home-guide-card::before\s*\{[^}]*var\(--ui-status-rail-width\)/s);
   assert.doesNotMatch(gettingStartedStyles, /\.home-guide-card::after/);
   assert.match(pageSources.profile, /useState\(\(\) => location\.hash === "#icons"\)/);
   assert.match(pageSources.profile, /setIconDialogOpen\(location\.hash === "#icons"\)/);
@@ -1655,11 +1662,11 @@ test("hero inner boards share one restrained solid surface system", () => {
   assert.equal(count(primitiveStyles, "mask-composite: exclude;"), 0);
   assert.match(
     primitiveStyles,
-    /html\[data-theme\] \.app-main \.ui-page-hero:not\(\.rank-summary-grid\)\s*\{[^}]*background:\s*var\(--ui-page-hero-image,[^;]*var\(--ui-page-hero-size,\s*var\(--hero-bg-size\)\) no-repeat,\s*var\(--rb-bg-3\);[^}]*box-shadow:\s*none;[^}]*backdrop-filter:\s*none;/,
+    /html\[data-theme\] \.app-main \.ui-page-hero:not\(\.rank-summary-grid\)\s*\{[^}]*--ui-hero-art:\s*var\(--ui-page-hero-image,[^;]*var\(--ui-page-hero-size,\s*var\(--hero-bg-size\)\) no-repeat;\s*background:\s*var\(--ui-hero-backdrop, var\(--ui-hero-art\)\), var\(--ui-hero-base, var\(--rb-bg-3\)\);[^}]*box-shadow:\s*none;[^}]*backdrop-filter:\s*none;/,
   );
   assert.match(
     primitiveStyles,
-    /\.ui-page-hero:not\(\.rank-summary-grid\)::before,\s*html\[data-theme\] \.app-main \.ui-page-hero:not\(\.rank-summary-grid\)::after,[\s\S]*?\.auth-shell\)::after\s*\{[^}]*content:\s*none;[^}]*display:\s*none;/,
+    /\.ui-page-hero:not\(\.rank-summary-grid, \.page-header\)::before,\s*html\[data-theme\] \.app-main \.ui-page-hero:not\(\.rank-summary-grid\)::after,[\s\S]*?\.auth-shell\)::after\s*\{[^}]*content:\s*none;[^}]*display:\s*none;/,
   );
   assert.doesNotMatch(`${tokenStyles}\n${primitiveStyles}\n${pageFrameSource}`, /ui-page-hero-(?:media-height|compact-media-height)|ui-page-hero--compact/);
   assert.doesNotMatch(primitiveStyles, /\.ui-page-hero:not\(\.rank-summary-grid\)\s*\{[^}]*min-height:\s*0;/);
@@ -1795,7 +1802,7 @@ test("shared primitives own application-wide density, surfaces, and modals", () 
   assert.match(tokenStyles, /--ui-information-row-min-height:\s*44px;/);
   assert.match(tokenStyles, /--font-size-title-xl:\s*clamp\(1\.9rem, 3\.4vw, 2\.4rem\);/);
   assert.match(tokenStyles, /--ui-content-title-size:\s*clamp\(1\.45rem, 2\.2vw, 1\.8rem\);/);
-  assert.match(tokenStyles, /--hero-title-size:\s*clamp\(1\.55rem, 2\.2vw, 1\.95rem\);/);
+  assert.match(tokenStyles, /--hero-title-size:\s*clamp\(1\.65rem, 2\.6vw, 2\.35rem\);/);
   assert.match(
     primitiveStyles,
     /\.ui-content-title\.ui-content-title\s*\{[^}]*font-size:\s*var\(--ui-content-title-size\);/,

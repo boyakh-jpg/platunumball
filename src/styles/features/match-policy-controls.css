@@ -293,11 +293,13 @@
 .member-main > span,
 .ranking-name > div > span {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-weight: var(--font-weight-support);
+  font-size: var(--font-size-meta);
 }
 .ranking-table {
   display: grid;
-  gap: var(--space-4);
+  gap: 0;
+  font-variant-numeric: tabular-nums;
 }
 .ranking-name {
   display: flex;
@@ -307,29 +309,27 @@
 }
 .rank {
   display: grid;
-  width: 32px;
-  height: 32px;
+  width: var(--space-16);
+  min-height: var(--space-16);
   place-items: center;
-  border-radius: 50%;
-  background: var(--surface-3);
   color: var(--muted);
-  font-weight: 900;
+  font-family: var(--sports-display-font);
+  font-size: var(--font-size-title-md);
+  line-height: 1;
 }
 .rank-1 {
-  background: var(--gold);
-  color: #141107;
+  color: var(--accent-text);
 }
-.rank-2 {
-  background: #c7d1dc;
-  color: #0e1215;
-}
+.rank-2,
 .rank-3 {
-  background: #c58652;
-  color: #160e09;
+  color: var(--text);
 }
 .ranking-score {
   min-width: 54px;
   text-align: right;
+  font-size: var(--font-size-title-md);
+  font-weight: var(--font-weight-title);
+  font-variant-numeric: tabular-nums;
 }
 .segmented-control {
   display: flex;

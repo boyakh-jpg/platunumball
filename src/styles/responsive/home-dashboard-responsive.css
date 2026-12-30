@@ -54,6 +54,10 @@ html[data-theme="light"] .rank-home .rank-summary-grid::after {
 }
 .rank-home .rank-summary-grid .home-rank-board-head,
 html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
+  --hero-title-color: var(--text);
+  --hero-copy-color: var(--text);
+  --hero-title-shadow: none;
+  --hero-copy-shadow: none;
   --ui-page-hero-image: var(--bg-home-court);
   --ui-page-hero-position: center 46%;
 }

@@ -197,7 +197,7 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     document.getElementById("app-theme-color")?.setAttribute(
       "content",
-      theme === "light" ? "#f5f1e8" : "#303132",
+      getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(),
     );
   }, [theme]);
 

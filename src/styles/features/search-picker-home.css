@@ -3,7 +3,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  border-color: rgba(70, 224, 182, 0.26);
+}
+@container (min-width: 960px) {
+  .home-search-panel {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    align-items: center;
+  }
 }
 .home-start {
   display: grid;
@@ -12,11 +17,11 @@
 }
 .home-start-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-5);
 }
 .home-start-action {
-  --home-action-bg: var(--surface-2);
+  --home-action-bg: transparent;
   --home-action-hover-bg: var(--surface-3);
   --home-action-text: var(--text);
   --home-action-muted: var(--muted);
@@ -24,11 +29,11 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-4);
   min-width: 0;
   min-height: var(--ui-button-height);
-  padding: var(--space-7);
-  border: var(--ui-stroke-width) solid var(--line);
+  padding: var(--space-5) var(--space-6);
+  border: var(--ui-stroke-width) solid transparent;
   border-radius: var(--ui-control-radius);
   background: var(--home-action-bg);
   color: var(--home-action-text);
@@ -57,6 +62,7 @@
   overflow-wrap: anywhere;
 }
 .home-start-action small {
+  font-weight: var(--font-weight-support);
   color: var(--home-action-muted);
   font-size: var(--font-size-caption);
   line-height: 1.45;
@@ -68,7 +74,6 @@
 }
 .home-start-action:hover,
 .home-start-action[aria-expanded="true"] {
-  border-color: var(--rb-orange);
   background: var(--home-action-hover-bg);
 }
 .home-start-action:focus-visible {

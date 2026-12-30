@@ -134,10 +134,10 @@
 .brand-logo-frame {
   display: grid;
   flex: 0 0 auto;
-  width: 54px;
-  height: 54px;
+  width: var(--ui-button-height);
+  height: var(--ui-button-height);
   place-items: center;
-  padding: 4px;
+  padding: var(--space-1);
   overflow: hidden;
   border-radius: var(--radius-xs);
   background: #d3c7b6;
@@ -150,9 +150,9 @@
 }
 .brand-letter-wrap {
   display: grid;
-  flex: 0 1 252px;
-  width: 252px;
-  max-width: 252px;
+  flex: 0 1 136px;
+  width: 136px;
+  max-width: 136px;
   min-width: 0;
   align-items: center;
   line-height: 0;
@@ -194,8 +194,8 @@ html[data-theme="light"] .brand-logo-frame {
   background: transparent;
 }
 .auth-brand .brand-letter-wrap {
-  width: 297px;
-  max-width: 297px;
+  width: 168px;
+  max-width: 168px;
 }
 .auth-brand .brand-letter-fallback {
   font-size: clamp(2.5rem, 7vw, 4rem);

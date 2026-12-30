@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { APP_NAVIGATION_ITEMS } from "../src/lib/appNavigation.js";
 import {
   assertCommunityReplyParent,
   canViewCommunityActivity,
@@ -167,18 +168,22 @@ test("프로필 활동은 30개씩 조회하고 공개 설정을 본인에게는
 });
 
 test("커뮤니티 경로와 작성자 프로필카드가 연결되어 있다", async () => {
-  const [api, app, sidebar, bottomNav, dialog] = await Promise.all([
+  const [api, app, sidebar, bottomNav, primaryLinks, dialog] = await Promise.all([
     readFile(new URL("../api/index.js", import.meta.url), "utf8"),
     readFile(new URL("../src/App.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/components/layout/Sidebar.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/components/layout/BottomNav.jsx", import.meta.url), "utf8"),
+    readFile(new URL("../src/components/layout/PrimaryNavigationLinks.jsx", import.meta.url), "utf8"),
     readFile(new URL("../src/pages/CommunityPostDialog.jsx", import.meta.url), "utf8"),
   ]);
 
   assert.match(api, /\["\/community\/posts", route\(communityPosts, \["POST"\], "publicRead"\)\]/);
   assert.match(app, /path="\/app\/community" element=\{<Community app=\{app\} \/>\}/);
-  assert.match(sidebar, /to: "\/app\/community"/);
-  assert.match(bottomNav, /to: "\/app\/community"/);
+  assert.match(sidebar, /<PrimaryNavigationLinks\b/);
+  assert.match(bottomNav, /<PrimaryNavigationLinks\b/);
+  assert.match(primaryLinks, /APP_NAVIGATION_ITEMS\.map\(/);
+  assert.match(primaryLinks, /to=\{item\.to\}/);
+  assert.ok(APP_NAVIGATION_ITEMS.some((item) => item.to === "/app/community"));
   assert.match(dialog, /<PlayerHoverCard user=\{author\}/);
   assert.doesNotMatch(dialog, /<PlayerHoverCard as="span" user=\{author\}/);
 });

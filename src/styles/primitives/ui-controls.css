@@ -199,7 +199,7 @@ html[data-theme] .ui-button.ui-button-secondary:active:not(:disabled) {
 .ui-button.ui-button-card-action {
   height: var(--ui-card-action-height, auto);
   min-height: var(--ui-card-action-min-height, 100%);
-  align-self: stretch;
+  align-self: var(--ui-card-action-align, stretch);
   border-radius: var(--ui-card-radius);
 }
 

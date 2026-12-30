@@ -14,6 +14,12 @@ import {
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 
+test("인증 정보가 없으면 가입 이름과 복구 계정을 제안하지 않는다", () => {
+  assert.equal(getAuthProviderProfileName(null), "");
+  assert.equal(getSingleRecoverableProviderId(null), "");
+  assert.deepEqual(getLinkedProviderIds(null), []);
+});
+
 test("Kakao login stays hidden until the explicit feature flag is enabled", () => {
   assert.equal(isKakaoAuthEnabled("false"), false);
   assert.equal(isKakaoAuthEnabled("TRUE"), true);

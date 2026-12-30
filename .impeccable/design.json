@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T03:28:26.820Z",
+  "title": "Design System: BOXTIER",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "주 버튼",
+        "canonical": "#bf420f",
+        "tonalRamp": [
+          "oklch(15% 0.1697 38.7)",
+          "oklch(26% 0.1697 38.7)",
+          "oklch(38% 0.1697 38.7)",
+          "oklch(49% 0.1697 38.7)",
+          "oklch(61% 0.1697 38.7)",
+          "oklch(72% 0.1697 38.7)",
+          "oklch(84% 0.1697 38.7)",
+          "oklch(95% 0.1697 38.7)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "주 버튼 호버",
+        "canonical": "#a6380c",
+        "tonalRamp": [
+          "oklch(15% 0.1531 38.6)",
+          "oklch(26% 0.1531 38.6)",
+          "oklch(38% 0.1531 38.6)",
+          "oklch(49% 0.1531 38.6)",
+          "oklch(61% 0.1531 38.6)",
+          "oklch(72% 0.1531 38.6)",
+          "oklch(84% 0.1531 38.6)",
+          "oklch(95% 0.1531 38.6)"
+        ]
+      },
+      "primary-pressed": {
+        "role": "primary",
+        "displayName": "주 버튼 누름·밝은 테마 강조",
+        "canonical": "#94320c",
+        "tonalRamp": [
+          "oklch(15% 0.1394 38.5)",
+          "oklch(26% 0.1394 38.5)",
+          "oklch(38% 0.1394 38.5)",
+          "oklch(49% 0.1394 38.5)",
+          "oklch(61% 0.1394 38.5)",
+          "oklch(72% 0.1394 38.5)",
+          "oklch(84% 0.1394 38.5)",
+          "oklch(95% 0.1394 38.5)"
+        ]
+      },
+      "court-print": {
+        "role": "primary",
+        "displayName": "판화 주황",
+        "canonical": "#ff692f",
+        "tonalRamp": [
+          "oklch(15% 0.1956 39.7)",
+          "oklch(26% 0.1956 39.7)",
+          "oklch(38% 0.1956 39.7)",
+          "oklch(49% 0.1956 39.7)",
+          "oklch(61% 0.1956 39.7)",
+          "oklch(72% 0.1956 39.7)",
+          "oklch(84% 0.1956 39.7)",
+          "oklch(95% 0.1956 39.7)"
+        ]
+      },
+      "court-ink": {
+        "role": "neutral",
+        "displayName": "판화 먹색·어두운 바탕",
+        "canonical": "#191a1c",
+        "tonalRamp": [
+          "oklch(15% 0.0042 264.5)",
+          "oklch(26% 0.0042 264.5)",
+          "oklch(38% 0.0042 264.5)",
+          "oklch(49% 0.0042 264.5)",
+          "oklch(61% 0.0042 264.5)",
+          "oklch(72% 0.0042 264.5)",
+          "oklch(84% 0.0042 264.5)",
+          "oklch(95% 0.0042 264.5)"
+        ]
+      },
+      "court-paper": {
+        "role": "neutral",
+        "displayName": "판화 하이라이트",
+        "canonical": "#fff4d8",
+        "tonalRamp": [
+          "oklch(15% 0.0384 89.1)",
+          "oklch(26% 0.0384 89.1)",
+          "oklch(38% 0.0384 89.1)",
+          "oklch(49% 0.0384 89.1)",
+          "oklch(61% 0.0384 89.1)",
+          "oklch(72% 0.0384 89.1)",
+          "oklch(84% 0.0384 89.1)",
+          "oklch(95% 0.0384 89.1)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "밝은 바탕",
+        "canonical": "#f8f7f2",
+        "tonalRamp": [
+          "oklch(15% 0.0067 97.4)",
+          "oklch(26% 0.0067 97.4)",
+          "oklch(38% 0.0067 97.4)",
+          "oklch(49% 0.0067 97.4)",
+          "oklch(61% 0.0067 97.4)",
+          "oklch(72% 0.0067 97.4)",
+          "oklch(84% 0.0067 97.4)",
+          "oklch(95% 0.0067 97.4)"
+        ]
+      },
+      "text-dark": {
+        "role": "neutral",
+        "displayName": "어두운 테마 본문",
+        "canonical": "#f6f4ed",
+        "tonalRamp": [
+          "oklch(15% 0.0095 93.6)",
+          "oklch(26% 0.0095 93.6)",
+          "oklch(38% 0.0095 93.6)",
+          "oklch(49% 0.0095 93.6)",
+          "oklch(61% 0.0095 93.6)",
+          "oklch(72% 0.0095 93.6)",
+          "oklch(84% 0.0095 93.6)",
+          "oklch(95% 0.0095 93.6)"
+        ]
+      },
+      "text-light": {
+        "role": "neutral",
+        "displayName": "밝은 테마 본문",
+        "canonical": "#1e1e1c",
+        "tonalRamp": [
+          "oklch(15% 0.0038 106.7)",
+          "oklch(26% 0.0038 106.7)",
+          "oklch(38% 0.0038 106.7)",
+          "oklch(49% 0.0038 106.7)",
+          "oklch(61% 0.0038 106.7)",
+          "oklch(72% 0.0038 106.7)",
+          "oklch(84% 0.0038 106.7)",
+          "oklch(95% 0.0038 106.7)"
+        ]
+      },
+      "on-primary": {
+        "role": "neutral",
+        "displayName": "주 버튼 글자",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "secondary-dark": {
+        "role": "neutral",
+        "displayName": "어두운 테마 보조 버튼",
+        "canonical": "#303236",
+        "tonalRamp": [
+          "oklch(15% 0.0076 264.5)",
+          "oklch(26% 0.0076 264.5)",
+          "oklch(38% 0.0076 264.5)",
+          "oklch(49% 0.0076 264.5)",
+          "oklch(61% 0.0076 264.5)",
+          "oklch(72% 0.0076 264.5)",
+          "oklch(84% 0.0076 264.5)",
+          "oklch(95% 0.0076 264.5)"
+        ]
+      },
+      "secondary-light": {
+        "role": "neutral",
+        "displayName": "밝은 테마 보조 버튼",
+        "canonical": "#eae8e1",
+        "tonalRamp": [
+          "oklch(15% 0.0096 93.6)",
+          "oklch(26% 0.0096 93.6)",
+          "oklch(38% 0.0096 93.6)",
+          "oklch(49% 0.0096 93.6)",
+          "oklch(61% 0.0096 93.6)",
+          "oklch(72% 0.0096 93.6)",
+          "oklch(84% 0.0096 93.6)",
+          "oklch(95% 0.0096 93.6)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "어두운 테마 선택 글자",
+        "canonical": "#ff965f",
+        "tonalRamp": [
+          "oklch(15% 0.1446 47.3)",
+          "oklch(26% 0.1446 47.3)",
+          "oklch(38% 0.1446 47.3)",
+          "oklch(49% 0.1446 47.3)",
+          "oklch(61% 0.1446 47.3)",
+          "oklch(72% 0.1446 47.3)",
+          "oklch(84% 0.1446 47.3)",
+          "oklch(95% 0.1446 47.3)"
+        ]
+      },
+      "orange-light": {
+        "role": "primary",
+        "displayName": "밝은 테마 제목 강조",
+        "canonical": "#d4490b",
+        "tonalRamp": [
+          "oklch(15% 0.1852 39.1)",
+          "oklch(26% 0.1852 39.1)",
+          "oklch(38% 0.1852 39.1)",
+          "oklch(49% 0.1852 39.1)",
+          "oklch(61% 0.1852 39.1)",
+          "oklch(72% 0.1852 39.1)",
+          "oklch(84% 0.1852 39.1)",
+          "oklch(95% 0.1852 39.1)"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "위험 동작",
+        "canonical": "#b53232",
+        "tonalRamp": [
+          "oklch(15% 0.1679 25.2)",
+          "oklch(26% 0.1679 25.2)",
+          "oklch(38% 0.1679 25.2)",
+          "oklch(49% 0.1679 25.2)",
+          "oklch(61% 0.1679 25.2)",
+          "oklch(72% 0.1679 25.2)",
+          "oklch(84% 0.1679 25.2)",
+          "oklch(95% 0.1679 25.2)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "첫 제목",
+        "purpose": "비회원 첫 화면의 큰 제목"
+      },
+      "headline": {
+        "displayName": "화면 제목",
+        "purpose": "페이지 머리말"
+      },
+      "title": {
+        "displayName": "구역 제목",
+        "purpose": "본문 구역 구분"
+      },
+      "body": {
+        "displayName": "본문",
+        "purpose": "경기 정보와 설명"
+      },
+      "control": {
+        "displayName": "조작 문구",
+        "purpose": "버튼과 탭"
+      },
+      "label": {
+        "displayName": "상태 문구",
+        "purpose": "짧은 배지"
+      },
+      "score": {
+        "displayName": "점수",
+        "purpose": "경기 목록의 점수"
+      }
+    },
+    "shadows": [
+      {
+        "name": "ui-modal-shadow",
+        "value": "0 18px 42px rgba(0, 0, 0, 0.24)",
+        "purpose": "어두운 테마의 모달"
+      },
+      {
+        "name": "ui-modal-shadow-light",
+        "value": "0 16px 36px rgba(33, 31, 26, 0.14)",
+        "purpose": "밝은 테마의 모달"
+      }
+    ],
+    "motion": [
+      {
+        "name": "motion-duration-fast",
+        "value": "180ms",
+        "purpose": "버튼과 입력창 상태 전환"
+      },
+      {
+        "name": "motion-duration-enter",
+        "value": "320ms",
+        "purpose": "등장 전환"
+      },
+      {
+        "name": "motion-ease",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "공용 전환 곡선"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "모바일 조작부",
+        "value": "720px"
+      },
+      {
+        "name": "비회원 첫 화면",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "주 버튼",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "주요 행동을 강조한다.",
+      "html": "<button type=\"button\" class=\"ds-primary\">영수증 만들어보기</button>",
+      "css": ".ds-primary{min-height:var(--ui-button-height);padding:0 var(--ui-button-padding-x);border:0;border-radius:var(--ui-button-radius);font:var(--ui-button-font-weight) var(--ui-button-font-size) var(--font-body);color:var(--ui-button-color-active);background:var(--ui-button-bg-active);cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease)}.ds-primary:hover:not(:disabled){background:var(--ui-button-bg-hover)}.ds-primary:active:not(:disabled){background:var(--ui-button-bg-pressed)}.ds-primary:focus-visible{outline:2px solid color-mix(in srgb,var(--rb-orange-2) 72%,transparent);outline-offset:2px;box-shadow:var(--focus-ring)}.ds-primary:disabled{opacity:.58;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name": "보조 버튼",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "두 번째 선택지를 보여 준다.",
+      "html": "<button type=\"button\" class=\"ds-secondary\">경기 기록 시작하기</button>",
+      "css": ".ds-secondary{min-height:var(--ui-button-height);padding:0 var(--ui-button-padding-x);border:0;border-radius:var(--ui-button-radius);font:var(--ui-button-font-weight) var(--ui-button-font-size) var(--font-body);color:var(--ui-button-color);background:var(--ui-button-secondary-bg);cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease)}.ds-secondary:hover:not(:disabled){background:var(--ui-button-secondary-hover-bg)}.ds-secondary:active:not(:disabled){background:var(--ui-button-secondary-pressed-bg)}.ds-secondary:focus-visible{outline:2px solid color-mix(in srgb,var(--rb-orange-2) 72%,transparent);outline-offset:2px;box-shadow:var(--focus-ring)}.ds-secondary:disabled{opacity:.58;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+    },
+    {
+      "name": "위험 버튼",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "삭제 동작을 구분한다.",
+      "html": "<button type=\"button\" class=\"ds-danger\">삭제</button>",
+      "css": ".ds-danger{min-height:var(--ui-button-height);padding:0 var(--ui-button-padding-x);border:0;border-radius:var(--ui-button-radius);font:var(--ui-button-font-weight) var(--ui-button-font-size) var(--font-body);color:var(--ui-button-color-active);background:var(--action-danger-bg);cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease)}.ds-danger:hover:not(:disabled){background:var(--action-danger-hover-bg)}.ds-danger:focus-visible{outline:2px solid color-mix(in srgb,var(--rb-orange-2) 72%,transparent);outline-offset:2px;box-shadow:var(--focus-ring)}.ds-danger:disabled{opacity:.58;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-danger{transition:none}}"
+    },
+    {
+      "name": "텍스트 버튼",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "문구만으로 짧은 행동을 표시한다.",
+      "html": "<button type=\"button\" class=\"ds-text\">둘러보기</button>",
+      "css": ".ds-text{min-height:var(--ui-button-height);padding:0 var(--ui-button-padding-x);border:0;border-radius:var(--ui-button-radius);font:var(--ui-button-font-weight) var(--ui-button-font-size) var(--font-body);color:inherit;background:transparent;cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease)}.ds-text:hover:not(:disabled){text-decoration:underline;text-underline-offset:var(--space-2)}.ds-text:focus-visible{outline:2px solid color-mix(in srgb,var(--rb-orange-2) 72%,transparent);outline-offset:2px;box-shadow:var(--focus-ring)}.ds-text:disabled{opacity:.58;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-text{transition:none}}"
+    },
+    {
+      "name": "입력창",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "테두리와 링으로 초점을 표시한다.",
+      "html": "<input class=\"ds-input\" aria-label=\"팀 이름\" placeholder=\"팀 이름\">",
+      "css": ".ds-input{width:100%;min-height:var(--control-height);padding-inline:var(--control-padding-x);color:var(--rb-text);font:inherit;background:var(--ui-control-bg);border:var(--ui-stroke-width) solid var(--ui-control-border);border-radius:var(--ui-control-radius)}.ds-input:hover:not(:disabled){border-color:var(--rb-line-strong)}.ds-input:focus-visible{border-color:var(--rb-orange);outline:0;box-shadow:var(--focus-ring)}.ds-input:disabled{opacity:.62;cursor:not-allowed}"
+    },
+    {
+      "name": "구역 탭",
+      "kind": "nav",
+      "refersTo": "folder-tabs",
+      "description": "글자색과 굵기로 현재 탭을 구분한다.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"경기\"><button type=\"button\" role=\"tab\" aria-selected=\"true\">예정</button><button type=\"button\" role=\"tab\" aria-selected=\"false\">종료</button></div>",
+      "css": ".ds-tabs{display:flex;overflow-x:auto}.ds-tabs button{flex:1 1 0;min-height:var(--ui-button-height-sm);padding:0 var(--ui-button-padding-x-sm);border:0;background:transparent;color:var(--rb-muted);font:var(--ui-button-font-weight) var(--ui-button-font-size) var(--font-body);cursor:pointer}.ds-tabs button:hover{color:var(--rb-text)}.ds-tabs button[aria-selected=true]{color:var(--accent-text);font-weight:var(--font-weight-title)}.ds-tabs button:focus-visible{outline:2px solid color-mix(in srgb,var(--rb-orange-2) 72%,transparent);outline-offset:2px;box-shadow:var(--focus-ring)}"
+    },
+    {
+      "name": "상태 배지",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "행에 짧은 상태를 덧붙인다.",
+      "html": "<span class=\"ds-badge\">경기 종료</span>",
+      "css": ".ds-badge{display:inline-flex;padding:var(--ui-badge-padding);color:var(--ui-badge-color);background:var(--ui-badge-bg);border:var(--ui-stroke-width) solid var(--ui-badge-border);border-radius:var(--ui-badge-radius);font:var(--ui-badge-font-weight) var(--ui-badge-font-size)/1 var(--font-body)}"
+    },
+    {
+      "name": "기본 카드",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "주변과 명도가 다른 면으로 정보를 묶는다.",
+      "html": "<article class=\"ds-card\">경기 기록</article>",
+      "css": ".ds-card{padding:var(--ui-card-padding,var(--card-padding));color:var(--rb-text);background:var(--ui-card-bg);border:var(--ui-card-border-width) solid var(--ui-card-border);border-radius:var(--ui-card-radius);box-shadow:var(--ui-card-shadow);font:var(--font-weight-body) var(--font-size-body) var(--font-body)}"
+    },
+    {
+      "name": "경기 점수",
+      "kind": "custom",
+      "refersTo": "match-score",
+      "description": "양 팀 사이에서 점수를 한 줄로 유지한다.",
+      "html": "<div class=\"ds-score\"><span>홈</span><strong>72 : 68</strong><span>원정</span></div>",
+      "css": ".ds-score{display:grid;grid-template-columns:minmax(0,1fr) minmax(58px,auto) minmax(0,1fr);align-items:center;gap:clamp(8px,1.2vw,16px);color:var(--rb-text);text-align:center;font:1000 var(--ui-match-list-team-size)/var(--sports-display-team-line-height) var(--sports-display-font)}.ds-score span{overflow-wrap:anywhere;word-break:keep-all}.ds-score strong{font-size:var(--ui-match-list-score-size);font-weight:1000;line-height:.9;white-space:nowrap}"
+    }
+  ],
+  "narrative": {
+    "northStar": "동네 농구 동호회 지면",
+    "overview": "경기 기록을 펴자마자 팀명과 점수가 눈에 들어온다. 먹색과 따뜻한 미색을 바탕으로, 좁고 힘 있는 제목과 숫자 사이에 차분한 한글 본문을 둔다.\n\n첫 화면은 주황 판화 농구공 위에 세로 영상을 겹쳐 실제 기록 과정을 보여 준다. 경기 목록에선 짧은 행과 가지런한 점수 열이 같은 역할을 맡는다.",
+    "keyCharacteristics": [
+      "판화의 굵은 선과 점 무늬",
+      "제목과 점수에 집중한 스포츠 서체",
+      "면의 밝기와 여백으로 나눈 기록"
+    ],
+    "rules": [
+      {
+        "name": "The Court Print Rule",
+        "body": "판화는 두 테마에서 같은 주황을 쓴다. 제목 강조와 선택 글자는 테마에 맞추고, 주 버튼에는 흰 글자가 읽히는 짙은 주황을 쓴다.",
+        "section": "colors"
+      },
+      {
+        "name": "The Center Score Rule",
+        "body": "양쪽 팀명은 남은 너비에서 줄바꿈하고 가운데 점수는 한 줄로 유지한다.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do 판화와 버튼에 각각 `--court-print`와 `--action-primary-bg`를 연결한다.",
+      "Do 경기 목록은 좁은 화면에서도 팀명과 점수의 대응을 유지한다."
+    ],
+    "donts": [
+      "Don't 긴 설명이나 입력 문구에 스포츠 서체를 쓰지 않는다.",
+      "Don't 첫 화면의 농구공과 영상 구도를 모든 페이지 머리말에 반복하지 않는다."
+    ]
+  }
+}

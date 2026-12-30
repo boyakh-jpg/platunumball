@@ -139,8 +139,9 @@ html[data-theme="light"] .app-main .ui-page-hero .eyebrow {
 }
 .home-hero-board {
   display: grid;
-  width: min(100%, 720px);
-  max-width: 720px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
   min-width: 0;
   align-content: start;
   justify-self: start;
@@ -165,7 +166,7 @@ html[data-theme="light"] .app-main .ui-page-hero .eyebrow {
   gap: 7px;
   color: var(--accent-text);
   font-size: 0.78rem;
-  font-weight: 900;
+  font-weight: var(--font-weight-control);
 }
 .home-hero-next > strong {
   min-width: 0;
@@ -179,7 +180,7 @@ html[data-theme="light"] .app-main .ui-page-hero .eyebrow {
   color: var(--muted);
   font-size: 0.82rem;
   font-style: normal;
-  font-weight: 750;
+  font-weight: var(--font-weight-support);
   line-height: 1.35;
 }
 .home-hero-next > svg:last-child {
@@ -200,7 +201,16 @@ html[data-theme="light"] .app-main .ui-page-hero .eyebrow {
 .home-hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: var(--ui-stroke-width) solid var(--ui-card-border);
+  border-inline-start: var(--ui-stroke-width) solid var(--ui-card-border);
+}
+@container (max-width: 880px) {
+  .home-hero-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-hero-stats {
+    border-inline-start: 0;
+    border-top: var(--ui-stroke-width) solid var(--ui-card-border);
+  }
 }
 .home-hero-stats > span {
   display: grid;
@@ -221,9 +231,9 @@ html[data-theme="light"] .app-main .ui-page-hero .eyebrow {
 }
 .home-hero-stats em {
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: var(--font-size-caption);
   font-style: normal;
-  font-weight: 800;
+  font-weight: var(--font-weight-control);
   white-space: nowrap;
 }
 html[data-theme] .app-main :is(
@@ -374,7 +384,7 @@ html[data-theme] .app-main :is(.arena-hero-actions) > .ui-button {
   }
 
   .home-hero-stats em {
-    font-size: 0.66rem;
+    font-size: var(--font-size-badge);
   }
 
   .app-main > .page-stack.teams-page > .team-hub-hero:first-child .team-hub-board {
