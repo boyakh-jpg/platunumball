@@ -1312,27 +1312,15 @@ test("공용 빈 상태와 일정 filter 높이는 canonical control token을 �
   assert.doesNotMatch(globalWorkflowStyles, /(?:^|\n)\s*\.ui-empty-state\s*\{/);
   assert.match(primitiveStyles, /\.ui-empty-state-compact\s*\{/);
   assert.match(recruitingStyles, /\.arena-modal-close-button\s*\{\s*min-height:\s*var\(--ui-button-height\);/);
-  assert.match(
-    matchesStyles,
-    /@media \(max-width:\s*480px\)[\s\S]*?\.om-calendar-filter-row \.segmented-control button\s*\{[\s\S]*?min-height:\s*var\(--ui-button-height\);[\s\S]*?height:\s*var\(--ui-button-height\);/,
-  );
-  assert.match(
-    matchesStyles,
-    /\.om-calendar-filter-label\s*\{[^}]*font-size:\s*var\(--font-size-meta\);/,
-  );
-  assert.match(matchesStyles, /\.om-calendar-filter-row \.segmented-control\s*\{[^}]*flex-wrap:\s*wrap;/);
-  assert.doesNotMatch(matchesStyles, /\.om-calendar-filter-row \.segmented-control\s*\{[^}]*flex-wrap:\s*nowrap;/);
-  const filterButtonRules = [
-    ...matchesStyles.matchAll(/\.om-calendar-filter-row \.segmented-control button\s*\{([^}]*)\}/g),
-  ];
-  assert.ok(filterButtonRules.length >= 1);
-  assert.ok(
-    filterButtonRules.every(([, body]) => !/font-size:\s*(?:clamp\(|0\.62rem)/.test(body)),
-  );
-  assert.match(
-    filterButtonRules[0][1],
-    /font-size:\s*var\(--font-size-meta\);/,
-  );
+  assert.match(primitiveStyles, /\.ui-option-grid\s*\{[^}]*grid-template-columns:\s*repeat\(var\(--ui-option-columns, 2\), minmax\(0, 1fr\)\);[^}]*grid-auto-rows:\s*1fr;[^}]*gap:\s*var\(--ui-filter-gap\);/);
+  assert.match(primitiveStyles, /\.ui-option-grid > button\s*\{[^}]*min-height:\s*var\(--ui-button-height\);[^}]*white-space:\s*normal;/);
+  assert.match(matchesStyles, /\.om-calendar-filter-label\s*\{[^}]*font-size:\s*var\(--font-size-meta\);/);
+  assert.match(matchesStyles, /\.om-branch-filter-grid > button:first-child\s*\{[^}]*grid-column:\s*1 \/ -1;/);
+  assert.match(matchesStyles, /\.om-calendar-grid button\[aria-current="date"\] strong\s*\{[^}]*box-shadow:/);
+  assert.match(matchesStyles, /\.om-calendar-grid button\[aria-pressed="true"\] strong\s*\{[^}]*background:\s*var\(--ui-button-bg-active\);[^}]*color:\s*var\(--ui-button-color-active\);/);
+  assert.match(recruitingLobbyResponsiveStyles, /\.arena-queue-filter\s*\{[^}]*--ui-option-columns:\s*3;/);
+  assert.match(recruitingStyles, /\.arena-start-date-filter\s*\{[^}]*--ui-option-columns:\s*8;/);
+  assert.match(recruitingLobbyResponsiveStyles, /@container \(width < 46rem\)[\s\S]*?\.arena-start-date-filter\s*\{[^}]*--ui-option-columns:\s*4;/);
 });
 
 test("화면별 점수 입력 layout은 feature CSS만 소유한다", () => {
@@ -1687,7 +1675,7 @@ test("hero inner boards share one restrained solid surface system", () => {
   );
   assert.match(
     primitiveStyles,
-    /\.ui-page-hero:not\(\.rank-summary-grid, \.page-header\)::before,\s*html\[data-theme\] \.app-main \.ui-page-hero:not\(\.rank-summary-grid\)::after,[\s\S]*?\.auth-shell\)::after\s*\{[^}]*content:\s*none;[^}]*display:\s*none;/,
+    /\.ui-page-hero:not\(\.rank-summary-grid, \.page-header, \.team-hub-hero, \.arena-recruit-hero\)::before,\s*html\[data-theme\] \.app-main \.ui-page-hero:not\(\.rank-summary-grid\)::after,[\s\S]*?\.auth-shell\)::after\s*\{[^}]*content:\s*none;[^}]*display:\s*none;/,
   );
   assert.doesNotMatch(`${tokenStyles}\n${primitiveStyles}\n${pageFrameSource}`, /ui-page-hero-(?:media-height|compact-media-height)|ui-page-hero--compact/);
   assert.doesNotMatch(primitiveStyles, /\.ui-page-hero:not\(\.rank-summary-grid\)\s*\{[^}]*min-height:\s*0;/);

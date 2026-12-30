@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   CalendarDays,
+  CirclePlus,
   ChevronRight,
   MapPin,
   Moon,
@@ -136,10 +137,10 @@ export default function VisualDirectionDemo() {
             <p>장소와 시간을 고르면 같이 뛸 사람을 찾을 수 있어요.</p>
             <div className="ui-action-row ui-design-actions">
               <Button type="button">
-                경기 찾기 <ArrowRight size={18} />
+                경기 찾기 <ArrowRight aria-hidden="true" size={18} />
               </Button>
               <Button type="button" variant="secondary">
-                직접 만들기
+                직접 만들기 <CirclePlus aria-hidden="true" size={18} />
               </Button>
             </div>
           </div>

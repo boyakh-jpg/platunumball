@@ -68,9 +68,7 @@
 }
 
 .guest-landing-brand .brand-letter-wrap {
-  width: 118px;
-  max-width: 118px;
-  flex-basis: 118px;
+  --brand-wordmark-width: 118px;
 }
 
 .guest-landing-header-login {
@@ -419,9 +417,7 @@
   }
 
   .guest-landing-brand .brand-letter-wrap {
-    width: 92px;
-    max-width: 92px;
-    flex-basis: 92px;
+    --brand-wordmark-width: 92px;
   }
 
   .guest-landing-header-login {

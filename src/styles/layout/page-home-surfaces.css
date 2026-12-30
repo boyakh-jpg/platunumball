@@ -12,8 +12,29 @@
   padding: var(--ui-page-hero-padding);
 }
 
-.page-header::after,
-.team-hub-hero::before {
+:where(.app-main) :is(.page-header, .team-hub-hero, .arena-recruit-hero)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--text);
+  mask: url("../primitives/court-play.svg") center / clamp(26rem, 60%, 44rem) auto no-repeat;
+  opacity: 0.19;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.app-main) :is(.page-header, .team-hub-hero, .arena-recruit-hero)::before {
+    animation: court-play-drift 24s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes court-play-drift {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(3%); }
+}
+
+.page-header::after {
   display: none;
   content: none;
 }

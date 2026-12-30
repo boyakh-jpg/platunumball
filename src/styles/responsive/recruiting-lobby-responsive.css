@@ -51,75 +51,70 @@
 }
 /* 2026-07-14 compact queue and room content without changing shell or slot sizing. */
 .arena-queue-controls {
+  container-type: inline-size;
+  min-width: 0;
   gap: var(--ui-action-gap);
   padding: var(--space-2) 0;
 }
+
 .arena-queue-controls > .arena-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(15rem, 1.4fr) minmax(0, 1fr);
+  grid-template-areas:
+    "region-sido region-district queue mode"
+    "date date date date";
   gap: var(--ui-action-gap);
+  align-items: center;
+  min-width: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
   padding: 0;
 }
-.arena-filter-bar .segmented-control,
-.arena-filter-bar .arena-start-date-filter,
-html[data-theme="light"] .arena-filter-bar .segmented-control,
-html[data-theme="light"] .arena-filter-bar .arena-start-date-filter {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
-  scroll-padding-inline: 0;
+
+.arena-region-sido-filter {
+  grid-area: region-sido;
 }
-@media (max-width: 720px) {
-  .arena-filter-bar {
+
+.arena-region-district-filter {
+  grid-area: region-district;
+}
+
+.arena-queue-filter {
+  --ui-option-columns: 3;
+  grid-area: queue;
+}
+
+.arena-mode-filter {
+  grid-area: mode;
+}
+
+@container (width < 46rem) {
+  .arena-queue-controls > .arena-filter-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
       "region-sido region-district"
       "queue queue"
       "mode mode"
       "date date";
-    align-items: center;
   }
 
-  .arena-filter-bar .arena-region-sido-filter {
-    grid-area: region-sido;
-  }
-
-  .arena-filter-bar .arena-region-district-filter {
-    grid-area: region-district;
-  }
-
-  .arena-filter-bar .arena-region-sido-filter,
-  .arena-filter-bar .arena-region-district-filter,
-  .arena-filter-bar .arena-mode-filter {
-    width: auto;
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .arena-filter-bar .arena-queue-filter {
-    grid-area: queue;
-    justify-content: safe center;
-  }
-
-  .arena-filter-bar .arena-mode-filter {
-    grid-area: mode;
-  }
-
-  .arena-filter-bar .arena-start-date-filter {
-    grid-area: date;
-    grid-auto-flow: row;
-    grid-auto-columns: auto;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--ui-control-group-gap);
-    overflow: visible;
-  }
-
-  .arena-filter-bar .arena-start-date-filter button {
-    min-width: 0;
+  .arena-start-date-filter {
+    --ui-option-columns: 4;
   }
 }
+
+@container (width < 22rem) {
+  .arena-queue-controls > .arena-filter-bar {
+    grid-template-areas:
+      "region-sido region-sido"
+      "region-district region-district"
+      "queue queue"
+      "mode mode"
+      "date date";
+  }
+}
+
 .arena-field-grid,
 .arena-team-choice-grid,
 .arena-party-picker-grid {

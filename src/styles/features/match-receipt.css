@@ -56,7 +56,7 @@
 
 .match-receipt-team-fields legend { padding: 0 var(--space-3); color: var(--accent-text); font-weight: 900; }
 
-.match-receipt-editor label {
+.match-receipt-editor label:where(:not(.ui-button)) {
   display: grid;
   gap: var(--space-4);
   min-width: 0;

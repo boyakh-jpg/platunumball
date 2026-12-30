@@ -113,14 +113,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .match-clock-preset-row {
-    grid-template-columns: 1fr;
-  }
-
-  .match-clock-preset-row .segmented-control {
-    width: 100%;
-  }
-
   .create-disclosure > summary {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: var(--space-1);

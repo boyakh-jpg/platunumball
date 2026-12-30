@@ -132,19 +132,25 @@
 
 .team-tier-hero .tier-emblem figcaption,
 .player-tier-hero .tier-emblem figcaption {
-  gap: var(--space-1);
+  gap: var(--space-2);
+  min-width: 6.5rem;
+  padding: var(--space-3) var(--space-6);
+  background: var(--ui-liquid-glass-surface-bg, var(--surface));
+  border-radius: var(--ui-button-radius);
 }
 
 .team-tier-hero .tier-emblem figcaption strong,
 .player-tier-hero .tier-emblem figcaption strong {
   color: var(--status-warning-text);
-  font-size: 1rem;
+  font-size: 1.15rem;
+  letter-spacing: normal;
 }
 
 .team-tier-hero .tier-emblem figcaption span,
 .player-tier-hero .tier-emblem figcaption span {
-  color: var(--rb-muted);
-  font-size: 0.75rem;
+  color: var(--text);
+  font-size: var(--font-size-meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .team-emblem-report-control {

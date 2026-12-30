@@ -149,7 +149,7 @@ return (
               <section className="om-calendar-filter-bar" aria-label="경기 필터">
                 <div className="om-calendar-filter-row">
                   <span className="om-calendar-filter-label">관계</span>
-                  <div className="ui-segmented-control segmented-control compact-segments om-relation-filter-grid ui-design-filter-tile" role="group" aria-label="관계 필터">
+                  <div className="ui-option-grid om-relation-filter-grid" role="group" aria-label="관계 필터">
                     <button type="button" className={relationFilter === "all" ? "active" : ""} aria-pressed={relationFilter === "all"} onClick={() => applyFilterState({ relationFilter: "all" })}>전체</button>
                     <button type="button" className={relationFilter === "created" ? "active" : ""} aria-pressed={relationFilter === "created"} onClick={() => applyFilterState({ relationFilter: "created" })}>내가 만든 방</button>
                     <button type="button" className={relationFilter === "joined" ? "active" : ""} aria-pressed={relationFilter === "joined"} onClick={() => applyFilterState({ relationFilter: "joined" })}>내 참여방</button>
@@ -158,7 +158,7 @@ return (
                 </div>
                 <div className="om-calendar-filter-row">
                   <span className="om-calendar-filter-label">유형</span>
-                  <div className="ui-segmented-control segmented-control compact-segments om-branch-filter-grid ui-design-filter-tile" role="group" aria-label="유형 필터">
+                  <div className="ui-option-grid om-branch-filter-grid" role="group" aria-label="유형 필터">
                     {SCHEDULE_BRANCH_FILTERS.map((option) => (
                       <button
                         key={option.id}

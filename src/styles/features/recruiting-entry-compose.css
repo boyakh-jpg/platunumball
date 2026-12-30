@@ -112,60 +112,27 @@
   padding: 6px 9px;
 }
 
-.arena-filter-bar button {
-  flex: 0 1 auto;
-  cursor: pointer;
-  padding: 0 12px;
-}
-
 .arena-filter-select {
-  grid-template-columns: auto minmax(92px, 130px);
-  align-items: center;
-  gap: 7px;
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 900;
-  white-space: nowrap;
+  display: block;
+  min-width: 0;
 }
 
 .arena-filter-select select {
   width: 100%;
   min-width: 0;
-  padding: 0 8px;
 }
 
 .arena-start-date-filter {
-  display: grid;
-  grid-auto-columns: minmax(58px, 72px);
-  grid-auto-flow: column;
-  grid-template-columns: none;
-  justify-content: start;
-  gap: clamp(5px, 0.8vw, 10px);
-  flex: 1 1 100%;
-  max-width: 100%;
-  width: 100%;
-  min-width: 0;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  padding: var(--control-group-padding, 6px);
-  border-radius: var(--control-group-radius, var(--radius-md));
-  scrollbar-width: thin;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: var(--control-group-padding, 6px);
-  -webkit-overflow-scrolling: touch;
+  --ui-option-columns: 8;
+  grid-area: date;
 }
 
 .arena-start-date-filter button {
   display: grid;
   align-content: center;
-  gap: 1px;
-  min-width: 0;
-  min-height: 42px;
-  max-width: 72px;
-  padding: 3px 2px;
-  scroll-snap-align: start;
-  text-align: center;
-  line-height: 1.05;
+  gap: var(--space-1);
+  min-height: var(--ui-button-touch-height);
+  line-height: 1.1;
 }
 
 .arena-start-date-filter strong,
@@ -177,22 +144,20 @@
 }
 
 .arena-start-date-filter strong {
-  font-size: 0.76rem;
+  font-size: var(--font-size-meta);
 }
 
 .arena-start-date-filter span {
-  font-size: 0.68rem;
+  font-size: var(--font-size-caption);
   opacity: 0.82;
 }
 
-.arena-start-date-filter button.sat {
-  border-color: rgba(80, 150, 255, 0.32);
-  color: #8fbaff;
+.arena-start-date-filter button.sat[aria-pressed="false"] {
+  color: var(--status-info-text);
 }
 
-.arena-start-date-filter button.sun {
-  border-color: rgba(255, 101, 121, 0.34);
-  color: #ff9aa8;
+.arena-start-date-filter button.sun[aria-pressed="false"] {
+  color: var(--status-danger-text);
 }
 
 .arena-recruit-list {

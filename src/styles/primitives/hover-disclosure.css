@@ -7,8 +7,7 @@ button.ui-choice-tile,
 .court-search-popover button,
 .report-player-picker button,
 .favorite-toggle-button,
-.settings-page .section-card button:not(.button):not(.favorite-toggle-button),
-.arena-start-date-filter button {
+.settings-page .section-card button:not(.button):not(.favorite-toggle-button) {
   border: var(--ui-button-border-width) solid var(--ui-button-border);
   border-radius: var(--ui-button-radius);
   background: var(--ui-button-bg);
@@ -163,8 +162,7 @@ button.ui-choice-tile:focus-visible,
 .team-picker:focus-visible,
 .court-search-popover button:focus-visible,
 .report-player-picker button:focus-visible,
-.arena-filter-bar button:focus-visible,
-.arena-start-date-filter button:focus-visible,
+.ui-option-grid > button:focus-visible,
 .om-calendar-toolbar button:focus-visible,
 input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):focus-visible,
 input[type="radio"]:focus-visible,

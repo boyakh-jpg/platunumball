@@ -295,8 +295,7 @@ html[data-theme="light"] .app-main {
 }
 .landing-hero::after,
 .team-hub-hero::after,
-.page-header::after,
-.team-hub-hero::before {
+.page-header::after {
   background: none;
   content: none;
 }

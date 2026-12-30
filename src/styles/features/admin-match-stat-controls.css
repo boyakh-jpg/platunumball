@@ -11,6 +11,10 @@
   padding: 24px;
 }
 
+.entity-profile-hero {
+  --ui-liquid-glass-surface-bg: var(--surface);
+}
+
 .entity-profile-hero-copy,
 .entity-profile-hero-visual {
   position: relative;

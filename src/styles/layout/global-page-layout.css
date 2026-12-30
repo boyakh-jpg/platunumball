@@ -237,7 +237,6 @@ html[data-theme="light"] .app-main .ui-page-hero .eyebrow {
   white-space: nowrap;
 }
 html[data-theme] .app-main :is(
-  .profile-hero .badge-row .ui-badge,
   .court-detail-tags .ui-badge,
   .tournament-hero-badges .ui-badge,
   .gm-room-topline .ui-badge,

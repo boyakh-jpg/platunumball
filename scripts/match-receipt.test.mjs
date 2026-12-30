@@ -1494,6 +1494,17 @@ test("public match codes resolve consistently across receipt and search APIs", a
   assert.match(syncHandler, /publicCode: receiptDraft\.public_code/);
 });
 
+test("receipt photo controls keep icons aligned in two equal columns on mobile", async () => {
+  const [baseStyles, previewControlStyles] = await Promise.all([
+    readFile(new URL("../src/styles/features/match-receipt.css", import.meta.url), "utf8"),
+    readFile(new URL("../src/styles/features/match-receipt-preview-controls.css", import.meta.url), "utf8"),
+  ]);
+  assert.doesNotMatch(baseStyles, /\.match-receipt-editor label\s*\{[^}]*display:\s*grid/);
+  assert.match(previewControlStyles, /@media \(max-width: 560px\)[\s\S]*\.match-receipt-photo-actions \{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\); \}/);
+  assert.doesNotMatch(previewControlStyles, /\.match-receipt-photo-actions \.button:first-child svg\s*\{[^}]*display:\s*none/);
+  assert.doesNotMatch(previewControlStyles, /\.match-receipt-photo-actions \.button:first-child \{ grid-column: 1 \/ -1/);
+});
+
 test("receipt photo tools stay outside the export card and reference dividers remain", async () => {
   const [page, preview, qrComponent, baseStyles, previewControlStyles, tokens, renderer, thermalRenderer, roomDialog, digitGenerator, displayAssetGenerator, syncScript, draftApi, emblemApi, landing, appSource, homeNeutralMark, awayNeutralMark, paperGrain, scoreDigitSource, scoreDigits, scoreboardDigits, wordmark, bebasNeue, bebasLicense, blackHanSans, detailStyles, lineArt] = await Promise.all([
     readFile(new URL("../src/pages/MatchReceipt.jsx", import.meta.url), "utf8"),
@@ -1642,8 +1653,6 @@ test("receipt photo tools stay outside the export card and reference dividers re
   assert.match(page, /selectPhoto: "경기사진선택"/u);
   assert.match(page, /selectPhoto: "Choose game photo"/u);
   assert.match(page, /sanitizeMatchReceiptCommentInput\(value\)/u);
-  assert.match(previewControlStyles, /@media \(max-width: 560px\)[\s\S]*\.match-receipt-photo-actions \{ grid-template-columns: minmax\(0, 1\.35fr\) repeat\(3, minmax\(0, 1fr\)\); \}/);
-  assert.doesNotMatch(previewControlStyles, /\.match-receipt-photo-actions \.button:first-child \{ grid-column: 1 \/ -1/);
   assert.match(detailStyles, /\.match-receipt-line-art-fields \.match-receipt-saved-emblem\s*\{[^}]*display:\s*grid;/);
   assert.doesNotMatch(page, /emblemShareFailed|match_receipt_emblem_sync_failed|EMBLEM_SHARE_FAILURE_MESSAGE/);
   assert.match(page, /URL\.revokeObjectURL\(url\)/u);

@@ -35,8 +35,7 @@ html[data-theme="light"] .profile-side-grid > .card {
 .ui-segmented-control button,
 .team-picker,
 .court-search-popover button,
-.report-player-picker button,
-.arena-start-date-filter button {
+.report-player-picker button {
   border-radius: var(--control-radius);
   font-size: var(--control-font-size);
   font-weight: var(--font-weight-control);
@@ -57,8 +56,7 @@ html[data-theme="light"] .profile-side-grid > .card {
 .ui-segmented-control button,
 .team-picker,
 .court-search-popover button,
-.report-player-picker button,
-.arena-start-date-filter button {
+.report-player-picker button {
   border: var(--ui-button-border-width) solid var(--control-border);
   background: var(--button-secondary-bg);
   color: var(--rb-text);
@@ -346,8 +344,7 @@ html[data-theme="light"] .rank-home .rank-tier-rail .rank-mode-pill {
 }
 .ui-segmented-control,
 .ui-choice-group,
-.theme-choice-card .ui-segmented-control,
-.arena-start-date-filter {
+.theme-choice-card .ui-segmented-control {
   align-items: stretch;
   border: var(--ui-control-group-border-width) solid var(--ui-control-group-border);
   background: var(--ui-control-group-bg);

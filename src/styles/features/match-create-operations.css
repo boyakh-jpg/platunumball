@@ -423,10 +423,10 @@ html[data-theme] .app-main .create-match-page :is(
 
 .match-clock-preset-row {
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-6);
-  margin-bottom: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--ui-filter-gap);
+  margin-bottom: var(--ui-action-gap);
 }
 
 .match-clock-preset-row > span {
@@ -434,22 +434,20 @@ html[data-theme] .app-main .create-match-page :is(
   font-weight: 800;
 }
 
-.match-clock-preset-row .segmented-control {
-  width: 100%;
-  max-width: 100%;
+.match-rule-preset-row {
+  container-type: inline-size;
 }
 
-.match-clock-preset-row .segmented-control > button {
-  flex: 1 1 0;
-  min-width: 0;
+@container (min-width: 24rem) {
+  .match-rule-preset-row > .ui-option-grid {
+    --ui-option-columns: 3;
+  }
 }
 
-.match-rule-preset-row .segmented-control {
-  flex-wrap: wrap;
-}
-
-.match-rule-preset-row .segmented-control > button {
-  flex-basis: 112px;
+@container (min-width: 48rem) {
+  .match-rule-preset-row > .ui-option-grid {
+    --ui-option-columns: 6;
+  }
 }
 
 .match-rule-custom-fields {
@@ -468,7 +466,7 @@ html[data-theme] .app-main .create-match-page :is(
 }
 
 .form-grid.match-rule-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
 }
 
 .match-operations-policy-fields .form-grid.two {

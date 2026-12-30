@@ -274,6 +274,8 @@
   --ui-button-height: var(--control-height);
   --ui-button-height-sm: var(--control-height-sm);
   --ui-button-touch-height: 44px;
+  --ui-button-icon-size: 18px;
+  --ui-button-icon-size-sm: 16px;
   --ui-choice-min-inline-size: 7rem;
   --ui-mobile-filter-control-height: 40px;
   --ui-button-radius: var(--control-radius);
@@ -347,7 +349,7 @@
   --ui-result-draw-bg: var(--ui-information-surface-bg);
   --ui-data-cell-radius: 6px;
   --ui-data-cell-gap: 6px;
-  --ui-filter-gap: 0px;
+  --ui-filter-gap: var(--space-4);
   --ui-profile-identity-gap: var(--space-4);
   --ui-team-emblem-text-control-height: 64px;
   --ui-control-bg: var(--input-bg);

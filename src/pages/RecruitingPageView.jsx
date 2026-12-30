@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, ChevronDown, ChevronUp, ClipboardCheck, PlusCircle } from "lucide-react";
+import { CalendarDays, ChevronDown, ChevronUp, ClipboardCheck, PlusCircle, SlidersHorizontal } from "lucide-react";
 import Button from "../components/common/Button.jsx";
 import EmptyState from "../components/common/EmptyState.jsx";
 import CourtHoverCard from "../components/court/CourtHoverCard.jsx";
@@ -88,7 +88,7 @@ export default function RecruitingPageView({
                   {regionDistrictOptions.map((district) => <option key={district} value={district}>{district}</option>)}
                 </select>
               </label>
-              <div className="ui-segmented-control segmented-control ui-filter-row arena-queue-filter" role="radiogroup" aria-label="경기 유형">
+              <div className="ui-option-grid arena-queue-filter" role="radiogroup" aria-label="경기 유형">
                 {[
                   ["all", "전체"],
                   ["ranked", "정규전"],
@@ -112,7 +112,7 @@ export default function RecruitingPageView({
                   {MATCH_FORMAT_FILTERS.map((mode) => <option key={mode.id} value={mode.id}>{mode.label}</option>)}
                 </select>
               </label>
-              <div className="arena-start-date-filter" aria-label="경기 시작일">
+              <div className="ui-option-grid arena-start-date-filter" role="group" aria-label="경기 시작일">
                 {startDateOptions.map((option) => (
                   <button
                     key={option.id}
@@ -210,8 +210,8 @@ export default function RecruitingPageView({
             description="지역이나 날짜를 바꿔 찾아보세요. 직접 방을 만들 수도 있습니다."
             action={(
               <>
-                <Button variant="secondary" onClick={openQueueFilters}>조건 바꾸기</Button>
-                <Button as={Link} to="/app/create">방 만들기</Button>
+                <Button variant="secondary" onClick={openQueueFilters}><SlidersHorizontal className="ui-action-icon" aria-hidden="true" /> 조건 바꾸기</Button>
+                <Button as={Link} to="/app/create"><PlusCircle className="ui-action-icon" aria-hidden="true" /> 방 만들기</Button>
               </>
             )}
           />

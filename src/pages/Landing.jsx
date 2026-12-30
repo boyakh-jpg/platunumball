@@ -80,7 +80,7 @@ export default function Landing({ auth }) {
                 영수증 만들어보기 <ArrowRight aria-hidden="true" size={18} />
               </Button>
               <Button as={Link} to="/app/create?intent=record" variant="secondary">
-                경기 기록 시작하기
+                경기 기록 시작하기 <ArrowRight aria-hidden="true" size={18} />
               </Button>
             </div>
             <Link to="/app" className="guest-landing-explore-link">

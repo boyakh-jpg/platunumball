@@ -1,17 +1,5 @@
 @media (max-width: 720px) {
 
-  .arena-filter-bar .segmented-control,
-  .arena-filter-bar .arena-start-date-filter {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    scrollbar-width: none;
-  }
-
-  .arena-filter-bar .segmented-control::-webkit-scrollbar,
-  .arena-filter-bar .arena-start-date-filter::-webkit-scrollbar {
-    display: none;
-  }
-
   .arena-lobby-modal {
     width: 100%;
     max-height: calc(100dvh - 20px);
@@ -76,23 +64,6 @@
     grid-template-columns: minmax(0, 1fr);
     padding: 10px;
   }
-}
-
-html[data-theme="light"] .arena-filter-bar .arena-start-date-filter button {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: var(--rb-text);
-}
-
-html[data-theme="light"] .arena-filter-bar .arena-start-date-filter button.active,
-html[data-theme="light"] .arena-filter-bar .arena-start-date-filter button.sat.active,
-html[data-theme="light"] .arena-filter-bar .arena-start-date-filter button.sun.active {
-  border: 0;
-  background: transparent;
-  color: var(--accent-text);
-  font-weight: var(--font-weight-title);
 }
 
 html[data-theme="light"] .arena-lobby-arena {

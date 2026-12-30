@@ -157,7 +157,7 @@ html[data-theme] .app-main .ui-match-list-surface .ui-match-list-summary {
   height: var(--ui-button-height);
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-4);
   min-height: var(--ui-button-height);
   padding-block: 0;
   padding-inline: var(--ui-button-padding-x);
@@ -176,6 +176,12 @@ html[data-theme] .app-main .ui-match-list-surface .ui-match-list-summary {
     border-color var(--motion-duration-fast) var(--motion-ease),
     background-color var(--motion-duration-fast) var(--motion-ease),
     color var(--motion-duration-fast) var(--motion-ease);
+}
+
+.ui-button > svg {
+  flex-shrink: 0;
+  width: var(--ui-button-icon-size);
+  height: var(--ui-button-icon-size);
 }
 
 html[data-theme] .ui-button.ui-button-secondary {
@@ -205,6 +211,7 @@ html[data-theme] .ui-button.ui-button-secondary:active:not(:disabled) {
 }
 
 .ui-button.ui-button-sm {
+  --ui-button-icon-size: var(--ui-button-icon-size-sm);
   height: var(--ui-button-height-sm);
   min-height: var(--ui-button-height-sm);
   padding-inline: var(--ui-button-padding-x-sm);
@@ -228,6 +235,35 @@ html[data-theme] .ui-button.ui-button-secondary:active:not(:disabled) {
   display: none;
 }
 
+.ui-option-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--ui-option-columns, 2), minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: var(--ui-filter-gap);
+  width: 100%;
+  min-width: 0;
+}
+
+.ui-option-grid.is-three {
+  --ui-option-columns: 3;
+}
+
+.ui-option-grid > button {
+  min-width: 0;
+  min-height: var(--ui-button-height);
+  padding: var(--space-2);
+  color: var(--ui-button-color);
+  font: inherit;
+  font-size: var(--ui-button-font-size);
+  font-weight: var(--ui-button-font-weight);
+  white-space: normal;
+  word-break: keep-all;
+  cursor: pointer;
+  background: var(--ui-control-bg);
+  border: 0;
+  border-radius: var(--ui-button-radius);
+}
+
 .ui-folder-tabs button {
   flex: 1 1 0;
   min-height: var(--ui-button-height);
@@ -242,11 +278,13 @@ html[data-theme] .ui-button.ui-button-secondary:active:not(:disabled) {
   cursor: pointer;
 }
 
+.ui-option-grid > button:hover:not(:is([aria-pressed="true"], [aria-checked="true"], :disabled)),
 .ui-folder-tabs button:hover:not(:is([aria-selected="true"], [aria-checked="true"])) {
   background: var(--ui-selectable-hover-bg);
   color: var(--rb-text);
 }
 
+.ui-option-grid > button:is([aria-pressed="true"], [aria-checked="true"]),
 .ui-folder-tabs button:is([aria-selected="true"], [aria-checked="true"]) {
   border-color: transparent;
   background: var(--ui-selection-bg);
@@ -256,7 +294,7 @@ html[data-theme] .ui-button.ui-button-secondary:active:not(:disabled) {
   transform: none;
 }
 
-:is(.ui-folder-tabs button, .ui-segmented-control button, button.ui-choice-tile) {
+:is(.ui-option-grid > button, .ui-folder-tabs button, .ui-segmented-control button, button.ui-choice-tile) {
   transition:
     border-color var(--motion-duration-fast) var(--motion-ease),
     background-color var(--motion-duration-fast) var(--motion-ease),

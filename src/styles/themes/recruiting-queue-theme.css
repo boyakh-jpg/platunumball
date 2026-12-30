@@ -70,76 +70,11 @@
   background: var(--ui-card-bg);
 }
 
-.arena-filter-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  overflow-x: visible;
-}
-
-.arena-filter-bar button.active {
-  border-color: transparent;
-  background: var(--ui-selection-bg);
-  color: var(--ui-selection-ink);
-}
-
-.arena-filter-select {
-  display: block;
-  flex: 1 1 220px;
-  max-width: none;
-}
-
-.arena-filter-bar .arena-start-date-filter button {
-  min-height: 42px;
-  max-width: 72px;
-  padding: 3px 2px;
-}
-
-.arena-filter-bar .arena-start-date-filter button.sat {
-  border-color: rgba(80, 150, 255, 0.38);
-  color: #8fbaff;
-}
-
-.arena-filter-bar .arena-start-date-filter button.sun {
-  border-color: rgba(255, 101, 121, 0.42);
-  color: #ff9aa8;
-}
-
-
 html[data-theme="light"] .arena-queue-controls,
 html[data-theme="light"] .arena-filter-bar {
   border-color: var(--ui-card-border);
   background: var(--ui-card-bg);
 }
-
-html[data-theme="light"] .arena-filter-bar .segmented-control button {
-  border: var(--ui-button-border-width) solid var(--ui-button-border);
-  background: var(--ui-button-bg);
-}
-
-html[data-theme="light"] .arena-filter-bar .segmented-control button.active {
-  background: var(--ui-selection-bg);
-  color: var(--ui-selection-ink);
-}
-
-html[data-theme="light"] .arena-filter-bar button.active,
-html[data-theme="light"] .arena-filter-bar .arena-start-date-filter button.active,
-html[data-theme="light"] .arena-filter-bar .arena-start-date-filter button.sat.active,
-html[data-theme="light"] .arena-filter-bar .arena-start-date-filter button.sun.active {
-  background: var(--ui-selection-bg);
-  color: var(--ui-selection-ink);
-}
-
-@media (max-width: 720px) {
-
-  .arena-filter-select {
-    max-width: none;
-  }
-}
-
-/* Queue card density and readable room action */
-
-/* Final CSS cleanup: actual queue list cards use the same surface as Matches. */
 
 /* Flat queue surfaces, aligned with Matches list cards. */
 
@@ -203,10 +138,6 @@ html[data-theme="light"] .arena-room-player-slot.empty.invite {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
 }
 
-.arena-filter-bar {
-  gap: 8px 10px;
-}
-
 
 .arena-room-party-group::before {
   border-color: rgba(70, 224, 182, 0.18);
@@ -221,42 +152,6 @@ html[data-theme="light"] .arena-room-player-slot.empty.invite {
 @media (max-width: 720px) {
   .arena-recruit-hero {
     border-radius: var(--radius-lg);
-  }
-
-  .arena-filter-bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .arena-filter-bar .segmented-control {
-    display: flex;
-  }
-
-  .arena-filter-bar .segmented-control button {
-    flex: 0 0 auto;
-  }
-
-  .arena-start-date-filter {
-    display: grid;
-    grid-auto-columns: minmax(58px, 72px);
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    justify-content: start;
-    max-width: 100%;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: thin;
-  }
-
-  .arena-start-date-filter::-webkit-scrollbar {
-    display: block;
-    height: 4px;
-  }
-
-  .arena-start-date-filter button,
-  .arena-filter-bar .arena-start-date-filter button {
-    min-height: 44px;
-    max-width: none;
   }
 
   .arena-compose-backdrop {
@@ -322,10 +217,6 @@ html[data-theme="light"] .arena-filter-bar {
 .arena-filter-bar {
   border-radius: var(--radius-md);
   padding: 8px;
-}
-
-.arena-filter-bar button {
-  border-color: var(--rb-line);
 }
 
 .arena-compose-backdrop {

@@ -57,7 +57,7 @@ export default function RuleSelector({ draft, onChange }) {
     <div className="match-rule-selector">
       <div className="match-clock-preset-row match-rule-preset-row">
         <span>경기 시간 선택</span>
-        <div className="ui-segmented-control segmented-control compact-segments" role="radiogroup" aria-label="경기 시간 선택">
+        <div className="ui-option-grid" role="radiogroup" aria-label="경기 시간 선택">
           {clockPresetOptions.map((option) => (
             <button
               key={option.id}
@@ -97,7 +97,7 @@ export default function RuleSelector({ draft, onChange }) {
       <fieldset id={ruleFieldsId} className="match-rule-custom-fields" disabled={!customRules} hidden={!ruleFieldsOpen}>
       <div className="match-clock-preset-row">
         <span>BOXTIER 모바일 전광판</span>
-        <div className="ui-segmented-control segmented-control compact-segments" role="radiogroup" aria-label="BOXTIER 모바일 전광판 사용 여부">
+        <div className="ui-option-grid" role="radiogroup" aria-label="BOXTIER 모바일 전광판 사용 여부">
           <button
             type="button"
             role="radio"
@@ -124,7 +124,7 @@ export default function RuleSelector({ draft, onChange }) {
       <div className="form-grid match-rule-grid">
       <div className="field-block">
         <span className="field-label">종료 기준</span>
-        <div className="ui-segmented-control segmented-control create-choice-segments" role="radiogroup" aria-label="종료 기준">
+        <div className="ui-option-grid" role="radiogroup" aria-label="종료 기준">
           {MATCH_END_CONDITION_OPTIONS.map((option) => (
             <button key={option.value} type="button" role="radio" aria-checked={rules.endCondition === option.value} className={rules.endCondition === option.value ? "active" : ""} onClick={() => updateRules({ endCondition: option.value })}>
               {option.label}
@@ -149,7 +149,7 @@ export default function RuleSelector({ draft, onChange }) {
       ) : null}
       <div className="field-block">
         <span className="field-label">경기 구성</span>
-        <div className="ui-segmented-control segmented-control create-choice-segments is-three" role="radiogroup" aria-label="경기 구성">
+        <div className="ui-option-grid is-three" role="radiogroup" aria-label="경기 구성">
           {MATCH_PERIOD_OPTIONS.map((option) => (
             <button key={option.value} type="button" role="radio" aria-checked={rules.periodCount === option.value} className={rules.periodCount === option.value ? "active" : ""} onClick={() => updateRules({ periodCount: option.value })}>
               {option.label}
@@ -173,7 +173,7 @@ export default function RuleSelector({ draft, onChange }) {
       {rules.gameClockEnabled ? (
         <div className="field-block">
           <span className="field-label">시간 운영 방식</span>
-          <div className="ui-segmented-control segmented-control create-choice-segments" role="radiogroup" aria-label="시간 운영 방식">
+          <div className="ui-option-grid" role="radiogroup" aria-label="시간 운영 방식">
             {MATCH_CLOCK_MODE_OPTIONS.map((option) => (
               <button key={option.value} type="button" role="radio" aria-checked={rules.clockMode === option.value} className={rules.clockMode === option.value ? "active" : ""} onClick={() => updateRules({ clockMode: option.value })}>
                 {option.label}
@@ -242,7 +242,7 @@ export default function RuleSelector({ draft, onChange }) {
       </label>
       <div className="field-block">
         <span className="field-label">사용 공</span>
-        <div className="ui-segmented-control segmented-control create-choice-segments is-three" role="radiogroup" aria-label="사용 공">
+        <div className="ui-option-grid is-three" role="radiogroup" aria-label="사용 공">
           {MATCH_BALL_OPTIONS.map((option) => (
             <button key={option.value} type="button" role="radio" aria-checked={rules.ball === option.value} className={rules.ball === option.value ? "active" : ""} onClick={() => updateRules({ ball: option.value })}>
               {option.label}
@@ -253,7 +253,7 @@ export default function RuleSelector({ draft, onChange }) {
       {rules.endCondition === "target_or_time" ? (
       <div className="field-block">
         <span className="field-label">2점 차 승리</span>
-        <div className="ui-segmented-control segmented-control create-choice-segments" role="radiogroup" aria-label="2점 차 승리">
+        <div className="ui-option-grid" role="radiogroup" aria-label="2점 차 승리">
           {MATCH_WIN_BY_TWO_OPTIONS.map((option) => (
             <button key={String(option.value)} type="button" role="radio" aria-checked={rules.winByTwo === option.value} className={rules.winByTwo === option.value ? "active" : ""} onClick={() => updateRules({ winByTwo: option.value })}>
               {option.label}

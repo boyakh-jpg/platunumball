@@ -153,9 +153,6 @@ html[data-theme="light"] .arena-room-chat {
   box-shadow: var(--card-shadow);
 }
 
-.arena-filter-bar button,
-.arena-filter-bar .segmented-control button,
-.arena-filter-bar .arena-start-date-filter button,
 .arena-slot-command-popover .arena-invite-team-picker > .button {
   min-height: var(--control-height);
   border: var(--ui-button-border-width) solid var(--control-border);
@@ -403,8 +400,6 @@ html[data-theme="light"] .arena-lobby-modal .arena-lobby-team-panel .arena-side-
   padding: 0;
 }
 
-.arena-filter-bar .segmented-control,
-.arena-filter-bar .arena-start-date-filter,
 .arena-team-choice-grid,
 .arena-party-picker-grid,
 .arena-party-role-buttons,
@@ -425,9 +420,6 @@ html[data-theme="light"] .arena-lobby-modal .arena-lobby-team-panel .arena-side-
   align-items: center;
 }
 
-.arena-filter-bar button,
-.arena-filter-bar .segmented-control button,
-.arena-filter-bar .arena-start-date-filter button,
 .arena-icon-button,
 .arena-modal-close-button,
 .arena-team-choice-grid button,

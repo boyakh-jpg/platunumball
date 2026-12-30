@@ -85,18 +85,18 @@ export function MatchCreationWizardActions({
       {submitFeedback ? <small className="create-submit-warning" role="alert">{submitFeedback}</small> : null}
       <span className="ui-action-row match-creation-wizard-secondary-actions">
         <Button type="button" touchFriendly variant="secondary" disabled={disabled} onClick={onCancel}>
-          <X size={16} /> 취소하기
+          <X aria-hidden="true" /> 취소하기
         </Button>
         {previousStep ? (
           <Button type="button" touchFriendly variant="secondary" disabled={disabled} onClick={() => onStepChange(previousStep.id)}>
-            <ChevronLeft size={17} /> 이전
+            <ChevronLeft aria-hidden="true" /> 이전
           </Button>
         ) : null}
       </span>
       <span className="ui-action-row ui-action-row-end match-creation-wizard-primary-actions">
         {nextStep ? (
           <Button type="button" touchFriendly disabled={disabled} onClick={() => onStepChange(nextStep.id)}>
-            다음: {nextStep.label} <ChevronRight size={17} />
+            다음: {nextStep.label} <ChevronRight aria-hidden="true" />
           </Button>
         ) : submitIssue ? (
           <Button type="button" touchFriendly disabled={disabled} onClick={onFixIssue}>입력 확인하기 <ChevronRight size={17} /></Button>

@@ -143,22 +143,6 @@ html[data-theme="light"] .arena-side-roster .arena-room-player-slot:not(.empty) 
   backdrop-filter: none;
 }
 
-.arena-filter-bar,
-.arena-queue-controls {
-  padding: 10px 0;
-}
-
-.arena-filter-bar button {
-  min-height: 38px;
-  color: var(--rb-text);
-  font-size: 12px;
-  font-weight: 900;
-}
-
-.arena-filter-bar .arena-start-date-filter {
-  gap: 8px;
-}
-
 .arena-compose-backdrop {
   align-items: flex-end;
   background: rgba(0, 0, 0, var(--sheet-backdrop-opacity, 0.42));

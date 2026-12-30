@@ -149,20 +149,26 @@
   object-fit: contain;
 }
 .brand-letter-wrap {
+  --brand-wordmark-width: 136px;
+  --brand-wordmark-stretch: 1.14;
   display: grid;
-  flex: 0 1 136px;
-  width: 136px;
-  max-width: 136px;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
+  flex: 0 1 auto;
+  width: calc(var(--brand-wordmark-width) * var(--brand-wordmark-stretch));
+  max-width: calc(var(--brand-wordmark-width) * var(--brand-wordmark-stretch));
   min-width: 0;
   align-items: center;
   line-height: 0;
 }
 .brand-letter-wrap > * {
   grid-area: 1 / 1;
+  width: calc(100% / var(--brand-wordmark-stretch));
+  transform: scaleX(var(--brand-wordmark-stretch));
+  transform-origin: left center;
 }
 .brand-letter-img {
   display: block;
-  width: 100%;
   max-width: 100%;
   height: auto;
   object-fit: contain;
@@ -182,10 +188,11 @@ html[data-theme="light"] .brand-letter-fallback-dark {
   display: block;
   color: var(--text);
   font-family: var(--sports-display-font);
-  font-size: clamp(2rem, 3vw, 3.4rem);
+  font-size: 27cqi;
   font-weight: 700;
   line-height: 0.86;
-  letter-spacing: var(--sports-display-tracking);
+  letter-spacing: normal;
+  white-space: nowrap;
 }
 .brand-letter-fallback[hidden] {
   display: none;
@@ -194,11 +201,7 @@ html[data-theme="light"] .brand-logo-frame {
   background: transparent;
 }
 .auth-brand .brand-letter-wrap {
-  width: 168px;
-  max-width: 168px;
-}
-.auth-brand .brand-letter-fallback {
-  font-size: clamp(2.5rem, 7vw, 4rem);
+  --brand-wordmark-width: 168px;
 }
 .landing-brand-lockup {
   --landing-brand-logo-size: 80px;
@@ -222,9 +225,7 @@ html[data-theme="light"] .brand-logo-frame {
   border-radius: var(--radius-md);
 }
 .landing-brand-lockup .brand-letter-wrap {
-  flex: 0 1 var(--landing-brand-letter-width);
-  width: var(--landing-brand-letter-width);
-  max-width: var(--landing-brand-letter-width);
+  --brand-wordmark-width: var(--landing-brand-letter-width);
 }
 @media (max-width: 720px) {
   .landing-hero,

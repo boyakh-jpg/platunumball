@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Bell, Check, Trash2 } from "lucide-react";
+import { Bell, Trash2 } from "lucide-react";
 import Card from "../components/common/Card.jsx";
 import Badge from "../components/common/Badge.jsx";
 import Button from "../components/common/Button.jsx";
@@ -449,7 +449,7 @@ export default function Notifications({ app }) {
                   </button>
                 ) : (
                   <Button type="button" variant="secondary" size="sm" className="notification-action-control notification-read-button" title="읽음 처리" aria-label={`${displayContent.title} 읽음 처리`} disabled={Boolean(notificationReadPendingId)} onClick={() => { void readNotifications(notification.id, () => app.actions.markNotificationRead(notification.id)); }}>
-                    <Check size={14} aria-hidden="true" /> {notificationReadPendingId === notification.id ? "처리 중" : "읽음"}
+                    {notificationReadPendingId === notification.id ? "처리 중" : "읽음"}
                   </Button>
                 )}
               </span>

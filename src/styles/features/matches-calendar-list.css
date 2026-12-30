@@ -166,40 +166,45 @@
 }
 
 .om-calendar-grid button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 3px;
-}
-
-.om-calendar-grid button.today {
-  color: var(--status-warning-text);
-}
-
-.om-calendar-grid button:hover {
-  color: var(--status-warning-text);
+  display: grid;
+  grid-template-rows: var(--control-height-sm) var(--font-size-caption);
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  min-height: var(--ui-button-touch-height);
+  padding: 0;
+  color: var(--text);
 }
 
 .om-calendar-grid button strong {
-  font-size: 0.86rem;
+  display: grid;
+  place-items: center;
+  width: min(100%, var(--control-height-sm));
+  aspect-ratio: 1;
+  align-self: center;
+  border-radius: 50%;
+  font-size: var(--ui-button-font-size);
   line-height: 1;
 }
 
+.om-calendar-grid button[aria-current="date"] strong {
+  box-shadow: inset 0 0 0 2px var(--accent-text);
+}
+
+.om-calendar-grid button:hover strong {
+  background: var(--ui-selectable-hover-bg);
+}
+
+.om-calendar-grid button[aria-pressed="true"] strong {
+  background: var(--ui-button-bg-active);
+  color: var(--ui-button-color-active);
+}
+
 .om-calendar-grid button span {
-  position: absolute;
-  left: 50%;
-  display: inline-flex;
-  min-width: 0;
-  height: auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0;
-  background: transparent;
-  color: var(--status-warning-text);
-  font-size: 0.68rem;
-  font-weight: 950;
+  color: var(--accent-text);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-title);
   line-height: 1;
-  transform: translateX(-50%);
 }
 
 .om-tournament-panel,

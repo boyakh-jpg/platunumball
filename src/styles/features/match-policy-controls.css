@@ -13,9 +13,6 @@
   display: grid;
   gap: var(--space-5);
 }
-.match-rule-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-}
 .match-rule-summary {
   color: var(--muted);
   font-weight: 800;
