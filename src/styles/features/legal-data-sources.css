@@ -294,7 +294,7 @@ html[data-theme="light"] .scroll-to-top-button {
 
 .legal-document-nav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(min-content, 1fr));
   min-width: 0;
   gap: 0;
   border-bottom: var(--ui-stroke-width) solid var(--rb-line);
@@ -308,7 +308,7 @@ html[data-theme="light"] .scroll-to-top-button {
   border-radius: 0;
   background: transparent;
   color: var(--rb-muted);
-  padding: 7px 10px;
+  padding: var(--space-4) var(--space-2);
   font-size: 0.76rem;
   font-weight: var(--font-weight-control);
   line-height: 1.35;

@@ -19,18 +19,26 @@ function BasketballPrint() {
           <circle cx="3.5" cy="3.5" r="2.6" fill="currentColor" />
         </pattern>
         <clipPath id="ball-edge"><circle cx="320" cy="320" r="304" /></clipPath>
+        <path id="ball-seams" d="M-15 322Q344 195 663 324M319 -22C435 135 440 507 318 659M50 88C84 221 270 133 272 272S81 351 69 549M551 86C613 164 480 176 484 284S607 411 526 570" />
       </defs>
       <g clipPath="url(#ball-edge)">
         <circle cx="320" cy="320" r="304" fill="var(--court-print)" />
         <circle cx="320" cy="320" r="304" fill="url(#ball-grain)" opacity=".55" />
         <path d="M0 357C110 544 427 580 651 254V650H0Z" fill="url(#ball-shade)" />
         <path d="M0 487C258 655 537 484 640 334V646H0Z" fill="currentColor" />
-        <g fill="none" stroke="currentColor" strokeWidth="13" transform="rotate(-32 320 320)">
-          <path d="M-15 322Q344 195 663 324M319 -22C435 135 440 507 318 659" />
-          <path d="M50 88C84 221 270 133 272 272S81 351 69 549" />
-          <path d="M551 86C613 164 480 176 484 284S607 411 526 570" />
+        <g fill="none" stroke="currentColor" transform="rotate(-32 320 320)">
+          <use href="#ball-seams" strokeWidth="23" opacity=".25" />
+          <use href="#ball-seams" strokeWidth="16" stroke="var(--court-paper)" transform="translate(0 2)" />
+          <use href="#ball-seams" strokeWidth="13" />
+          <circle cx="82" cy="254" r="11" fill="var(--court-print)" strokeWidth="3" />
+          <circle cx="82" cy="254" r="4" fill="currentColor" />
         </g>
         <path d="M56 223C86 127 180 54 270 42C179 75 106 134 56 223Z" fill="var(--court-paper)" />
+        <path d="M43 258Q58 208 88 180M64 231Q82 193 125 157M472 508Q553 450 588 374" stroke="var(--court-paper)" strokeWidth="4" strokeLinecap="round" strokeDasharray="26 9 6 12" fill="none" />
+      </g>
+      <g className="guest-landing-orbit" fill="none" stroke="var(--court-print)" strokeLinecap="round">
+        <path d="M7 317A313 313 0 0 1 228 21M628 374A313 313 0 0 1 453 603" strokeDasharray="1 10" strokeWidth="4" />
+        <path d="M33 192Q48 152 84 114M511 570Q562 528 584 486" strokeWidth="5" />
       </g>
       <path d="M30 452A320 320 0 0 0 603 467M458 33A320 320 0 0 1 638 316"
         stroke="var(--court-print)" strokeWidth="2" fill="none" />

@@ -349,14 +349,14 @@ html[data-theme="light"] .rank-mode-pill {
 }
 
 .settings-page .settings-paired-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
 }
 
 .settings-page .settings-paired-actions > .button {
-  width: 100%;
-  min-width: 0;
+  flex: 1 1 0;
+  min-width: max-content;
 }
 
 .settings-page .page-stack {

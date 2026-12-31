@@ -43,9 +43,9 @@
 
 @media (max-width: 1279px) {
   .hero-art--panel {
-    top: 18%;
+    top: calc(var(--ui-page-hero-padding) + 0.8rem);
     left: 78%;
-    height: 34%;
+    height: calc(var(--ui-page-hero-padding) * 2 + 1.5rem);
   }
 }
 
@@ -54,19 +54,55 @@
   opacity: 0.17;
 }
 
+.hero-art--identity {
+  left: 60%;
+  top: 38%;
+  color: var(--ui-image-hero-title-color);
+  opacity: 0.44;
+}
+
+.hero-art--event {
+  left: 81%;
+  top: 37%;
+  height: min(58%, 7rem);
+}
+
+@media (max-width: 1120px) {
+  .hero-art--event {
+    left: 87%;
+    top: calc(var(--ui-page-hero-padding) + 0.5rem);
+    height: min(11vw, 3rem);
+  }
+}
+
+.hero-art--room {
+  top: 0;
+  left: 64%;
+  transform: translateX(-50%);
+  opacity: 0.2;
+}
+
 @media (max-width: 1079px) {
   .hero-art {
     opacity: 0.22;
   }
 
   .hero-art--side {
-    left: 77%;
-    opacity: 0.4;
+    left: 82%;
+    height: min(80%, 16vw);
+    opacity: 0.36;
   }
 
   .hero-art--detail {
     top: 25%;
     opacity: 0.11;
+  }
+
+  .hero-art--identity {
+    top: 14%;
+    left: 15%;
+    height: min(14vw, 5rem);
+    opacity: 0.52;
   }
 }
 
@@ -88,9 +124,32 @@
 }
 
 @media (max-width: 620px) {
-  .hero-art--center,
+  .hero-art--side {
+    top: 34%;
+    left: 85%;
+  }
+
+  .hero-art--center {
+    left: 37%;
+    height: 15vw;
+  }
+
+  .hero-art--lead {
+    left: 15%;
+    height: 14vw;
+    opacity: 0.32;
+  }
+
+  .hero-art--room {
+    left: 78%;
+    height: 24vw;
+    opacity: 0.16;
+  }
+
   .hero-art--lobby {
-    opacity: 0.15;
+    left: 45%;
+    height: 13vw;
+    opacity: 0.28;
   }
 
   .hero-art--panel {
@@ -100,34 +159,88 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-art__trails {
-    animation: hero-trail-shift 24s ease-in-out infinite alternate;
-  }
-
-  .hero-art__subject {
-    transform-origin: center;
-    animation: hero-ink-float 14s ease-in-out infinite alternate;
+  .hero-art__shot {
+    transform-origin: 356px 52px;
+    animation: hero-shot 9s ease-in-out infinite;
   }
 
   .hero-art__net {
-    transform-origin: 0 0;
-    animation: hero-net-sway 6s ease-in-out infinite alternate;
+    transform-origin: 392px 93px;
+    animation: hero-net-sway 9s ease-in-out infinite;
+  }
+
+  .hero-art__shoe {
+    transform-origin: 392px 118px;
+    animation: hero-lift 8s ease-in-out infinite alternate;
+  }
+
+  .hero-art__laces {
+    transform-origin: 366px 68px;
+    animation: hero-swing 4.5s ease-in-out infinite alternate;
+  }
+
+  .hero-art__fabric {
+    transform-origin: 390px 22px;
+    animation: hero-billow 9s ease-in-out infinite;
+  }
+
+  .hero-art__ribbons,
+  .hero-art__cord {
+    transform-origin: 390px 46px;
+    animation: hero-swing 6s ease-in-out infinite alternate;
+  }
+
+  .hero-art__cord {
+    transform-origin: 337px 134px;
+    animation-duration: 8s;
+  }
+
+  .hero-art__confetti {
+    animation: hero-drift 7s ease-in-out infinite alternate;
+  }
+
+  .hero-art__gleam,
+  .hero-art__echo {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hero-glint 6s ease-in-out infinite;
   }
 }
 
-@keyframes hero-trail-shift {
-  from { transform: translate(-5%, 5%); }
-  to { transform: translate(5%, -5%); }
-}
-
-@keyframes hero-ink-float {
-  from { transform: translate(-1%, 1.5%) rotate(-2deg); }
-  to { transform: translate(1%, -1.5%) rotate(2deg); }
+@keyframes hero-shot {
+  0%, 100% { transform: translate(-7px, -5px) rotate(-12deg); }
+  52% { transform: translate(31px, 15px) rotate(42deg); }
 }
 
 @keyframes hero-net-sway {
-  from { transform: skewX(-5deg); }
-  to { transform: skewX(4deg); }
+  0%, 100% { transform: skewX(3deg); }
+  60% { transform: skewX(-6deg) scaleY(1.04); }
+}
+
+@keyframes hero-lift {
+  from { transform: translate(-3px, 3px) rotate(-2deg); }
+  to { transform: translate(6px, -4px) rotate(3deg); }
+}
+
+@keyframes hero-swing {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(3deg); }
+}
+
+@keyframes hero-billow {
+  0%, 100% { transform: skewX(4deg) rotate(-2deg); }
+  35% { transform: translateY(3px) skewX(-3deg) rotate(2deg); }
+  72% { transform: translateY(-2px) skewX(-1deg) rotate(-1deg); }
+}
+
+@keyframes hero-drift {
+  from { transform: translate(-4px, -3px); }
+  to { transform: translate(7px, 8px); }
+}
+
+@keyframes hero-glint {
+  0%, 75%, 100% { opacity: .5; transform: scale(.86); }
+  85% { opacity: 1; transform: scale(1.08); }
 }
 
 .page-header::after {

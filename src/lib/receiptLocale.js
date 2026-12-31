@@ -47,7 +47,7 @@ export const RECEIPT_SHELL_COPY = Object.freeze({
     community: "Community",
     board: "Board",
     rankings: "Rankings",
-    me: "My profile",
+    me: "Profile",
     settings: "Settings",
     admin: "Site admin",
     signIn: "Sign in",

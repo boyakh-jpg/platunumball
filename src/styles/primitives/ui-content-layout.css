@@ -216,6 +216,8 @@ html[data-theme] .app-main .ui-button-block:not(.provider-button):not(.match-rec
 .app-main .page-header,
 .app-main .team-hub-hero,
 .app-main .arena-recruit-hero,
+.app-main .gm-room-hero,
+.app-main .tournament-hero,
 .court-detail-hero {
   --ui-hero-backdrop: none;
   --ui-hero-base: var(--ui-box-bg);
@@ -228,6 +230,7 @@ html[data-theme] .app-main .ui-button-block:not(.provider-button):not(.match-rec
   overflow: hidden;
 }
 
+.app-main .tournament-hero,
 .app-main .page-header {
   --ui-hero-inline-padding: var(--ui-masthead-inset);
   min-height: var(--ui-page-hero-min-height);
@@ -383,16 +386,10 @@ html[data-theme] .app-main {
   background-color: var(--rb-bg);
 }
 
-html[data-theme] .app-main :is(.match-hero, .om-match-page .page-header, .gm-room-hero) {
+html[data-theme] .app-main :is(.match-hero, .om-match-page .page-header) {
   --ui-page-hero-image: var(--bg-hoop);
   --ui-page-hero-position: var(--hero-bg-position-hoop);
 }
-
-html[data-theme] .app-main .tournament-hero {
-  --ui-page-hero-image: var(--bg-ball);
-  --ui-page-hero-position: var(--hero-bg-position-ball);
-}
-
 
 html[data-theme] .app-main .landing-hero {
   --ui-page-hero-image: var(--bg-action);

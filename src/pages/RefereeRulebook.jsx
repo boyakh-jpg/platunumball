@@ -7,6 +7,7 @@ import Card from "../components/common/Card.jsx";
 import {
   REFEREE_RULEBOOK_CHECKLIST,
   REFEREE_RULEBOOK_EASY_SECTIONS,
+  REFEREE_RULEBOOK_FORMATS,
   REFEREE_RULEBOOK_NOTICE,
   REFEREE_RULEBOOK_SECTIONS,
   REFEREE_STAT_GUIDELINES,
@@ -14,10 +15,6 @@ import {
 
 const RULEBOOK_ASSET_VERSION = "20260802-3";
 const RULEBOOK_SOURCES = [
-  {
-    label: "FIBA 경기규칙 2024",
-    href: "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-official-rules-2024-v10a.pdf",
-  },
   {
     label: "FIBA 통계 매뉴얼 2024",
     href: "https://assets.fiba.basketball/image/upload/documents-corporate-fiba-statisticians-manual-2024.pdf",
@@ -93,13 +90,15 @@ function RulebookIllustration({ scene, theme = "dark" }) {
 
 export default function RefereeRulebook({ theme = "dark" }) {
   const [searchParams, setSearchParams] = useSearchParams();
+  const formatKey = searchParams.get("format") === "5x5" ? "5x5" : "3x3";
+  const format = REFEREE_RULEBOOK_FORMATS[formatKey];
   const rulebookLevel = searchParams.get("level") === "detail" ? "detail" : "easy";
   const isEasyRulebook = rulebookLevel === "easy";
 
-  const selectRulebookLevel = (nextLevel) => {
+  const selectOption = (name, value) => {
     const nextParams = new URLSearchParams(searchParams);
-    if (nextLevel === "detail") nextParams.set("level", "detail");
-    else nextParams.delete("level");
+    if (value) nextParams.set(name, value);
+    else nextParams.delete(name);
     setSearchParams(nextParams, { replace: true });
   };
 
@@ -113,43 +112,72 @@ export default function RefereeRulebook({ theme = "dark" }) {
         <Button as={Link} variant="secondary" to="/app/settings">
           <ArrowLeft size={16} /> 설정
         </Button>
-        <HeroArtwork motif="whistle" />
+        <HeroArtwork motif="whistle" placement="lead" />
       </header>
+
+      <div className="rulebook-controls">
+        <div className="ui-segmented-control segmented-control compact-segments rulebook-level-switch" role="group" aria-label="경기 방식">
+          {Object.entries(REFEREE_RULEBOOK_FORMATS).map(([key, option]) => (
+            <button
+              type="button"
+              key={key}
+              className={formatKey === key ? "active" : ""}
+              aria-pressed={formatKey === key}
+              onClick={() => selectOption("format", key === "3x3" ? null : key)}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+        <div className="ui-segmented-control segmented-control compact-segments rulebook-level-switch" role="group" aria-label="룰북 난이도">
+          <button
+            type="button"
+            className={isEasyRulebook ? "active" : ""}
+            aria-pressed={isEasyRulebook}
+            onClick={() => selectOption("level", null)}
+          >
+            쉬운 규칙
+          </button>
+          <button
+            type="button"
+            className={!isEasyRulebook ? "active" : ""}
+            aria-pressed={!isEasyRulebook}
+            onClick={() => selectOption("level", "detail")}
+          >
+            상세 규칙
+          </button>
+        </div>
+      </div>
 
       <Card className="referee-rulebook-intro">
         <div>
-          <Badge tone={isEasyRulebook ? "green" : "blue"}>
-            {isEasyRulebook ? "처음 보는 사람용" : "FIBA 2024 · BOXTIER 운영 기준"}
-          </Badge>
-          <h2 className="ui-content-title">{isEasyRulebook ? "경기에서 바로 쓰는 쉬운 규칙" : "판정과 기록 상세 기준"}</h2>
+          <Badge tone="green">FIBA</Badge>
+          <h2 className="ui-content-title">{format.title}</h2>
+          <p>{format.summary}</p>
         </div>
         <RulebookIllustration scene="standard" theme={theme} />
       </Card>
 
-      <div className="ui-segmented-control segmented-control compact-segments rulebook-level-switch" aria-label="룰북 난이도">
-        <button
-          type="button"
-          className={isEasyRulebook ? "active" : ""}
-          aria-pressed={isEasyRulebook}
-          onClick={() => selectRulebookLevel("easy")}
-        >
-          쉬운 규칙
-        </button>
-        <button
-          type="button"
-          className={!isEasyRulebook ? "active" : ""}
-          aria-pressed={!isEasyRulebook}
-          onClick={() => selectRulebookLevel("detail")}
-        >
-          상세 규칙
-        </button>
-      </div>
+      <dl className="rulebook-facts">
+        {format.facts.map((fact) => (
+          <div key={fact.label}>
+            <dt>{fact.label}</dt>
+            <dd>
+              <strong>{fact.value}</strong>
+              <p>{fact.text}</p>
+              {!isEasyRulebook && <p>{fact.detail}</p>}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
       <div className="referee-rulebook-notice">
+        <h2 className="ui-content-title">BOXTIER 픽업 경기와 기록</h2>
+        <span>{format.clockNote}</span>
         {(isEasyRulebook
           ? [
-            "공식 대회·학교·협회 경기는 해당 대회 규칙이 먼저입니다.",
-            "세부 판정과 개인활약 기록 기준은 상세 규칙에서 확인합니다.",
+            "픽업 경기에서는 시작 전에 방에서 정한 득점 방식과 종료 조건을 확인합니다.",
+            "공식 대회·학교·협회 경기는 해당 대회의 규정과 심판 지침이 우선입니다.",
           ]
           : REFEREE_RULEBOOK_NOTICE
         ).map((notice) => <span key={notice}>{notice}</span>)}
@@ -236,10 +264,10 @@ export default function RefereeRulebook({ theme = "dark" }) {
         <BookOpen size={20} />
         <div>
           <p>
-            현재 적용 중인 FIBA 2024 규칙과 통계 매뉴얼을 기준으로 확인했습니다. 공식 대회·학교·협회 경기는
-            해당 대회 규정과 심판 지침이 우선입니다.
+            {format.title}은 아래 FIBA 자료를 요약했습니다. 대회에 참가할 때는 주최 측의 경기 요강을 먼저 확인합니다.
           </p>
           <div className="referee-rulebook-sources">
+            <a href={format.source} target="_blank" rel="noreferrer">{format.sourceLabel}</a>
             {RULEBOOK_SOURCES.map((source) => (
               <a key={source.href} href={source.href} target="_blank" rel="noreferrer">
                 {source.label}

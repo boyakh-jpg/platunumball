@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Bell, BookOpenCheck, CalendarDays, FlaskConic
 import Badge from "../components/common/Badge.jsx";
 import Button from "../components/common/Button.jsx";
 import Card from "../components/common/Card.jsx";
+import { projectNet } from "../components/common/HeroArtwork.jsx";
 import SearchPicker from "../components/common/SearchPicker.jsx";
 import GuestAccessNotice from "../components/auth/GuestAccessNotice.jsx";
 import MatchCard from "../components/match/MatchCard.jsx";
@@ -50,27 +51,7 @@ const netRings = [
   [350, 173, 39, 7], [352, 194, 35, 6], [353, 213, 36, 6],
 ];
 
-function projectNet() {
-  const layers = { front: [], back: [] };
-  const step = Math.PI / 12;
-  for (let i = 0; i < 24; i += 2) {
-    for (const direction of [-1, 1]) {
-      let last;
-      netRings.forEach(([x, y, width, depth], row) => {
-        const angle = (i + row * direction) * step;
-        const knot = `${(x + width * Math.cos(angle)).toFixed(1)} ${(y + depth * Math.sin(angle)).toFixed(1)}`;
-        if (last) {
-          const near = Math.sin(angle - direction * step / 2) > 0;
-          layers[near ? "front" : "back"].push(`M${last}L${knot}`);
-        }
-        last = knot;
-      });
-    }
-  }
-  return { front: layers.front.join(""), back: layers.back.join("") };
-}
-
-const net = projectNet();
+const net = projectNet(netRings);
 
 function HomeCourtArt() {
   const id = useId();
@@ -103,9 +84,12 @@ function HomeCourtArt() {
           <path d={board} fill={dots} opacity=".18" />
           <path d="M282 18 494 -42v171L282 94Z" stroke="currentColor" strokeWidth="1.5" opacity=".55" />
           <path d="m298 95 64-104 26-7-70 114Zm31 4 74-120 8-2-75 123Z" fill="currentColor" opacity=".085" />
+          <path d="M279 25v62l10 2M467 12l-55 90m73-98-61 101" stroke="currentColor" strokeWidth="2" opacity=".24" />
+          <path d="M287 26h.1M287 87h.1M458 114h.1" stroke="currentColor" strokeLinecap="round" strokeWidth="5" />
           <path d="M336 92V38l91-11v75Z" stroke="currentColor" strokeWidth="5" />
           <path d="m266 101 235 41v9l-235-42Z" fill="var(--ui-selection)" />
           <path d="m363 109 3-22 39 4-4 24Z" fill="var(--ui-action-ink)" stroke="var(--ui-selection)" strokeWidth="3" />
+          <path d="m364 92 11 19 20 4-9-20Z" fill="var(--ui-selection)" />
           <path d="M365 99l-20 8 49 8 7-13Z" fill="var(--ui-selection)" />
           <path d="M373 94h.1m24 3h.1" stroke="var(--rb-cream)" strokeWidth="4" strokeLinecap="round" />
         </g>
@@ -136,6 +120,7 @@ function HomeCourtArt() {
         <g className="home-court-net" stroke="currentColor" strokeLinejoin="round">
           <path d={net.front} stroke="var(--ui-box-bg)" strokeWidth="4" opacity=".6" />
           <path d={net.front} strokeWidth="2.25" />
+          <path d={net.knots} strokeWidth="3.6" strokeLinecap="round" />
         </g>
         <path d="M271 113a70 11 0 0 0 140 0" stroke="var(--ui-action-ink)" strokeWidth="10" />
         <path d="M271 113a70 11 0 0 0 140 0" stroke="var(--rb-orange)" strokeWidth="7" />

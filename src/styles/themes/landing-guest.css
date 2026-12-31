@@ -188,6 +188,15 @@
   .guest-landing-print {
     animation: court-roll-in 850ms cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  .guest-landing-orbit {
+    transform-origin: center;
+    animation: court-orbit 16s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes court-orbit {
+  to { transform: rotate(18deg); }
 }
 
 @keyframes court-roll-in {

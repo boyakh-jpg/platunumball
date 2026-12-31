@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, ChevronLeft, ChevronRight, Flag, Save, ShieldCheck, UserRound } from "lucide-react";
 import Badge from "../components/common/Badge.jsx";
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import Button from "../components/common/Button.jsx";
 import ShareButton from "../components/share/ShareButton.jsx";
 import { getEntityDetailPath } from "../lib/appNavigation.js";
@@ -52,6 +53,7 @@ return (
       </div>
 
       <section className="tournament-hero ui-page-hero ui-design-app-hero">
+        <HeroArtwork motif="trophy" placement="event" />
         <div className="ui-page-hero__copy">
           <span className="eyebrow">PRIVATE EVENT</span>
           <h1>{tournament.title}</h1>

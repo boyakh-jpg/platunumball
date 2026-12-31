@@ -1,5 +1,8 @@
+import HeroArtwork from "../common/HeroArtwork.jsx";
+
 export default function EntityProfileHero({
   className = "",
+  motif = "jersey",
   style,
   eyebrow,
   title,
@@ -31,6 +34,7 @@ export default function EntityProfileHero({
         ) : copy}
       </div>
       <div className="entity-profile-hero-visual">{visual}</div>
+      <HeroArtwork motif={motif} placement="identity" />
     </section>
   );
 }

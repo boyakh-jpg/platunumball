@@ -1,142 +1,254 @@
 import { useId } from "react";
 
-// The subjects share the same ink, paper and print texture at every masthead size.
 const ink = "currentColor";
 const paper = "var(--ui-hero-base)";
 const orange = "var(--rb-orange)";
 
-function Basket({ dots }) {
+// Each strand changes depth as it crosses the ellipse. Split at the rim so
+// the ball can travel behind the front cords and in front of the rear cords.
+export function projectNet(rings) {
+  const front = [];
+  const back = [];
+  const knots = [];
+  const step = Math.PI / 12;
+  for (let i = 0; i < 24; i += 2) {
+    for (const direction of [-1, 1]) {
+      let last;
+      rings.forEach(([cx, cy, radius, depth], row) => {
+        const angle = (i + row * direction) * step;
+        const x = +(cx + radius * Math.cos(angle)).toFixed(1);
+        const y = +(cy + depth * Math.sin(angle)).toFixed(1);
+        if (last) {
+          const near = Math.sin(angle - direction * step / 2) > 0;
+          const midX = (last.x + x) / 2;
+          const midY = (last.y + y) / 2 + (row === 1 ? 3 : 1.5);
+          (near ? front : back).push(`M${last.x} ${last.y}Q${midX} ${midY} ${x} ${y}`);
+        }
+        if (direction === 1 && Math.sin(angle) >= 0) knots.push(`M${x - 1} ${y}l2 .6`);
+        last = { x, y };
+      });
+    }
+  }
+  return { front: front.join(""), back: back.join(""), knots: knots.join("") };
+}
+
+const net = projectNet([
+  [392, 93, 68, 10], [395, 110, 61, 10], [400, 128, 50, 8],
+  [406, 147, 39, 7], [409, 164, 36, 6], [410, 181, 39, 5],
+]);
+
+function Basket({ dots, hatch }) {
   return (
-    <g transform="translate(374 77) rotate(-9)">
-      <path d="M-166-132H16V14H-166Z" fill={paper} strokeWidth="5" />
-      <path d="M-160-126H9V7H-160ZM-98 3V-59H0V3Z" strokeWidth="2.5" />
-      <path d="M-155 3V-122H-43L-127 3Z" fill={dots} stroke="none" />
-      <path d="M-115 2L-26-129M-106 2L-17-129" opacity=".55" />
-      <path d="M-55 1H22L-8 18H-55ZM-48 3V-6H19V3" fill={orange} stroke={orange} strokeWidth="3" />
-      <path d="M-26 2L-40 3L-30 12Z" fill={paper} stroke="none" />
-      <g transform="translate(49 0)">
-        <ellipse rx="75" ry="17" strokeWidth="6" stroke={orange} fill={paper} />
-        <g className="hero-art__net" strokeWidth="2.2">
-          <path d="M-72 6Q-50 60-46 95M72 6Q50 60 46 95M-60 10Q-39 55-34 92M60 10Q39 55 34 92" opacity=".5" />
-          <path d="M-70 5L-51 30L-30 15L-16 39L0 17L16 39L30 15L51 30L70 5
-            M-51 30L-55 45L-38 57L-16 39L0 59L16 39L38 57L55 45L51 30
-            M-55 45L-50 71L-38 57L-23 75L0 59L23 75L38 57L50 71L55 45
-            M-50 71L-46 96L-23 75L-12 98L0 80L12 98L23 75L46 96L50 71
-            M-30 15L-38 57L-33 88L-12 98M30 15L38 57L33 88L12 98M0 59V80" />
-          <path d="M-69 6L-55 45M69 6L55 45M-16 39L-23 75M16 39L23 75M-51 30L-38 57M51 30L38 57" />
-          <path d="M-46 96L-42 99L-33 88L-27 103M46 96L42 99L33 88L27 103" />
-        </g>
-        <path d="M-75 0A75 17 0 0 0 75 0" stroke={orange} strokeWidth="8" />
-        <path d="M-67 3C-35 17 36 17 67 3" stroke={paper} strokeWidth="1.5" />
-        <path d="M-71 6L-69 11M-32 14L-30 20M0 16V22M32 14L30 20M71 6L69 11" strokeWidth="3" />
+    <>
+      <path d="M52 147Q200 -32 342 37Q190 -1 52 147M477 188l175-91-97 75Z" fill={dots} stroke="none" />
+      <path d="M82 145Q181 39 272 36M104 139Q220 35 309 55M502 175l128-67M548 166l80-40" opacity=".6" strokeWidth="1.6" />
+      <path d="M105 109Q205 12 300 28" stroke={orange} strokeWidth="3" strokeDasharray="20 7 3 9" />
+      <g transform="rotate(6 495 62)">
+        <path d="M434 -20L604 -46V119L434 75Z" fill={ink} strokeWidth="5" />
+        <path d="M423 -20L593 -46V116L423 72Z" fill={paper} strokeWidth="4" />
+        <path d="M433 -8L582 -34V102L433 64Z" fill={dots} strokeWidth="1.5" />
+        <path d="M459 67l50-93h24l-54 98Zm31 9 52-102h9l-55 103Z" fill={paper} stroke="none" />
+        <path d="M448 64V14l75-3v68Z" strokeWidth="5" />
+        <path d="M422 73l170 43v10L422 82Z" fill={orange} strokeWidth="2" />
+        <path d="M439 82l3-24 45 9-3 23-38 5Z" fill={ink} />
+        <path d="M435 64l37 7-1 14-37 3Z" fill={orange} strokeWidth="3" />
+        <path d="M443 71h.1m21 4h.1" stroke={paper} strokeWidth="4" />
       </g>
-    </g>
+      <g className="hero-art__net">
+        <path d={net.back} strokeWidth="1.65" opacity=".5" />
+        <path d={net.front} strokeWidth="2.3" />
+        <path d={net.knots} strokeWidth="3.8" />
+      </g>
+      <ellipse cx="392" cy="93" rx="69" ry="11" strokeWidth="9" />
+      <ellipse cx="392" cy="93" rx="69" ry="11" strokeWidth="5" stroke={orange} />
+      <g className="hero-art__shot">
+        <g transform="translate(356 52) rotate(-19)" strokeWidth="3.5">
+          <circle r="45" fill={orange} />
+          <path d="M-42 13Q-5 51 35 11L44 -4A45 45 0 0 1-42 13Z" fill={hatch} stroke="none" />
+          <path d="M-42 -15Q-1 -2 44 9M-6 -44Q15 -5 -11 43M-35 -28C-18 -19 -6 -11 -17 1S-39 14 -31 32M27 -36C12 -13 16 8 31 16L38 23" />
+          <path d="M-28 -24Q-22 -31 -14 -33M-36 -6l-1 7" stroke={paper} strokeWidth="3" />
+        </g>
+      </g>
+      <path d="M323 93a69 11 0 0 0 138 0" strokeWidth="9" />
+      <path d="M323 93a69 11 0 0 0 138 0" strokeWidth="5" stroke={orange} />
+      <path d="M337 99q34 6 68 4" strokeWidth="1.8" stroke={paper} />
+    </>
   );
 }
 
-function HighTop({ dots }) {
+function HighTop({ dots, hatch }) {
   return (
-    <g transform="translate(390 97) rotate(-16)" strokeWidth="2.6">
-      <path d="M-115-49L-124-72L-112-74L-103-53M-56-36L-45-82Q-30-85-21-76L-16-42" fill={orange} />
-      <path d="M-126 35L-119-50Q-117-64-103-61L-80-52Q-61-48-45-65L-32-66
-        C-4-47 15-11 63 3L104 13Q132 18 133 36L134 49L101 61L-114 60Z" fill={paper} />
-      <path d="M-120-34Q-68-12-34-53L-18-33Q-46-14-74-6L-88 26H-120Z" fill={dots} />
-      <path d="M-119-50Q-74-25-43-54M-123 15L-88 8L-70-20L-35-39" />
-      <path d="M-119 25Q-76 11-48-16L-23-31L37 10L4 34Z" fill={orange} stroke={orange} />
-      <path d="M-95 27L-28-14L-13-5L-36 18L-1 2L11 9L-34 32" stroke={paper} strokeWidth="4" />
-      <path d="M-126 26L-86 16L-76 26L-13 33Q29 32 58 8Q77 3 109 15Q130 22 133 34
-        C73 34 71 47 6 46L-120 43Z" fill={paper} />
-      <path d="M-124 29Q-66 28-20 40M50 26Q76 10 114 22" strokeWidth="1.5" strokeDasharray="4 4" />
-      <path d="M-128 30Q-71 40 2 41Q85 40 132 29L136 41Q134 61 80 65L8 65L-19 60L-36 65H-115Q-132 62-128 30Z" fill={paper} />
-      <path d="M-124 51L-57 55L-28 51L11 59H74Q114 58 134 44L131 54Q108 68 76 68H11L-22 62L-44 68H-118Z" fill={orange} stroke={orange} />
-      <path d="M-113 60H-47M19 64H94" strokeDasharray="3 7" stroke={paper} strokeWidth="5" />
-      <path d="M-46-60Q-10-16 49 7L39 17Q-13 0-55-50Z" fill={ink} />
-      <path d="M-53-56L-36-63M-42-44L-23-52M-30-33L-11-41M-17-22L3-31M-3-12L16-20M12-4L29-12M26 4L41-3" stroke={paper} strokeWidth="5" />
-      <path d="M-47-56Q-90-86-70-88Q-51-88-44-57Q-28-94-12-80Q-6-70-44-57Q-60-33-90-51" stroke={orange} strokeWidth="3" />
-      <circle cx="-82" cy="-18" r="11" fill={paper} />
-      <path d="M-88-18H-76M-82-24V-12" stroke={orange} />
-    </g>
+    <>
+      <path d="M106 162l167-58-110 52Zm91 17 137-32 44 21Zm252-67 240-88-135 88Z" fill={dots} stroke="none" />
+      <path d="M120 178l184-31m-74 30 115-17M496 100l116-57m-82 56 122-51" strokeWidth="2" opacity=".6" />
+      <path d="M348 161l-167 22m331-67 102-36" stroke={orange} strokeWidth="4" />
+      <g className="hero-art__shoe">
+        <g transform="rotate(-11 390 105)" strokeWidth="3.3">
+          <path d="M465 73q-3-28 7-45l13 2q-10 22-5 45Z" fill={orange} />
+          <path d="M291 111q32-2 59-23l36-33q-8-17-5-26 10-4 24 6l13 10q25 24 50-2 9 3 10 14l4 32q12 17 9 34c-3 12-17 20-37 19l-45-2c-27 1-87 16-120 7q-24-7-25-19 3-12 27-17Z" fill={paper} />
+          <path d="M404 51q15 30 40 22 29-11 31-19l4 23q-47 13-54 49l-31 1 13-39-20-21Z" fill={dots} strokeWidth="2" />
+          <path d="M386 57q22 27 49 23 34-4 43-19l-1-10-7-9q-20 21-46 6l-19-13Z" fill={ink} />
+          <path d="M412 53q24 29 55 4" stroke={paper} strokeWidth="3" />
+          <path d="M279 115q34-5 45 8l3 14-58-4q-2-11 10-18Zm151 13q27-32 50-40l9 20-23 18Z" fill={orange} />
+          <path d="M304 110q29-13 42 21l18 1q16-13 32-17l11-24-25-36-12 13-39 27Z" fill={paper} strokeWidth="2" />
+          <path d="M329 101l50-41 17 27-50 31Z" fill={ink} />
+          {[0, 1, 2, 3, 4].map((n) => (
+            <g key={n} transform={`translate(${343 + n * 10} ${111 - n * 8})`}>
+              <circle r="4.3" fill={paper} strokeWidth="1.8" />
+              <path d="M0 0l-12-15" strokeWidth="8" />
+              <path d="M0 0l-12-15" stroke={paper} strokeWidth="4" />
+            </g>
+          ))}
+          <path d="M363 129q31-25 65-34l-13 14 40-11-45 27-22 2 16-14Z" fill={orange} strokeWidth="1.8" />
+          <path d="M298 116q18 0 21 13m114-8q23-21 45-27M425 85q30-1 50-14" strokeDasharray="2 4" strokeWidth="1.55" />
+          <path d="M264 125c41 21 104 3 153 1l42-3q21-1 32-12l4 21q-14 17-49 15l-47-1-64 10q-64 9-75-19Z" fill={paper} />
+          <path d="M260 136q16 19 73 14l68-10q49 6 91-11l2 8-12 8-6-2-12 7-25 1-5-3-34 2-66 11q-68 5-74-25Z" fill={ink} />
+          <path d="M405 131l63-4-11 8-60 1Z" fill={hatch} strokeWidth="1.6" />
+          <path d="M290 145l-3 8m11-6-2 8m11-7-1 8m11-8v9m12-9v8m14-10v8" stroke={paper} strokeWidth="2" />
+        </g>
+        <g className="hero-art__laces" strokeWidth="3.5">
+          <path d="M366 68C313 9 271 31 309 49Q335 61 366 68C342 5 404 7 366 68Q350 82 307 69C248 53 259 100 206 98" />
+          <path d="M364 68q-14-28-46-24M206 98l-14-4" stroke={orange} />
+        </g>
+      </g>
+    </>
   );
 }
 
-function Jersey({ dots }) {
+function Jersey({ dots, hatch }) {
   return (
-    <g transform="translate(391 96) rotate(13)" fill={paper} strokeWidth="2.5">
-      <path d="M-45-85Q0-71 45-85L78-73Q75-11 103 1L96 134H-96L-103 1Q-75-11-78-73Z" />
-      <path d="M-44-84Q0-71 44-84Q36-51 0-39Q-36-51-44-84" fill={dots} />
-      <path d="M-47-84Q-38-49 0-35Q38-49 47-84M-75-73Q-74-12-101 3M75-73Q74-12 101 3" stroke={orange} strokeWidth="9" fill="none" />
-      <path d="M-57-81Q-45-38 0-25Q45-38 57-81M-67-69Q-65-10-93 9M67-69Q65-10 93 9" fill="none" />
-      <path d="M-94 14L-68-10L-46 106H-91ZM94 14L68-10L46 106H91Z" fill={dots} stroke="none" />
-      <path d="M-98 8L-78 33L-81 111M98 8L78 33L81 111" stroke={orange} strokeWidth="6" fill="none" />
-      <path d="M-65 25L-60 95M65 25L60 95M-40-4L-24 2M40-4L24 2" strokeDasharray="2 5" />
-      <path d="M-7-6H9L-20 69H-36ZM17-6H33L4 69H-12Z" stroke={orange} fill={orange} />
-      <path d="M-41 79H8L41-6" fill="none" />
-    </g>
+    <>
+      <path d="M95 150C176 129 206 39 342 28Q285 36 261 78C183 155 152 155 95 150ZM447 175Q559 72 672 90Q575 102 548 140Z" fill={dots} stroke="none" />
+      <path d="M153 120C213 90 236 20 332 17M148 167Q226 156 264 109M462 167Q532 108 623 109M512 168Q573 125 602 128" strokeWidth="1.7" opacity=".65" />
+      <path d="M189 128Q216 111 239 84M508 126Q548 101 584 94" stroke={orange} strokeWidth="4" />
+      <g className="hero-art__fabric">
+        <g transform="rotate(10 390 86)" strokeWidth="3">
+          {/* The reverse of the collar and the lifted hem show through the folds. */}
+          <path d="M335 155Q368 195 435 165l34-16-7-12-88 10ZM347 18Q391 32 420 8l-7 50-57 8Z" fill={ink} />
+          <path d="M363 22q26 7 46-6l-4 13-31 13Z" fill={hatch} stroke={paper} strokeWidth="1.5" />
+          <path d="M337 19l22-5q7 19 27 24 19-6 23-31l24 2c-1 23 7 45 29 55l-6 18q-3 8 4 14l-4 9q3 17 16 36l-3 12q-12-4-26 2c-16 9-30 22-51 17q-15-5-30-1-25 8-53-5l9-15q13-19 14-34l7-14q-4-4-1-13l-14-15q23-21 13-56Z" fill={paper} strokeWidth="4" />
+          <path d="M329 77q20-28 13-58l8-2q5 42-15 66ZM425 10q-2 47 34 63l-3 10q-42-16-39-73Z" fill={orange} strokeWidth="1.8" />
+          <path d="M351 16q6 27 36 31 26-12 30-39l-8-1q-5 24-23 31-18-4-27-24Z" fill={orange} strokeWidth="2" />
+          <path d="M352 28q7 19 35 24 17-5 29-28M341 85q9-8 13-31m63-14q4 20 19 33" strokeWidth="1.35" strokeDasharray="2 3" />
+          <path d="M336 84q20 7 15 30l-12 31-8 26-20-6 12-20 8-25 7-14-1-13ZM436 70q21 10 19 18l5 8-4 10q2 14 16 35l-3 9-14-7q-14-28-13-47Z" fill={dots} strokeWidth="1.8" />
+          <path d="M336 82q15 16 8 30l-9 27-16 29-8-4 11-18 11-32 6-12-2-6ZM442 75l13 8q-4 10 4 15l-4 7q5 21 16 36l-11-5-10-18Z" fill={orange} strokeWidth="1.5" />
+          <path d="M350 29q7 23 21 31l-12-3-14 22q10-29 5-50Zm72 19q8 34 25 42l-9 8-19-39Zm-83 56 30-15-20 20 7 3-17 22 6-23Zm116 14q-14 4-39 19l18-2q-12 13-53 17l28 10 37-14 20-2Z" fill={hatch} stroke="none" />
+          <path d="M348 79l14-13m-17 31 19-12m57-20 11 15m-89 58q15-17 39-19m59-7-14 10m-70 26q15-14 45-13" strokeWidth="1.8" />
+          {/* Screen-printed numerals follow the bias of the shirt. */}
+          <g transform="translate(365 68) skewY(-7) skewX(-4)" fill={orange} strokeWidth="2.2">
+            <path fillRule="evenodd" d="M0 7l6-7h17l6 6v34l-7 7H6l-6-6ZM10 10v27h9V10Z" />
+            <path d="M35 0h23l6 6v12l-5 5 6 5v12l-6 7H35V36h19v-8H42v-9h12v-9H35Z" />
+          </g>
+          <path d="M314 158q21 10 48 3 18-4 33 2c32 6 43-23 72-19l2 9c-29-3-43 28-76 19q-16-5-31-1-29 8-53-5Z" fill={orange} strokeWidth="2" />
+          <path d="M321 153q18 9 45 2 12-4 30 2 18 5 38-10" strokeWidth="1.5" strokeDasharray="2 3" />
+          <path d="M350 144l22-5 1 10-23 5Z" fill={ink} strokeWidth="1.5" />
+          <path d="M354 148l6-1m4-1 5-1" stroke={paper} strokeWidth="1.7" />
+        </g>
+      </g>
+    </>
   );
 }
 
-function Trophy({ dots }) {
+function Trophy({ dots, hatch }) {
   return (
-    <g transform="translate(390 93) rotate(-11)" strokeWidth="3">
-      <path d="M-55-48Q-135-72-107-14Q-86 20-34 23M55-48Q135-72 107-14Q86 20 34 23" stroke={orange} strokeWidth="11" />
-      <path d="M-55-48Q-135-72-107-14Q-86 20-34 23M55-48Q135-72 107-14Q86 20 34 23" strokeWidth="2" stroke={paper} />
-      <path d="M-12 27Q-3 64-35 70L-38 78H38L35 70Q3 64 12 27Z" fill={paper} />
-      <path d="M-66-67H66Q61 30 0 39Q-61 30-66-67Z" fill={paper} />
-      <path d="M46-59Q41 12-8 34Q48 36 63-59ZM-64-59L-45-55Q-44-20-28 9Q-60-12-64-59" fill={dots} stroke="none" />
-      <path d="M-54-48Q-50-23-37-7M-44-48L-41-35" strokeWidth="4" />
-      <path d="M-72-73H72V-61Q0-53-72-61ZM-48 76H48L56 102H-56Z" fill={orange} stroke={orange} />
-      <path d="M-68-69H69M-27 83H25V94H-27Z" stroke={paper} />
-      <path d="M0-46L8-28L28-26L13-13L17 7L0-3L-17 7L-13-13L-28-26L-8-28Z" fill={orange} stroke={orange} />
-      <path d="M-14 43H14M-21 65H21" />
-    </g>
+    <>
+      <path d="M383 141 145 60l148 22L215 9Zm24-16L577-9l-37 69 134-19Z" stroke="none" fill={dots} />
+      <path d="M183 43l95 44m-78 19 89 11m-27-96 34 36m212-3 40-45m-43 88 126-48m-114 67 73-3" strokeWidth="1.7" opacity=".65" />
+      <g className="hero-art__confetti" strokeWidth="3.5">
+        <path d="M227 70l-9 12m23 51 9 12m-4-127 11 3m281 93 6 15m22-89 10 1M491 29l8-16M326 151l6-5" stroke={orange} />
+        <path d="M273 83l-7-15 7 5 7-4m-29 57-12-5m303-50-4-10 10 4 6-11m-60 99 9-4" strokeWidth="2.5" />
+        <path d="M303 3l3 11 10 2-10 3-3 10-3-10-10-3 10-2Zm236 133 3 10 10 3-10 2-3 11-3-11-10-2 10-3Z" fill={ink} strokeWidth="1" />
+      </g>
+      <g strokeWidth="3">
+        <g className="hero-art__ribbons" fill={orange}>
+          <path d="M314 50C263 56 310 128 216 141l29 6-9 17c85-23 39-76 84-98Z" />
+          <path d="M464 49c49 3 10 49 69 49q50-2 67 36l-25-14-4 15c-19-37-58 9-86-45l-21-24Z" />
+          <path d="M275 130q13-10 19-41l-1 23-6 17-21 17Zm224-35q7 15 49 5l-18 10q-22 5-31-15Z" fill={hatch} strokeWidth="1" />
+        </g>
+        {[false, true].map((mirror) => (
+          <g key={String(mirror)} transform={mirror ? "translate(780) scale(-1 1)" : undefined}>
+            <path d="M338 36C284 6 270 74 326 93q22 7 27 1l3-13c-49 6-70-55-20-32Z" fill={orange} />
+            <path d="M326 38q-27-9-28 13m9 22q11 14 31 15" stroke={paper} strokeWidth="2.5" />
+            <path d="M321 53q-12 1-11-10l4-7 9 3Z" fill={ink} />
+          </g>
+        ))}
+        <path d="M373 106q10 27-22 37v8h78v-8q-31-10-22-37Z" fill={orange} />
+        <path d="M381 115q3 19-15 26h22l2-28m13 14q3 10 12 14" fill={paper} strokeWidth="2" />
+        <path d="M327 23q0 70 46 89 17 8 34 0 46-19 46-89Z" fill={orange} strokeWidth="4" />
+        <path d="M336 34q9 56 38 69-20-18-20-64Zm24 5q1 18 7 28l-2-29Z" fill={paper} stroke="none" />
+        <path d="M413 37q2 51-19 77 40-11 50-83Z" fill={hatch} stroke="none" />
+        <path d="M437 39q-3 33-21 54" strokeWidth="3" />
+        <ellipse cx="390" cy="23" rx="65" ry="13" fill={orange} />
+        <ellipse cx="390" cy="22" rx="56" ry="7" fill={ink} strokeWidth="2" />
+        <path d="M350 25q30-9 81 0" stroke={paper} strokeWidth="2" />
+        <path d="M390 48l7 15 16 2-12 12 3 16-14-8-14 8 3-16-12-12 16-2Z" fill={paper} strokeWidth="2.5" />
+        <path d="M390 50v23l-13 18 13-7 13 7-4-15 12-10-16-1Z" fill={dots} stroke="none" />
+        <path d="M346 144h88l7 31H339Z" fill={ink} />
+        <path d="M351 148h78l4 21h-86Z" fill={paper} strokeWidth="2" />
+        <path d="M363 153h54v12h-54Z" fill={orange} strokeWidth="1.6" />
+        <path d="M369 159h.1m8 0h26m8 0h.1" strokeWidth="2.6" />
+        <path d="M336 175h108v7H336Z" fill={orange} />
+      </g>
+      <path className="hero-art__gleam" d="M448 4l4 15 14 4-14 3-4 16-4-16-14-3 14-4Z" fill={paper} strokeWidth="1.7" />
+    </>
   );
 }
 
-function Whistle({ dots }) {
+function Whistle({ dots, hatch }) {
   return (
-    <g transform="translate(386 96) rotate(-19)" strokeWidth="3">
-      <path d="M-280-98C-267-20-184-78-164-25S-110 79-86 34M-253-116C-211-17-154-103-151-36S-120 67-85 33" stroke={orange} strokeWidth="5" />
-      <ellipse cx="-87" cy="18" rx="19" ry="15" />
-      <path d="M-80 4H-58V29H-80ZM-57-30Q-32-69 15-53L130-39L145-16L133 18L56 18Q38 71-27 65Z" fill={paper} />
-      <path d="M-44-17Q-21-61 14-53L132-39L115-18L31-23Z" fill={dots} />
-      <path d="M-12-37L3-55L52-50L34-31Z" fill={ink} />
-      <path d="M-63-22C-38-51-4-48 25-35L119-22V16L37 11A56 56 0 1 1-63-22Z" fill={paper} />
-      <path d="M112-26L131-44L143-40L148-14L136 20L117 22Z" fill={orange} />
-      <path d="M115-24L132-22L144-36M132-22L136 19M42-26L99-18" />
-      <circle cx="-19" cy="12" r="47" stroke={orange} strokeWidth="8" />
-      <circle cx="-19" cy="12" r="36" fill={dots} />
-      <path d="M-47 18A30 30 0 0 1-15-18M-11 41Q13 32 10 4" strokeWidth="5" stroke={paper} />
-      <path d="M-5-68L-14-90M17-68L23-105M35-63L52-82" stroke={orange} strokeWidth="5" />
-    </g>
+    <>
+      <path d="M306 168q-70 27-162-8 76 14 157-22ZM459 52Q535 6 638 18L478 67Z" fill={dots} stroke="none" />
+      <g className="hero-art__echo" strokeWidth="3">
+        <path d="M367 42l-8-23m32 20 7-32m15 37 17-21m102 37 76-13m-72 31 108-4m-116 20 46 14" stroke={orange} />
+        <path d="M378 35l-1-14m34 8 5-12m127 50 35-6m-28 32 57 8" strokeWidth="1.8" />
+      </g>
+      <g className="hero-art__cord">
+        <path d="M337 134C269 198 217 45 137 104S186 205 241 96 128 27 65 65" strokeWidth="10" />
+        <path d="M337 134C269 198 217 45 137 104S186 205 241 96 128 27 65 65" stroke={orange} strokeWidth="5" />
+        <path d="M337 134C269 198 217 45 137 104S186 205 241 96 128 27 65 65" stroke={paper} strokeWidth="2" strokeDasharray="2 6" />
+        <path d="M220 97q16 9 29 19" strokeWidth="11" />
+        <path d="M217 95q16 9 35 23" stroke={orange} strokeWidth="5" />
+      </g>
+      <g transform="rotate(-13 335 134)" strokeWidth="3.5">
+        <ellipse cx="330" cy="133" rx="21" ry="15" strokeWidth="8" />
+        <ellipse cx="330" cy="133" rx="21" ry="15" stroke={paper} strokeWidth="3.5" />
+        <path d="M351 122l-10 4q-10 8 0 17l17-4Z" fill={orange} />
+        <path d="M347 113c0-29 22-51 60-51l23 1 82 17v26l-21 14-47-6q-8 50-62 46c-24-3-35-23-35-47Z" fill={orange} strokeWidth="4" />
+        <path d="M371 79l25-16q55-1 116 17l-23 12-54-9-15 10Z" fill={paper} strokeWidth="2" />
+        <path d="M400 71l16-7 32 4-18 10Z" fill={ink} />
+        <path d="M415 73l8-4 14 2-8 4Z" fill={dots} stroke={paper} strokeWidth="1.4" />
+        <path d="M405 80l84 12v28l-57-6-1 14-21 20Z" fill={orange} strokeWidth="2.4" />
+        <path d="M442 104l47 7v9l-48-6Z" fill={hatch} strokeWidth="1" />
+        <path d="M493 97l14-9v14l-14 9Z" fill={ink} />
+        <circle cx="388" cy="119" r="42" fill={paper} strokeWidth="4" />
+        <circle cx="388" cy="119" r="34" fill={orange} strokeWidth="2.4" />
+        <path d="M359 134q50 14 55-35a33 33 0 0 1-55 35Z" fill={hatch} stroke="none" />
+        <path d="M361 115q5-22 26-23m10 2 6 3M445 93l31 6" stroke={paper} strokeWidth="3.5" />
+        <path d="M372 143q29 13 42-18" strokeWidth="2.5" />
+        <path d="M337 134l8-3" stroke={paper} strokeWidth="3" />
+      </g>
+    </>
   );
 }
 
 const subjects = { basket: Basket, shoe: HighTop, jersey: Jersey, trophy: Trophy, whistle: Whistle };
 
 export default function HeroArtwork({ motif = "basket", placement = "center" }) {
-  const patternId = useId();
-  const dots = `url(#${patternId})`;
+  const id = useId();
   const Subject = subjects[motif];
 
   return (
     <svg className={`hero-art hero-art--${placement}`} viewBox="0 0 780 192" aria-hidden="true" focusable="false"
       fill="none" stroke={ink} strokeLinejoin="round" strokeLinecap="round">
       <defs>
-        <pattern id={patternId} patternUnits="userSpaceOnUse" width="5" height="5">
-          <circle cx="2.5" cy="2.5" r="1.25" fill={ink} stroke="none" />
+        <pattern id={`${id}-dots`} patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(32)">
+          <circle cx="2.5" cy="2.5" r="1.15" fill={ink} stroke="none" />
+        </pattern>
+        <pattern id={`${id}-hatch`} patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(37)">
+          <path d="M0 0v4" strokeWidth="3.4" />
         </pattern>
       </defs>
-      <g className="hero-art__trails">
-        <path d="M34 212C171 134 239 51 354-21H444C298 36 217 140 34 212ZM452 208Q525 134 736-16L537 186Z"
-          stroke="none" fill={dots} opacity=".52" />
-        <path d="M12 151Q170 136 331-19M78 196C227 124 280 20 454-12M354 217Q609 41 770 27" opacity=".42" strokeWidth="2" />
-        <path d="M64 159Q204 120 337-14M409 204Q616 54 745 45" opacity=".65" strokeDasharray="2 8" strokeWidth="3" />
-        <path d="M112 184Q220 124 275 66M497 139Q579 76 659 52" stroke={orange} strokeWidth="4" />
-        <path d="M171 91L253 23M185 91L218 64M552 152L640 84M577 148L649 92" strokeWidth="2" />
-      </g>
-      <g className="hero-art__subject">
-        <Subject dots={dots} />
-      </g>
+      <Subject dots={`url(#${id}-dots)`} hatch={`url(#${id}-hatch)`} />
     </svg>
   );
 }

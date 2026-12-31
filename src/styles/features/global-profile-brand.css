@@ -188,7 +188,7 @@ html[data-theme="light"] .brand-letter-fallback-dark {
   display: block;
   color: var(--text);
   font-family: var(--sports-display-font);
-  font-size: 27cqi;
+  font-size: 25cqi;
   font-weight: 700;
   line-height: 0.86;
   letter-spacing: normal;

@@ -129,6 +129,7 @@ export default function RefereeDetail({ app }) {
   return (
     <div className="page-stack rank-profile-page profile-detail-page referee-detail-page">
       <EntityProfileHero
+        motif="whistle"
         className="profile-hero rank-profile-hero referee-profile-hero"
         style={{
           "--referee-page-hero-bg-night": `url("${assetUrl("/assets/rankball-record-create-night.webp")}")`,

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, MapPin, ReceiptText, RotateCcw, ShieldCheck, Star, Trophy, UsersRound } from "lucide-react";
 import AgreementPanel from "../components/match/AgreementPanel.jsx";
+import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import ApprovalPanel from "../components/match/ApprovalPanel.jsx";
 import MatchClockPanel, { MatchScoreControls } from "../components/match/MatchClockPanel.jsx";
 import MatchContract from "../components/match/MatchContract.jsx";
@@ -31,6 +32,7 @@ export default function MatchRoomView({ controller }) {
   return (
     <div className="page-stack match-room">
       <section className={match.ranked === false ? "gm-room-hero ui-page-hero gm-friendly" : "gm-room-hero ui-page-hero gm-ranked"}>
+        <HeroArtwork motif="basket" placement="room" />
         <div className="gm-room-topline">
           <div className="badge-row">
             <Badge tone={isSoloRecord ? "green" : match.ranked === false ? "neutral" : "gold"}>{matchKind}</Badge>

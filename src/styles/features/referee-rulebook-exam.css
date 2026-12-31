@@ -46,12 +46,10 @@
 }
 
 .referee-rulebook-notice span {
-  border-left: 3px solid rgba(255, 211, 108, 0.72);
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 800;
-  line-height: 1.4;
-  padding-left: 8px;
+  line-height: 1.55;
 }
 
 .referee-rulebook-page {
@@ -61,7 +59,7 @@
 
 .referee-rulebook-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 30%);
   align-items: stretch;
   gap: var(--page-section-gap);
 }
@@ -77,7 +75,6 @@
   color: var(--text);
   font-size: clamp(1.6rem, 3vw, 2.35rem);
   line-height: 1.05;
-  text-shadow: var(--hero-title-shadow);
 }
 
 .referee-rulebook-intro p,
@@ -88,8 +85,46 @@
   line-height: 1.55;
 }
 
+.rulebook-controls,
+.rulebook-facts {
+  display: grid;
+  gap: var(--page-column-gap);
+  margin: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.rulebook-facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 30%)), 1fr));
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.rulebook-facts > div {
+  border-top: var(--ui-card-border-width) solid var(--line);
+  padding-top: var(--space-5);
+}
+
+.rulebook-facts dt {
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.rulebook-facts dd {
+  margin: var(--space-3) 0 0;
+  color: var(--text);
+  font-size: 1.06rem;
+}
+
+.rulebook-facts p {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
 .rulebook-level-switch {
-  width: min(100%, 420px);
+  width: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 

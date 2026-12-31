@@ -121,6 +121,9 @@
   .create-disclosure > summary > span {
     grid-row: 2;
     text-align: left;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   .create-disclosure > summary > svg {

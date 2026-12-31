@@ -51,8 +51,8 @@ html[data-theme] .ui-design-app.app-main :is(
   .profile-record-visibility-filter
 ) > button {
   flex: 1 1 0;
-  width: 0;
-  min-width: 0;
+  min-width: max-content;
+  padding-inline: var(--space-2);
   justify-content: center;
 }
 .profile-record-section-filter::-webkit-scrollbar,

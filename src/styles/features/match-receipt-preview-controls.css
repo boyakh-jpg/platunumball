@@ -52,6 +52,7 @@
 .match-receipt-preview-stage .match-receipt-card { width: 100%; }
 
 .match-receipt-photo-tools {
+  container-type: inline-size;
   display: grid;
   gap: var(--space-3);
 }
@@ -126,6 +127,7 @@ button.match-receipt-photo-editor-rotate {
 .match-receipt-photo-actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: var(--ui-filter-gap);
   width: 100%;
 }
@@ -144,9 +146,12 @@ button.match-receipt-photo-editor-rotate {
 
 .match-receipt-photo-actions .button {
   min-width: 0;
+  height: auto;
   justify-content: center;
   gap: var(--space-3);
-  padding-inline: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  text-align: center;
+  text-wrap: balance;
   white-space: normal;
 }
 
@@ -175,6 +180,6 @@ button.match-receipt-photo-editor-rotate {
 .match-receipt-actions .button { gap: var(--space-4); }
 .match-receipt-actions svg { width: 17px; height: 17px; }
 
-@media (max-width: 560px) {
+@container (max-width: 44rem) {
   .match-receipt-photo-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

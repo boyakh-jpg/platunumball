@@ -273,6 +273,7 @@ import { createRefereeExamSet, hasCompleteRefereeExamAnswers, REFEREE_EXAM_SIZE,
 import {
   REFEREE_RULEBOOK_CHECKLIST,
   REFEREE_RULEBOOK_EASY_SECTIONS,
+  REFEREE_RULEBOOK_FORMATS,
   REFEREE_RULEBOOK_NOTICE,
   REFEREE_RULEBOOK_SECTIONS,
   REFEREE_STAT_GUIDELINES,
@@ -2851,7 +2852,22 @@ test("referee rulebook matches current FIBA and BOXTIER operating rules", async 
   assert.doesNotMatch(rulebookText, /따봉/);
   assert.doesNotMatch(rulebookText, /30분 또는 60분|새 과반 승인/);
   assert.match(rulebookText, /손에서 떠나기 전이어도 블록/);
-  assert.match(page, /FIBA 경기규칙 2024/);
+  const halfCourt = REFEREE_RULEBOOK_FORMATS["3x3"];
+  const fullCourt = REFEREE_RULEBOOK_FORMATS["5x5"];
+  assert.match(page, /searchParams\.get\("format"\) === "5x5" \? "5x5" : "3x3"/);
+  assert.match(page, /format\.facts\.map/);
+  assert.match(page, /format\.source/);
+  assert.equal(halfCourt.facts.length, 6);
+  assert.equal(fullCourt.facts.length, 6);
+  for (const format of [halfCourt, fullCourt]) {
+    assert.ok(format.facts.every(({ label, value, text, detail }) => label && value && text && detail));
+  }
+  assert.match(JSON.stringify(halfCourt.facts), /21점.*아크 안 1점.*12초.*체크볼.*7~9번째.*10번째/);
+  assert.doesNotMatch(JSON.stringify(halfCourt.facts), /24초|14초|백코트|4쿼터/);
+  assert.match(halfCourt.clockNote, /별도 샷클락/);
+  assert.match(JSON.stringify(fullCourt.facts), /4쿼터.*3점선.*24초.*14초.*8초.*끝선 스로인.*5번째/);
+  assert.doesNotMatch(JSON.stringify(fullCourt.facts), /21점|12초|체크볼/);
+  assert.doesNotMatch(rulebookText, /공식 기준은 자유투 1점|백코트에서 볼을 컨트롤하면/);
   assert.match(page, /FIBA 통계 매뉴얼 2024/);
   assert.match(page, /RULEBOOK_ASSET_VERSION/);
   assert.match(page, /src=\{`\/assets\/referee-rulebook-rendered/);
