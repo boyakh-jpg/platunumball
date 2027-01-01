@@ -4,6 +4,18 @@ const ink = "currentColor";
 const paper = "var(--ui-hero-base)";
 const orange = "var(--rb-orange)";
 
+// Local radius 45. The two side channels join the silhouette at (±36, ±27).
+export function BasketballSeams({ id }) {
+  return (
+    <path id={id} fill="none" strokeLinecap="round" d="
+      M-45 0A45 5.5 0 0 1 45 0
+      M0 -45A4 45 0 0 1 0 45
+      M-36 -27C-24 -27 -15 -16 -14.5 -5S-22 20 -36 27
+      M36 -27C27 -25 22.25 -14.5 21.5 -5S26 19 36 27
+    " />
+  );
+}
+
 // Each strand changes depth as it crosses the ellipse. Split at the rim so
 // the ball can travel behind the front cords and in front of the rear cords.
 export function projectNet(rings) {
@@ -64,9 +76,9 @@ function Basket({ dots, hatch }) {
       <g className="hero-art__shot">
         <g transform="translate(356 52) rotate(-19)" strokeWidth="3.5">
           <circle r="45" fill={orange} />
-          <path d="M-42 13Q-5 51 35 11L44 -4A45 45 0 0 1-42 13Z" fill={hatch} stroke="none" />
-          <path d="M-42 -15Q-1 -2 44 9M-6 -44Q15 -5 -11 43M-35 -28C-18 -19 -6 -11 -17 1S-39 14 -31 32M27 -36C12 -13 16 8 31 16L38 23" />
-          <path d="M-28 -24Q-22 -31 -14 -33M-36 -6l-1 7" stroke={paper} strokeWidth="3" />
+          <path d="M-43.2 12.6C-23 33 21 34 43.2 -12.6A45 45 0 0 1-43.2 12.6Z" fill={hatch} stroke="none" opacity=".4" />
+          <path d="M-25 -29Q-18 -35 -9 -37M-34 -14l-1.4 4" stroke={paper} strokeWidth="3" />
+          <BasketballSeams />
         </g>
       </g>
       <path d="M323 93a69 11 0 0 0 138 0" strokeWidth="9" />

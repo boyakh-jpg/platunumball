@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Bell, BookOpenCheck, CalendarDays, FlaskConic
 import Badge from "../components/common/Badge.jsx";
 import Button from "../components/common/Button.jsx";
 import Card from "../components/common/Card.jsx";
-import { projectNet } from "../components/common/HeroArtwork.jsx";
+import { BasketballSeams, projectNet } from "../components/common/HeroArtwork.jsx";
 import SearchPicker from "../components/common/SearchPicker.jsx";
 import GuestAccessNotice from "../components/auth/GuestAccessNotice.jsx";
 import MatchCard from "../components/match/MatchCard.jsx";
@@ -108,12 +108,11 @@ function HomeCourtArt() {
             <path d="M-45 0C-30 43 34 20 42-19L51 45H-46Z" fill="var(--ui-action-ink)" opacity=".33" />
             <path d="M-48-25C-44 25 23 43 47-27V46H-48Z" fill={dots} color="var(--ui-action-ink)" opacity=".9" />
             <circle r="44" fill={`url(#${id}-leather)`} opacity=".32" />
-            <g className="home-court-spin" stroke="var(--ui-action-ink)" strokeWidth="3.1">
-              <path d="M-8-46C10-23 11 16-8 46M-46-5Q-5-23 46-4" />
-              <path d="M-36-29C-6-34-11 30-33 32M27-37C10-25 13 22 37 28" />
-            </g>
             <path d="M-37-12Q-27-37 0-39Q-27-31-37-12" fill="var(--rb-cream)" />
             <path d="M6 41Q32 35 41 9" stroke="var(--action-primary-bg)" strokeWidth="2" />
+            <g className="home-court-spin" stroke="var(--ui-action-ink)" strokeWidth="3.1">
+              <BasketballSeams />
+            </g>
           </g>
         </g>
 
