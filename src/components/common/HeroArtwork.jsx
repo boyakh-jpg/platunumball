@@ -58,18 +58,23 @@ export function BasketShot() {
         <path d="M39 138Q188 -32 306 75" stroke={orange} strokeDasharray="2 7" strokeWidth="2" />
       </g>
 
-      <g transform="matrix(1 .14 0 1 292 8)" stroke={ink}>
-        <rect x="4" y="4" width="172" height="94" rx="6" fill={ink} strokeWidth="4" />
-        <rect width="172" height="94" rx="6" fill="var(--ui-box-bg)" strokeWidth="4" />
-        <rect x="7" y="7" width="158" height="80" rx="2" fill={dots} fillOpacity=".12" strokeWidth="1.5" />
-        <path d="M12 81 55 9h14L25 81Zm21 0L76 9h5L38 81Z" fill={ink} stroke="none" opacity=".1" />
-        <rect x="51" y="36" width="70" height="48" strokeWidth="4.5" />
-        <path d="M12 12h.1M160 12h.1M12 81h.1M160 81h.1" strokeWidth="4" />
-        <path d="M3 89h166v5H3Z" fill={orange} stroke="none" />
-        <rect x="73" y="75" width="26" height="20" rx="2" fill={orange} strokeWidth="3" />
-        <path d="M78 80h.1M94 80h.1" strokeWidth="3" />
+      {/* The target's bottom midpoint is the mount origin. The support ends
+          at (-25, 15), projected onto the back of the rim at (359, 99). */}
+      <g transform="matrix(1 .12 0 1 384 87)" stroke={ink}>
+        <path d="M-87-69L-82-72H89Q93-72 93-68V22Q93 25 87 28Z" fill={ink} strokeWidth="2" />
+        <rect x="-89" y="-70" width="178" height="99" rx="4" fill="var(--ui-box-bg)" strokeWidth="3.5" />
+        <path d="M-85 25V-66H-34L-79 25ZM85-66V25H40Z" fill={dots} fillOpacity=".16" stroke="none" />
+        <path d="M-82 4l35-70h12L-80 24h-2Zm10 20 45-90h5l-45 90Z" fill={ink} opacity=".12" stroke="none" />
+        <rect x="-36" y="-49" width="72" height="49" strokeWidth="4.5" />
+        <path d="M-81-62h.1M81-62h.1M-81 21h.1M81 21h.1" strokeWidth="3.5" />
+
+        <g fill={orange} stroke="var(--ui-action-ink)" strokeWidth="2.5">
+          <rect x="-16" y="-8" width="32" height="22" rx="2" />
+          <path d="M-11-3h.1M11-3h.1M11 9h.1" strokeWidth="3" />
+          <path d="M7 0v12l-25 6v-3Z" />
+          <path d="M-7 0H7L-18 15H-32Z" fill="var(--rb-orange-2)" />
+        </g>
       </g>
-      <path d="M373 100h11l-12 15-21-9Z" stroke="var(--ui-action-ink)" strokeWidth="3" fill={orange} />
 
       <g stroke={ink} strokeWidth="1.8" opacity=".32">
         <path d={net.back} />
