@@ -283,33 +283,44 @@ html[data-theme="light"] .arena-hero-panel {
 /* 2026-07-01 final party line and avatar crop tuning. */
 
 .arena-room-party-group::after {
+  --party-link-height: var(--ui-stroke-width-strong);
   --party-link-fade: linear-gradient(90deg, transparent, rgb(0 0 0 / 52%) 36% 64%, transparent);
-  top: calc(var(--ui-stroke-width) + var(--room-slot-padding-y) + (var(--room-slot-avatar-row) - var(--ui-stroke-width-strong)) / 2);
+  top: calc(var(--ui-stroke-width) + var(--room-slot-padding-y) + (var(--room-slot-avatar-row) - var(--party-link-height)) / 2);
   left: calc(var(--room-slot-width) / 2);
   right: calc(var(--room-slot-width) / 2);
   z-index: 1;
-  height: var(--ui-stroke-width-strong);
+  height: var(--party-link-height);
   border-radius: var(--radius-lg);
   background-color: var(--rb-orange-2);
   mask-image: var(--party-link-fade);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  :where(.team-b) .arena-room-party-group {
+    --party-arc-offset: -0.87s;
+  }
+
   .arena-room-party-group::after {
-    /* Move one fixed-width tile per cycle so wider parties don't speed up the pulse. */
-    --party-pulse-pitch: 360px;
-    mask-image:
-      var(--party-link-fade),
-      linear-gradient(90deg, transparent, rgb(0 0 0 / 12%) 15px, rgb(0 0 0 / 48%) 23px, transparent 29px);
-    mask-size: 100% 100%, var(--party-pulse-pitch) 100%;
+    /* Each tile spans two avatar gaps. Only the filament changes, never the baseline. */
+    --party-link-height: 14px;
+    --party-gap-count: calc(var(--party-slot-count, 2) - 1);
+    mask-image: var(--party-link-fade), var(--party-arc, none);
+    mask-size: 100% var(--ui-stroke-width-strong), calc(200% / var(--party-gap-count)) 100%;
+    mask-position: center, left center;
     mask-repeat: no-repeat, repeat-x;
-    animation: room-party-current 4s linear infinite;
+    animation: room-party-discharge 4s step-end infinite;
+    animation-delay: calc(var(--party-arc-offset, 0s) - var(--party-gap-count) * 0.39s);
   }
 }
 
-@keyframes room-party-current {
-  from { mask-position: 0 0, 0 0; }
-  to { mask-position: 0 0, var(--party-pulse-pitch) 0; }
+@keyframes room-party-discharge {
+  0%, 6%, 54% {
+    --party-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round' opacity='.85' d='M15 7 27 6 34 9 39 3 38 8 47 5 52 8 65 7 M34 9 32 11 28 12 M96 7 109 8 116 5 121 10 126 6 134 7 143 7'/%3E%3C/svg%3E");
+  }
+  1.5%, 4.75%, 52.5% {
+    --party-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round' opacity='.72' d='M16 7 29 8 38 5 43 10 49 6 61 7 M95 7 106 5 114 9 119 3 122 8 130 5 135 8 144 7 M122 8 126 11 132 12'/%3E%3C/svg%3E");
+  }
+  2.75%, 7%, 55.25%, 100% { --party-arc: none; }
 }
 
 .arena-room-player-slot .arena-position-avatar-tier {
