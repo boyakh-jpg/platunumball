@@ -33,14 +33,13 @@ html[data-theme]
   backdrop-filter: none;
 }
 
-html[data-theme] .ui-design-app fieldset.workflow-fieldset {
-  --workflow-fieldset-padding: var(--section-padding);
+html[data-theme] .ui-design-app .workflow-fieldset {
+  --workflow-gap: var(--space-6);
   position: relative;
-  display: grid;
+  display: block;
   min-inline-size: 0;
-  gap: var(--space-6);
   margin: 0;
-  padding: var(--workflow-fieldset-padding);
+  padding: var(--section-padding);
   border: var(--ui-stroke-width) solid var(--ui-fieldset-border);
   border-radius: var(--ui-fieldset-radius);
   background: var(--ui-box-bg);
@@ -49,20 +48,25 @@ html[data-theme] .ui-design-app fieldset.workflow-fieldset {
   backdrop-filter: none;
 }
 
-html[data-theme] .ui-design-app fieldset.workflow-fieldset > legend.section-title-row:first-child {
-  float: inline-start;
+html[data-theme] .ui-design-app .workflow-fieldset > fieldset {
+  display: grid;
+  min-inline-size: 0;
+  gap: var(--workflow-gap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+html[data-theme] .ui-design-app .workflow-fieldset > fieldset > legend.section-title-row:first-child {
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
-  margin: 0;
-  padding: 0 0 var(--space-6);
+  margin: 0 0 var(--workflow-gap);
+  padding: 0 0 var(--workflow-gap);
   border-bottom: var(--ui-stroke-width) solid var(--rb-line);
 }
 
-html[data-theme] .ui-design-app :is(
-  fieldset.settings-fieldset-card,
-  fieldset.workflow-fieldset
-) > legend.section-title-row:first-child > :first-child {
+html[data-theme] .ui-design-app :is(fieldset.settings-fieldset-card, .workflow-fieldset > fieldset) > legend.section-title-row:first-child > :first-child {
   display: flex;
   min-inline-size: 0;
   align-items: baseline;
@@ -71,10 +75,7 @@ html[data-theme] .ui-design-app :is(
   white-space: normal;
 }
 
-html[data-theme] .ui-design-app :is(
-  fieldset.settings-fieldset-card,
-  fieldset.workflow-fieldset
-) > legend.section-title-row:first-child h2 {
+html[data-theme] .ui-design-app :is(fieldset.settings-fieldset-card, .workflow-fieldset > fieldset) > legend.section-title-row:first-child h2 {
   flex: 0 1 auto;
   max-inline-size: 100%;
   color: var(--ui-fieldset-legend-title-color);
@@ -82,10 +83,7 @@ html[data-theme] .ui-design-app :is(
   overflow-wrap: anywhere;
 }
 
-html[data-theme] .ui-design-app :is(
-  fieldset.settings-fieldset-card,
-  fieldset.workflow-fieldset
-) > legend.section-title-row:first-child .eyebrow {
+html[data-theme] .ui-design-app :is(fieldset.settings-fieldset-card, .workflow-fieldset > fieldset) > legend.section-title-row:first-child .eyebrow {
   flex: 0 1 auto;
   min-inline-size: 0;
   color: var(--ui-fieldset-legend-support-color);
@@ -102,15 +100,12 @@ html[data-theme] .ui-design-app .workflow-fieldset-status-row {
 }
 
 @media (max-width: 720px) {
-  html[data-theme] .ui-design-app :is(
-    fieldset.settings-fieldset-card,
-    fieldset.workflow-fieldset
-  ) > legend.section-title-row:first-child > :first-child {
+  html[data-theme] .ui-design-app fieldset.settings-fieldset-card > legend.section-title-row:first-child > :first-child {
     justify-content: center;
     text-align: center;
   }
 
-  .section-title-row > :only-child,
+  .section-title-row:where(:not(.workflow-fieldset > fieldset > legend)) > :only-child,
   .workflow-fieldset-status-row > :only-child {
     margin-inline: auto;
     text-align: center;
@@ -121,8 +116,8 @@ html[data-theme] .ui-design-app .workflow-fieldset-status-row {
     justify-self: center;
   }
 
-  html[data-theme] .ui-design-app fieldset.workflow-fieldset {
-    gap: var(--space-5);
+  html[data-theme] .ui-design-app .workflow-fieldset {
+    --workflow-gap: var(--space-5);
   }
 }
 

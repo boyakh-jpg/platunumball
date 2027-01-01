@@ -16,75 +16,100 @@ export function BasketballSeams({ id }) {
   );
 }
 
-// Each strand changes depth as it crosses the ellipse. Split at the rim so
-// the ball can travel behind the front cords and in front of the rear cords.
-export function projectNet(rings) {
-  const front = [];
-  const back = [];
-  const knots = [];
-  const step = Math.PI / 12;
-  for (let i = 0; i < 24; i += 2) {
-    for (const direction of [-1, 1]) {
-      let last;
-      rings.forEach(([cx, cy, radius, depth], row) => {
-        const angle = (i + row * direction) * step;
-        const x = +(cx + radius * Math.cos(angle)).toFixed(1);
-        const y = +(cy + depth * Math.sin(angle)).toFixed(1);
-        if (last) {
-          const near = Math.sin(angle - direction * step / 2) > 0;
-          const midX = (last.x + x) / 2;
-          const midY = (last.y + y) / 2 + (row === 1 ? 3 : 1.5);
-          (near ? front : back).push(`M${last.x} ${last.y}Q${midX} ${midY} ${x} ${y}`);
-        }
-        if (direction === 1 && Math.sin(angle) >= 0) knots.push(`M${x - 1} ${y}l2 .6`);
-        last = { x, y };
-      });
-    }
-  }
-  return { front: front.join(""), back: back.join(""), knots: knots.join("") };
-}
+// The six front hooks follow the near half of the rim. Only the mesh below
+// the first row of knots moves, so the cords stay attached through the shot.
+const net = {
+  back: "M268 112L282 150 280 103 303 150 311 98 330 150 349 98 357 150 380 103 378 150 392 112",
+  front: "M268 112Q273 137 282 150L280 121 303 150 311 126 330 150 349 126 357 150 380 121 378 150Q387 137 392 112",
+  mesh: `
+    M282 150L298 169 295 187 306 203
+    M303 150L320 170 310 189 323 205
+    M330 150L340 170 330 190 337 205
+    M357 150L362 169 350 189 354 203
+    M378 150L373 168 365 187 368 202
+    M378 150L362 169 365 187 354 203
+    M357 150L340 170 350 189 337 205
+    M330 150L320 170 330 190 323 205
+    M303 150L298 169 310 189 306 203
+    M282 150L287 168 295 187 292 202
+    C293 221 296 221 306 203C311 224 314 224 323 205
+    C328 227 332 227 337 205C346 224 349 224 354 203
+    C364 221 367 221 368 202`,
+};
 
-const net = projectNet([
-  [392, 93, 68, 10], [395, 110, 61, 10], [400, 128, 50, 8],
-  [406, 147, 39, 7], [409, 164, 36, 6], [410, 181, 39, 5],
-]);
-
-function Basket({ dots, hatch }) {
+export function BasketShot() {
+  const id = useId();
+  const dots = `url(#${id}-dots)`;
+  const frontRim = "M268 112a62 15 0 0 0 124 0";
   return (
-    <>
-      <path d="M52 147Q200 -32 342 37Q190 -1 52 147M477 188l175-91-97 75Z" fill={dots} stroke="none" />
-      <path d="M82 145Q181 39 272 36M104 139Q220 35 309 55M502 175l128-67M548 166l80-40" opacity=".6" strokeWidth="1.6" />
-      <path d="M105 109Q205 12 300 28" stroke={orange} strokeWidth="3" strokeDasharray="20 7 3 9" />
-      <g transform="rotate(6 495 62)">
-        <path d="M434 -20L604 -46V119L434 75Z" fill={ink} strokeWidth="5" />
-        <path d="M423 -20L593 -46V116L423 72Z" fill={paper} strokeWidth="4" />
-        <path d="M433 -8L582 -34V102L433 64Z" fill={dots} strokeWidth="1.5" />
-        <path d="M459 67l50-93h24l-54 98Zm31 9 52-102h9l-55 103Z" fill={paper} stroke="none" />
-        <path d="M448 64V14l75-3v68Z" strokeWidth="5" />
-        <path d="M422 73l170 43v10L422 82Z" fill={orange} strokeWidth="2" />
-        <path d="M439 82l3-24 45 9-3 23-38 5Z" fill={ink} />
-        <path d="M435 64l37 7-1 14-37 3Z" fill={orange} strokeWidth="3" />
-        <path d="M443 71h.1m21 4h.1" stroke={paper} strokeWidth="4" />
+    <g stroke="none" strokeLinejoin="round" strokeLinecap="round">
+      <defs>
+        <pattern id={`${id}-dots`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+          <circle cx="2.5" cy="2.5" r="1.35" fill="currentColor" />
+        </pattern>
+        <pattern id={`${id}-leather`} width="4" height="4" patternUnits="userSpaceOnUse">
+          <path d="M1 1h.1M3 3h.1" stroke="var(--ui-action-ink)" strokeWidth="1.3" strokeLinecap="round" />
+        </pattern>
+        <clipPath id={`${id}-ball`}><circle r="44" /></clipPath>
+      </defs>
+      <g className="home-court-print">
+        <path d="M28 202 376 -21h78L106 202Z" fill={dots} opacity=".13" />
+        <path d="M6 159 231 11 77 135ZM145 144 403 -16 298 61Z" fill={ink} opacity=".08" />
+        <path d="M39 138Q188 -32 306 75" stroke={orange} strokeDasharray="2 7" strokeWidth="2" />
       </g>
-      <g className="hero-art__net">
-        <path d={net.back} strokeWidth="1.65" opacity=".5" />
-        <path d={net.front} strokeWidth="2.3" />
-        <path d={net.knots} strokeWidth="3.8" />
+
+      <g transform="matrix(1 .14 0 1 292 8)" stroke={ink}>
+        <rect x="4" y="4" width="172" height="94" rx="6" fill={ink} strokeWidth="4" />
+        <rect width="172" height="94" rx="6" fill="var(--ui-box-bg)" strokeWidth="4" />
+        <rect x="7" y="7" width="158" height="80" rx="2" fill={dots} fillOpacity=".12" strokeWidth="1.5" />
+        <path d="M12 81 55 9h14L25 81Zm21 0L76 9h5L38 81Z" fill={ink} stroke="none" opacity=".1" />
+        <rect x="51" y="36" width="70" height="48" strokeWidth="4.5" />
+        <path d="M12 12h.1M160 12h.1M12 81h.1M160 81h.1" strokeWidth="4" />
+        <path d="M3 89h166v5H3Z" fill={orange} stroke="none" />
+        <rect x="73" y="75" width="26" height="20" rx="2" fill={orange} strokeWidth="3" />
+        <path d="M78 80h.1M94 80h.1" strokeWidth="3" />
       </g>
-      <ellipse cx="392" cy="93" rx="69" ry="11" strokeWidth="9" />
-      <ellipse cx="392" cy="93" rx="69" ry="11" strokeWidth="5" stroke={orange} />
-      <g className="hero-art__shot">
-        <g transform="translate(356 52) rotate(-19)" strokeWidth="3.5">
-          <circle r="45" fill={orange} />
-          <path d="M-43.2 12.6C-23 33 21 34 43.2 -12.6A45 45 0 0 1-43.2 12.6Z" fill={hatch} stroke="none" opacity=".4" />
-          <path d="M-25 -29Q-18 -35 -9 -37M-34 -14l-1.4 4" stroke={paper} strokeWidth="3" />
-          <BasketballSeams />
+      <path d="M373 100h11l-12 15-21-9Z" stroke="var(--ui-action-ink)" strokeWidth="3" fill={orange} />
+
+      <g stroke={ink} strokeWidth="1.8" opacity=".32">
+        <path d={net.back} />
+        <path className="home-court-net" d="M282 150L303 164 312 180 330 195 348 211M303 150L330 164 348 180 364 195M330 150L357 164 366 180M378 150L357 164 348 180 330 195 312 211M357 150L330 164 312 180 296 195M330 150L303 164 294 180" />
+      </g>
+      <ellipse cx="330" cy="112" rx="62" ry="15" stroke="var(--ui-action-ink)" strokeWidth="8" />
+      <ellipse cx="330" cy="112" rx="62" ry="15" stroke={orange} strokeWidth="5" />
+
+      <g className="home-court-shot">
+        <circle r="45" fill="var(--action-primary-bg)" stroke="var(--ui-action-ink)" strokeWidth="3" />
+        <g clipPath={`url(#${id}-ball)`}>
+          <path d="M-45-12Q3-62 33-30Q48 32-41 32L-49 8Z" fill="var(--rb-orange-2)" />
+          <path d="M-50 3C-13 32 32 2 30-42L55-20V53H-42Z" fill="var(--rb-orange)" />
+          <path d="M-45 0C-30 43 34 20 42-19L51 45H-46Z" fill="var(--ui-action-ink)" opacity=".33" />
+          <path d="M-48-25C-44 25 23 43 47-27V46H-48Z" fill={dots} color="var(--ui-action-ink)" opacity=".9" />
+          <circle r="44" fill={`url(#${id}-leather)`} opacity=".32" />
+          <path d="M-37-12Q-27-37 0-39Q-27-31-37-12" fill="var(--rb-cream)" />
+          <path d="M6 41Q32 35 41 9" stroke="var(--action-primary-bg)" strokeWidth="2" />
+          <g className="home-court-spin" stroke="var(--ui-action-ink)" strokeWidth="3.1">
+            <BasketballSeams />
+          </g>
         </g>
       </g>
-      <path d="M323 93a69 11 0 0 0 138 0" strokeWidth="9" />
-      <path d="M323 93a69 11 0 0 0 138 0" strokeWidth="5" stroke={orange} />
-      <path d="M337 99q34 6 68 4" strokeWidth="1.8" stroke={paper} />
-    </>
+
+      <g stroke={ink} strokeWidth="2.6">
+        <path d={net.front} />
+        <path className="home-court-net" d={net.mesh} />
+      </g>
+      <path d={frontRim} stroke="var(--ui-action-ink)" strokeWidth="10" />
+      <path d={frontRim} stroke={orange} strokeWidth="6.5" />
+      <path d="M272 115Q288 126 330 126T388 115" stroke="var(--rb-cream)" opacity=".62" strokeWidth="1.5" />
+    </g>
+  );
+}
+
+function Basket() {
+  return (
+    <g transform="translate(130 0) scale(.82)">
+      <BasketShot />
+    </g>
   );
 }
 

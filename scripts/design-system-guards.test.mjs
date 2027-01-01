@@ -1009,15 +1009,23 @@ test("방 생성과 경기 입력 workflow는 실제 fieldset 흐름을 사용�
   assert.equal(countClassToken(workflowSources, "workflow-fieldset"), 8);
   assert.match(
     primitiveStyles,
-    /fieldset\.workflow-fieldset\s*\{[^}]*display:\s*grid;[^}]*margin:\s*0;[^}]*border:\s*var\(--ui-stroke-width\) solid var\(--ui-fieldset-border\);[^}]*border-radius:\s*var\(--ui-fieldset-radius\);[^}]*background:\s*var\(--ui-box-bg\);/,
+    /\.workflow-fieldset\s*\{[^}]*display:\s*block;[^}]*margin:\s*0;[^}]*border:\s*var\(--ui-stroke-width\) solid var\(--ui-fieldset-border\);[^}]*border-radius:\s*var\(--ui-fieldset-radius\);[^}]*background:\s*var\(--ui-box-bg\);/,
   );
-  assert.doesNotMatch(
-    primitiveStyles,
-    /fieldset\.workflow-fieldset > legend\.section-title-row:first-child\s*\{[^}]*(?:position:\s*absolute|transform:|margin-bottom:\s*-)/,
+  assert.match(
+    read("src/components/common/Card.jsx"),
+    /<div className=\{surfaceClass\}>\s*<fieldset \{\.\.\.props\}>\{children\}<\/fieldset>/,
   );
   assert.match(
     primitiveStyles,
-    /fieldset\.workflow-fieldset > legend\.section-title-row:first-child\s*\{[^}]*display:\s*block;/,
+    /\.workflow-fieldset > fieldset\s*\{[^}]*display:\s*grid;[^}]*padding:\s*0;[^}]*border:\s*0;/,
+  );
+  assert.doesNotMatch(
+    primitiveStyles,
+    /\.workflow-fieldset > fieldset > legend\.section-title-row:first-child\s*\{[^}]*(?:float:|position:\s*absolute|transform:|margin-bottom:\s*-)/,
+  );
+  assert.match(
+    primitiveStyles,
+    /\.workflow-fieldset > fieldset > legend\.section-title-row:first-child\s*\{[^}]*display:\s*block;[^}]*inline-size:\s*100%;[^}]*border-bottom:/,
   );
   const workflowLegends = [
     ...workflowSources.matchAll(/<legend className="section-title-row">([\s\S]*?)<\/legend>/g),
@@ -1034,21 +1042,24 @@ test("방 생성과 경기 입력 workflow는 실제 fieldset 흐름을 사용�
   );
   assert.match(
     primitiveStyles,
-    /:is\(\s*fieldset\.settings-fieldset-card,\s*fieldset\.workflow-fieldset\s*\) > legend\.section-title-row:first-child > :first-child\s*\{[^}]*display:\s*flex;[^}]*align-items:\s*baseline;[^}]*flex-wrap:\s*wrap;[^}]*white-space:\s*normal;/,
+    /:is\(\s*fieldset\.settings-fieldset-card,\s*\.workflow-fieldset > fieldset\s*\) > legend\.section-title-row:first-child > :first-child\s*\{[^}]*display:\s*flex;[^}]*align-items:\s*baseline;[^}]*flex-wrap:\s*wrap;[^}]*white-space:\s*normal;/,
   );
   assert.match(
     primitiveStyles,
-    /:is\(\s*fieldset\.settings-fieldset-card,\s*fieldset\.workflow-fieldset\s*\) > legend\.section-title-row:first-child h2\s*\{[^}]*flex:\s*0 1 auto;[^}]*max-inline-size:\s*100%;[^}]*color:\s*var\(--ui-fieldset-legend-title-color\);[^}]*white-space:\s*normal;[^}]*overflow-wrap:\s*anywhere;/,
+    /:is\(\s*fieldset\.settings-fieldset-card,\s*\.workflow-fieldset > fieldset\s*\) > legend\.section-title-row:first-child h2\s*\{[^}]*flex:\s*0 1 auto;[^}]*max-inline-size:\s*100%;[^}]*color:\s*var\(--ui-fieldset-legend-title-color\);[^}]*white-space:\s*normal;[^}]*overflow-wrap:\s*anywhere;/,
   );
   assert.match(
     primitiveStyles,
-    /:is\(\s*fieldset\.settings-fieldset-card,\s*fieldset\.workflow-fieldset\s*\) > legend\.section-title-row:first-child \.eyebrow\s*\{[^}]*flex:\s*0 1 auto;[^}]*min-inline-size:\s*0;[^}]*color:\s*var\(--ui-fieldset-legend-support-color\);[^}]*white-space:\s*normal;[^}]*overflow-wrap:\s*anywhere;/,
+    /:is\(\s*fieldset\.settings-fieldset-card,\s*\.workflow-fieldset > fieldset\s*\) > legend\.section-title-row:first-child \.eyebrow\s*\{[^}]*flex:\s*0 1 auto;[^}]*min-inline-size:\s*0;[^}]*color:\s*var\(--ui-fieldset-legend-support-color\);[^}]*white-space:\s*normal;[^}]*overflow-wrap:\s*anywhere;/,
   );
 });
 
-test("홈 전용 슛 장면은 앞뒤 그물 사이를 지나며 모션 허용 시에만 움직인다", () => {
+test("홈과 히어로의 공용 슛 장면은 앞뒤 그물 사이를 지나며 모션 허용 시에만 움직인다", () => {
   const dashboard = read("src/styles/responsive/home-dashboard-responsive.css");
-  assert.match(homePageSource, /d=\{net\.back\}[\s\S]*?className="home-court-shot"[\s\S]*?className="home-court-spin"[\s\S]*?d=\{net\.front\}/);
+  const artwork = read("src/components/common/HeroArtwork.jsx");
+  assert.match(homePageSource, /<BasketShot \/>/);
+  assert.match(artwork, /<BasketShot \/>/);
+  assert.match(artwork, /d=\{net\.back\}[\s\S]*?className="home-court-shot"[\s\S]*?className="home-court-spin"[\s\S]*?d=\{net\.front\}[\s\S]*?d=\{net\.mesh\}[\s\S]*?d=\{frontRim\}/);
   const motion = dashboard.match(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/)?.[0] ?? "";
   for (const part of ["shot", "spin", "swish"]) {
     assert.match(motion, new RegExp("animation: home-court-" + part + " var\\(--shot-duration\\)"));

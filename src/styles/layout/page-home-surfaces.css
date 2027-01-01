@@ -18,6 +18,7 @@
 }
 
 .hero-art {
+  --shot-duration: 9s;
   position: absolute;
   z-index: -1;
   top: 50%;
@@ -179,16 +180,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-art__shot {
-    transform-origin: 356px 52px;
-    animation: hero-shot 9s ease-in-out infinite;
-  }
-
-  .hero-art__net {
-    transform-origin: 392px 93px;
-    animation: hero-net-sway 9s ease-in-out infinite;
-  }
-
   .hero-art__shoe {
     transform-origin: 392px 118px;
     animation: hero-lift 8s ease-in-out infinite alternate;
@@ -225,16 +216,6 @@
     transform-origin: center;
     animation: hero-glint 6s ease-in-out infinite;
   }
-}
-
-@keyframes hero-shot {
-  0%, 100% { transform: translate(-7px, -5px) rotate(-12deg); }
-  52% { transform: translate(31px, 15px) rotate(42deg); }
-}
-
-@keyframes hero-net-sway {
-  0%, 100% { transform: skewX(3deg); }
-  60% { transform: skewX(-6deg) scaleY(1.04); }
 }
 
 @keyframes hero-lift {

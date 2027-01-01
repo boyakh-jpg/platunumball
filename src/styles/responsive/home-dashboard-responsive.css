@@ -64,7 +64,8 @@ html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
 
 .home-court-art {
   position: absolute;
-  inset: 0;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: calc(-1 * var(--ui-page-hero-padding)) 0 calc(-1 * var(--space-10));
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -77,11 +78,11 @@ html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
   inset-block-start: 0;
   inset-inline-end: 0;
   width: min(55%, 388px);
-  mask-image: linear-gradient(to bottom, currentColor 69%, transparent 100%);
+  height: 100%;
 }
 
 .home-court-shot {
-  transform: translate(162px, 65px);
+  transform: translate(164px, 65px) scale(.88);
 }
 
 .home-court-spin {
@@ -89,7 +90,7 @@ html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
 }
 
 .home-court-net {
-  transform-origin: 341px 113px;
+  transform-origin: 330px 150px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -110,24 +111,23 @@ html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
   }
 }
 
-/* Start on the rising part of the arc. The ball clears the front rim at 56%. */
+/* The ball crosses the rim at (330, 112), then drops through the net. */
 @keyframes home-court-shot {
-  0%, 100% { transform: translate(162px, 65px) scale(1); }
-  10% { transform: translate(197px, 55px) scale(.98); }
-  20% { transform: translate(232px, 53px) scale(.96); }
-  30% { transform: translate(267px, 59px) scale(.94); }
-  40% { transform: translate(299px, 74px) scale(.92); }
-  50% { transform: translate(327px, 99px) scale(.9); }
-  56% { transform: translate(340px, 121px) scale(.88); }
-  62% { transform: translate(350px, 150px) scale(.87); }
-  68% { transform: translate(358px, 188px) scale(.86); }
-  74% { transform: translate(364px, 234px) scale(.85); }
-  76% { transform: translate(366px, 251px) scale(.85); }
-  77% { transform: translate(50px, 165px) scale(1.06); }
-  84% { transform: translate(91px, 116px) scale(1.04); }
-  92% { transform: translate(130px, 82px) scale(1.02); }
-  0%, 66%, 88%, 100% { opacity: 1; }
-  74%, 77% { opacity: 0; }
+  0%, 100% { transform: translate(164px, 65px) scale(.88); }
+  10% { transform: translate(200px, 49px) scale(.85); }
+  20% { transform: translate(236px, 44px) scale(.82); }
+  30% { transform: translate(271px, 51px) scale(.79); }
+  40% { transform: translate(301px, 69px) scale(.76); }
+  50% { transform: translate(324px, 97px) scale(.74); }
+  54% { transform: translate(330px, 112px) scale(.74); }
+  61% { transform: translate(334px, 146px) scale(.74); }
+  68% { transform: translate(335px, 188px) scale(.74); }
+  76% { transform: translate(338px, 246px) scale(.74); }
+  77% { transform: translate(62px, 156px) scale(.96); }
+  84% { transform: translate(99px, 114px) scale(.93); }
+  92% { transform: translate(133px, 85px) scale(.9); }
+  0%, 69%, 89%, 100% { opacity: 1; }
+  76%, 77% { opacity: 0; }
 }
 
 @keyframes home-court-spin {
@@ -136,10 +136,10 @@ html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
 }
 
 @keyframes home-court-swish {
-  0%, 56%, 90%, 100% { transform: none; }
-  67% { transform: skewX(8deg) scale(1.12, 1.16); }
-  74% { transform: skewX(-5deg) scale(.94, .97); }
-  82% { transform: skewX(2deg) scale(1.02, 1.04); }
+  0%, 58%, 90%, 100% { transform: none; }
+  70% { transform: skewX(6deg) scaleY(1.08); }
+  77% { transform: skewX(-3deg) scaleY(.96); }
+  83% { transform: skewX(1deg) scaleY(1.02); }
 }
 
 @keyframes home-court-print {
@@ -151,6 +151,8 @@ html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
     justify-self: stretch;
     width: 100%;
     position: relative;
+    grid-area: auto;
+    inset: auto;
     z-index: auto;
     height: clamp(106px, 41cqi, 146px);
     margin-block-start: calc(-1 * var(--ui-page-hero-padding));
@@ -161,7 +163,6 @@ html[data-theme="light"] .rank-home .rank-summary-grid .home-rank-board-head {
     width: min(100%, 370px);
     inset-inline-end: 50%;
     transform: translateX(50%);
-    mask-image: linear-gradient(to bottom, currentColor 56%, transparent 84%);
   }
 }
 
