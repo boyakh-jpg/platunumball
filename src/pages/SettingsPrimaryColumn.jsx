@@ -149,21 +149,21 @@ export default function SettingsPrimaryColumn({ controller }) {
               renderItem={renderFavoriteSearchItem}
             />
             {favoriteActionError ? <small role="status" className="form-warning">{favoriteActionError}</small> : null}
-            <div className="ui-choice-group favorite-type-grid ui-design-borderless-list ui-design-borderless-surface">
+            <div className="ui-choice-group favorite-type-grid ui-design-borderless-surface" role="group" aria-label="즐겨찾기 종류">
               {Object.entries(favoriteListConfig).map(([type, config]) => (
                 <button
                   key={type}
                   type="button"
                   className={favoriteListType === type ? "ui-choice-tile active" : "ui-choice-tile"}
                   aria-pressed={favoriteListType === type}
-                  onClick={() => setFavoriteListType((current) => (current === type ? "" : type))}
+                  onClick={() => setFavoriteListType(type)}
                 >
                   <span>{config.label}</span>
                   <strong>{config.count}/10</strong>
                 </button>
               ))}
             </div>
-            {favoriteListType ? (
+            {favoriteListConfig[favoriteListType].items.length ? (
               <div className="favorite-chip-list">
                 {favoriteListType === "player" ? favoritePlayers.map((player) => (
                   <div key={player.id} className="favorite-mini-row">
@@ -201,9 +201,14 @@ export default function SettingsPrimaryColumn({ controller }) {
                     <Button type="button" size="sm" variant="secondary" disabled={Boolean(favoriteActionPendingKey)} onClick={() => { void toggleFavoriteItem("referee", app.actions.toggleFavoriteReferee, referee); }}>{favoriteActionPendingKey === `referee:${referee.id}` ? "저장 중" : "해제"}</Button>
                   </div>
                 )) : null}
-                {favoriteListConfig[favoriteListType]?.count ? null : <em>{favoriteListConfig[favoriteListType]?.label} 즐겨찾기 없음</em>}
               </div>
-            ) : null}
+            ) : (
+              <div className="ui-empty-state-compact" role="status">
+                {favoriteListConfig[favoriteListType].count
+                  ? "저장한 항목을 지금은 표시할 수 없습니다."
+                  : `저장한 ${favoriteListConfig[favoriteListType].label} 즐겨찾기가 없습니다.`}
+              </div>
+            )}
           </Card>
 
           <ExternalNotificationSettingsCard app={app} discordLinked={discordLinked} />

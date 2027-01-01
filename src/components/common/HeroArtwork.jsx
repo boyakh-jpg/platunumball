@@ -215,11 +215,13 @@ function Whistle({ dots, hatch }) {
         <path d="M378 35l-1-14m34 8 5-12m127 50 35-6m-28 32 57 8" strokeWidth="1.8" />
       </g>
       <g className="hero-art__cord">
-        <path d="M337 134C269 198 217 45 137 104S186 205 241 96 128 27 65 65" strokeWidth="10" />
-        <path d="M337 134C269 198 217 45 137 104S186 205 241 96 128 27 65 65" stroke={orange} strokeWidth="5" />
-        <path d="M337 134C269 198 217 45 137 104S186 205 241 96 128 27 65 65" stroke={paper} strokeWidth="2" strokeDasharray="2 6" />
-        <path d="M220 97q16 9 29 19" strokeWidth="11" />
-        <path d="M217 95q16 9 35 23" stroke={orange} strokeWidth="5" />
+        {["M337 134C269 198 217 45 137 104", "M137 104C57 163 186 205 241 96S128 27 65 65"].map((d) => (
+          <g key={d}>
+            <path d={d} strokeWidth="10" />
+            <path d={d} stroke={orange} strokeWidth="5" />
+            <path d={d} stroke={paper} strokeWidth="2" strokeDasharray="2 6" />
+          </g>
+        ))}
       </g>
       <g transform="rotate(-13 335 134)" strokeWidth="3.5">
         <ellipse cx="330" cy="133" rx="21" ry="15" strokeWidth="8" />
@@ -249,7 +251,7 @@ export default function HeroArtwork({ motif = "basket", placement = "center" }) 
   const id = useId();
   const Subject = subjects[motif];
 
-  return (
+  const artwork = (
     <svg className={`hero-art hero-art--${placement}`} viewBox="0 0 780 192" aria-hidden="true" focusable="false"
       fill="none" stroke={ink} strokeLinejoin="round" strokeLinecap="round">
       <defs>
@@ -263,4 +265,6 @@ export default function HeroArtwork({ motif = "basket", placement = "center" }) 
       <Subject dots={`url(#${id}-dots)`} hatch={`url(#${id}-hatch)`} />
     </svg>
   );
+  if (placement !== "center" && placement !== "lobby") return artwork;
+  return <div className={`hero-art-slot hero-art-slot--${placement}`} aria-hidden="true">{artwork}</div>;
 }

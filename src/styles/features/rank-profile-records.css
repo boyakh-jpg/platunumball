@@ -408,6 +408,7 @@
   white-space: nowrap;
 }
 .match-record-meta__label {
+  flex: none;
   display: inline;
   font: inherit;
   white-space: nowrap;

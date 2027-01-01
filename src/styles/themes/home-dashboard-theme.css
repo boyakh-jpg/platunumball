@@ -264,11 +264,8 @@ body {
   box-shadow: none;
   backdrop-filter: none;
 }
-.segmented-control button,
-.favorite-type-grid button {
-  border: 0;
+.segmented-control button {
   border-radius: 0;
-  background: transparent;
   box-shadow: none;
 }
 .home-search-box {

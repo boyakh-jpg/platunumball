@@ -3,6 +3,8 @@ import { ADMIN_GRADE_META } from "./adminPolicy.js";
 
 export const APP_NOTIFICATION_PATH = "/app/notifications";
 export const APP_SETTINGS_PATH = "/app/settings";
+export const APP_PROFILE_PATH = "/app/profile";
+export const PROFILE_AFFILIATION_ID = "affiliation";
 const APP_TEAMS_PATH = "/app/teams";
 const APP_MATCHING_PATH = "/app/recruiting";
 const APP_CREATE_PATH = "/app/create";
@@ -18,7 +20,7 @@ export const HOME_RECORD_LINKS = Object.freeze([
 ]);
 
 export const MY_NAVIGATION_ITEMS = Object.freeze([
-  { to: "/app/profile", labelKey: "myProfile", icon: UserRound },
+  { to: APP_PROFILE_PATH, labelKey: "myProfile", icon: UserRound },
   { to: APP_TEAMS_PATH, labelKey: "myTeams", icon: UsersRound },
 ]);
 

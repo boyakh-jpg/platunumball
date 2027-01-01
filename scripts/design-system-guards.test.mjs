@@ -279,7 +279,8 @@ test("앱은 공용 섹션 표면을 사용하고 비교 데모만 두 CSS를 �
   assert.match(createMatchPageSource, /create-public-note ui-design-borderless-surface/);
   assert.match(matchCreationWizardSource, /match-creation-summary-grid ui-design-borderless-list/);
   assert.match(matchCreationWizardSource, /match-creation-validation-list is-error ui-design-borderless-surface/);
-  assert.match(pageSources.settings, /favorite-type-grid ui-design-borderless-list ui-design-borderless-surface/);
+  assert.match(pageSources.settings, /ui-choice-group favorite-type-grid ui-design-borderless-surface" role="group" aria-label="즐겨찾기 종류"/);
+  assert.doesNotMatch(pageSources.settings, /favorite-type-grid[^"]*ui-design-borderless-list/);
   assert.equal(count(settingsSource, "ui-design-choice-list"), 3);
   assert.match(pageSources.teams, /my-team-list ui-design-borderless-list/);
   assert.match(teamsSource, /favorite-search-label ui-field-span-all/);
@@ -1735,6 +1736,7 @@ test("page heroes keep shared structure and useful copy without implementation t
     read("src/pages/ProfileAchievements.jsx"),
     read("src/pages/Notifications.jsx"),
     read("src/pages/AdminPageView.jsx"),
+    read("src/pages/Affiliations.jsx"),
     pageSources.settings,
     pageSources.matches,
     appSource,
@@ -1760,7 +1762,6 @@ test("page heroes keep shared structure and useful copy without implementation t
     courtDetailSource,
     entityProfileHeroSource,
     read("src/components/match/CreateMatchLayout.jsx"),
-    read("src/pages/Affiliations.jsx"),
     read("src/pages/Recorder.jsx"),
     read("src/pages/RefereeRulebook.jsx"),
     read("src/pages/Signup.jsx"),

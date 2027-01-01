@@ -12,6 +12,7 @@ import ProfileIconDialog from "../components/profile/ProfileIconDialog.jsx";
 import ProfileNavigation from "../components/profile/ProfileNavigation.jsx";
 import MyNavigation from "../components/profile/MyNavigation.jsx";
 import AffiliationEditor from "../components/profile/AffiliationEditor.jsx";
+import { PROFILE_AFFILIATION_ID } from "../lib/appNavigation.js";
 import ProgressionChecklist from "../components/rating/ProgressionChecklist.jsx";
 import RatingCard from "../components/rating/RatingCard.jsx";
 import ShareCard from "../components/share/ShareCard.jsx";
@@ -117,6 +118,11 @@ export default function Profile({ app }) {
 
   useEffect(() => {
     setIconDialogOpen(location.hash === "#icons");
+    if (location.hash === `#${PROFILE_AFFILIATION_ID}`) {
+      const editor = document.getElementById(PROFILE_AFFILIATION_ID);
+      editor?.focus({ preventScroll: true });
+      editor?.scrollIntoView({ block: "center" });
+    }
   }, [location.hash]);
 
   const closeIconDialog = () => {

@@ -348,18 +348,8 @@
   display: grid;
   min-width: 0;
   gap: var(--space-1);
-  border: var(--ui-stroke-width) solid var(--line);
-  border-radius: var(--radius-xs);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-  cursor: pointer;
-  padding: 8px 6px;
+  padding: var(--space-3) var(--space-2);
   text-align: center;
-}
-
-.favorite-type-grid button.active {
-  border-color: rgba(70, 224, 182, 0.5);
-  background: rgba(70, 224, 182, 0.12);
 }
 
 .favorite-type-grid span,

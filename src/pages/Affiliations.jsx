@@ -1,10 +1,12 @@
-import HeroArtwork from "../components/common/HeroArtwork.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import Card from "../components/common/Card.jsx";
 import Badge from "../components/common/Badge.jsx";
 import BasketballLoader from "../components/common/BasketballLoader.jsx";
 import Button from "../components/common/Button.jsx";
 import NameReportForm from "../components/common/NameReportForm.jsx";
+import { PageHeader } from "../components/common/PageFrame.jsx";
+import { APP_PROFILE_PATH, PROFILE_AFFILIATION_ID } from "../lib/appNavigation.js";
 import { AFFILIATION_TYPES } from "../lib/constants.js";
 import { AFFILIATION_TYPE, getAffiliationMemberCount } from "../lib/affiliations.js";
 import { isSupabaseConfigured } from "../lib/supabase.js";
@@ -76,13 +78,7 @@ export default function Affiliations({ app }) {
 
   return (
     <div className="page-stack">
-      <header className="page-header ui-page-hero ui-design-app-hero">
-        <div className="ui-page-hero__copy">
-          <p className="eyebrow">Affiliations</p>
-          <h1>소속별 랭킹</h1>
-        </div>
-        <HeroArtwork motif="trophy" placement="side" />
-      </header>
+      <PageHeader title="소속별 랭킹" motif="trophy" />
 
       {directoryLoadState === "error" ? (
         <Card className="section-card">
@@ -92,7 +88,13 @@ export default function Affiliations({ app }) {
       ) : null}
       {directoryLoading ? <BasketballLoader label="소속 순위 불러오는 중" /> : null}
 
-      {rankedAffiliations.length ? <><section className="affiliation-challenge-grid">
+      {directoryLoadState === "loaded" && !challengeRows.length && !app.currentUser.affiliationId && !app.currentUser.affiliationName ? (
+        <div className="ui-action-row">
+          <span>소속을 등록하고 순위를 확인하세요.</span>
+          <Button as={Link} to={`${APP_PROFILE_PATH}#${PROFILE_AFFILIATION_ID}`} variant="secondary" size="sm">소속 설정</Button>
+        </div>
+      ) : null}
+      {challengeRows.length ? <section className="affiliation-challenge-grid">
         <Card className="section-card affiliation-focus-card">
           <div className="section-title-row">
             <div>
@@ -140,9 +142,9 @@ export default function Affiliations({ app }) {
             ))}
           </div>
         </Card>
-      </section>
+      </section> : null}
 
-      <section className="card-grid">
+      {rankedAffiliations.length ? <section className="card-grid">
         {rankedAffiliations.map((affiliation) => (
           <Card key={affiliation.id} className="affiliation-card">
             <div className="section-title-row">
@@ -155,7 +157,11 @@ export default function Affiliations({ app }) {
             <div className="stat-strip">
               <span><strong>{affiliation.wins}</strong>승</span>
               <span><strong>{affiliation.losses}</strong>패</span>
-              <span><strong>{affiliation.type === AFFILIATION_TYPE ? getAffiliationMemberCount(affiliation) : Math.round((affiliation.wins / Math.max(1, affiliation.wins + affiliation.losses)) * 100)}</strong>{affiliation.type === AFFILIATION_TYPE ? "명" : "% 승률"}</span>
+              {affiliation.type === AFFILIATION_TYPE ? (
+                <span><strong>{getAffiliationMemberCount(affiliation)}</strong>명</span>
+              ) : (
+                <span><strong>{Math.round((affiliation.wins / Math.max(1, affiliation.wins + affiliation.losses)) * 100)}%</strong>승률</span>
+              )}
             </div>
             {affiliation.type === AFFILIATION_TYPE ? (
               <div className="affiliation-report-control">
@@ -173,7 +179,7 @@ export default function Affiliations({ app }) {
             ) : null}
           </Card>
         ))}
-      </section></> : null}
+      </section> : null}
       {directoryLoadState === "loaded" && !rankedAffiliations.length ? <div className="ui-empty-state-compact">표시할 소속 순위가 없습니다.</div> : null}
     </div>
   );

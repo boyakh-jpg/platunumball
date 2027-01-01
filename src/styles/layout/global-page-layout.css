@@ -325,7 +325,7 @@ html[data-theme] .app-main .arena-hero-stats strong {
 }
 @container (max-width: 840px) {
   html[data-theme] .app-main :is(.arena-recruit-hero) {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: max-content minmax(0, 1fr) auto;
     min-height: var(--ui-page-hero-min-height-mobile);
     gap: var(--ui-action-gap);
   }

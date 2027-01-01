@@ -13,6 +13,10 @@
 }
 
 /* Printed line work is placed in the clear space of each header. */
+.hero-art-slot {
+  display: contents;
+}
+
 .hero-art {
   position: absolute;
   z-index: -1;
@@ -115,28 +119,50 @@
 }
 
 @container (max-width: 840px) {
+  .hero-art-slot {
+    display: block;
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    flex: 1 1 0;
+    min-width: 0;
+    margin-inline-start: var(--ui-action-gap);
+    height: min(16vw, 5rem);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-art-slot--lobby {
+    grid-row: 1;
+    grid-column: 2;
+    height: var(--ui-button-touch-height);
+  }
+
+  .hero-art--center,
   .hero-art--lobby {
-    top: 28%;
-    left: 47%;
-    height: 48%;
+    top: 50%;
+    left: 50%;
+    height: min(100%, 38cqi);
     opacity: 0.4;
+  }
+}
+
+@container (max-width: 2rem) {
+  .hero-art--center,
+  .hero-art--lobby {
+    display: none;
   }
 }
 
 @media (max-width: 620px) {
   .hero-art--side {
-    top: 34%;
-    left: 85%;
-  }
-
-  .hero-art--center {
-    left: 37%;
-    height: 15vw;
+    left: 89%;
+    height: 11vw;
   }
 
   .hero-art--lead {
-    left: 15%;
-    height: 14vw;
+    left: 12%;
+    height: 10vw;
     opacity: 0.32;
   }
 
@@ -144,12 +170,6 @@
     left: 78%;
     height: 24vw;
     opacity: 0.16;
-  }
-
-  .hero-art--lobby {
-    left: 45%;
-    height: 13vw;
-    opacity: 0.28;
   }
 
   .hero-art--panel {

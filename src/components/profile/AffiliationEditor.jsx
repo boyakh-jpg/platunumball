@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import Badge from "../common/Badge.jsx";
 import Button from "../common/Button.jsx";
 import Card from "../common/Card.jsx";
+import { PROFILE_AFFILIATION_ID } from "../../lib/appNavigation.js";
 import SearchPicker from "../common/SearchPicker.jsx";
 import {
   AFFILIATION_TYPE,
@@ -79,7 +80,7 @@ export default function AffiliationEditor({ user, affiliations = [], actions }) 
   };
 
   return (
-    <Card className="section-card profile-affiliation-card">
+    <Card id={PROFILE_AFFILIATION_ID} tabIndex={-1} className="section-card profile-affiliation-card">
       <div className="section-title-row">
         <div>
           <h2>소속</h2>

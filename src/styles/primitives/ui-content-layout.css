@@ -568,28 +568,32 @@ html[data-theme] .ui-design-host {
 html[data-theme] .ui-design-host :is(.ui-design-hero, .ui-design-image-feature) {
   isolation: isolate;
   overflow: hidden;
+  min-height: 430px;
   border: 0;
   border-radius: var(--ui-radius-md);
   background:
     var(--ui-design-media, var(--bg-court))
-    var(--ui-design-media-position, var(--hero-bg-position)) /
-    var(--hero-bg-size) no-repeat,
-    var(--rb-bg-3);
+    var(--ui-design-media-position, var(--hero-bg-position-court)) /
+    var(--hero-bg-size) no-repeat var(--court-ink);
+  background-blend-mode: normal;
+  padding: var(--ui-page-hero-padding);
   box-shadow: none;
   filter: none;
 }
 
-html[data-theme] .ui-design-host .ui-design-hero {
-  min-height: 430px;
-  padding: var(--page-hero-padding);
-}
-
 html[data-theme] .ui-design-host .ui-design-image-feature {
   min-height: 360px;
-  padding: var(--page-hero-padding);
 }
 
-html[data-theme] .ui-design-host :is(.ui-design-hero, .ui-design-image-feature)::before,
+html[data-theme="light"] .ui-design-host :is(.ui-design-hero, .ui-design-image-feature)::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--ui-image-scrim);
+  content: "";
+  pointer-events: none;
+}
+
 html[data-theme] .ui-design-host :is(.ui-design-hero, .ui-design-image-feature)::after {
   display: none;
   content: none;
@@ -597,8 +601,8 @@ html[data-theme] .ui-design-host :is(.ui-design-hero, .ui-design-image-feature):
 
 html[data-theme] .ui-design-host .ui-design-hero h1 {
   color: var(--ui-image-hero-title-color);
-  font-size: var(--ui-page-hero-title-size);
-  line-height: var(--ui-page-hero-title-line-height);
+  font-size: var(--hero-title-size);
+  line-height: var(--hero-title-line-height);
   text-shadow: var(--ui-image-hero-title-shadow);
 }
 
@@ -609,7 +613,7 @@ html[data-theme] .ui-design-host .ui-design-image-feature h2 {
   text-shadow: var(--ui-image-hero-title-shadow);
 }
 
-html[data-theme] .ui-design-host :is(.ui-design-hero, .ui-design-image-feature) :is(p, small, span) {
+html[data-theme] .ui-design-host :is(.ui-design-hero, .ui-design-image-feature) :is(p, small, .ui-design-stat-strip > span) {
   color: var(--ui-image-hero-copy-color);
   text-shadow: var(--ui-image-hero-copy-shadow);
 }
@@ -724,18 +728,18 @@ html[data-theme] .ui-design-host .ui-design-list > * {
     min-height: var(--ui-page-hero-min-height-mobile);
   }
 
-  html[data-theme] .ui-design-host .ui-design-hero {
+  html[data-theme] .ui-design-host :is(.ui-design-hero, .ui-design-image-feature) {
     min-height: 360px;
-    padding: var(--page-hero-padding-mobile);
+    padding: var(--page-gutter-mobile);
+    background-position: var(--ui-design-media-position-mobile, var(--ui-design-media-position, var(--hero-bg-position-court)));
   }
 
   html[data-theme] .ui-design-host .ui-design-image-feature {
     min-height: 320px;
-    padding: var(--page-hero-padding-mobile);
   }
 
   html[data-theme] .ui-design-host .ui-design-hero h1 {
-    font-size: var(--ui-page-hero-title-size-mobile);
+    font-size: var(--hero-title-size-mobile);
   }
 
   html[data-theme] .ui-design-host .ui-design-image-feature h2 {

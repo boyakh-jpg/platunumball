@@ -9,7 +9,7 @@ import { isEligibleReferee } from "../lib/matchUtils.js";
 
 export default function useSettingsFavorites({ app, registeredCourts }) {
   const [favoriteQuery, setFavoriteQuery] = useState("");
-  const [favoriteListType, setFavoriteListType] = useState("");
+  const [selectedFavoriteType, setFavoriteListType] = useState(null);
   const [favoriteActionPendingKey, setFavoriteActionPendingKey] = useState("");
   const [favoriteActionError, setFavoriteActionError] = useState("");
   const [favoriteSearchResetKey, setFavoriteSearchResetKey] = useState(0);
@@ -25,11 +25,14 @@ export default function useSettingsFavorites({ app, registeredCourts }) {
     .map((userId) => app.state.users.find((item) => item.id === userId))
     .filter((user) => user && isEligibleReferee(user, REFEREE_TRUST_MIN, app.state.settings?.refereeAppointments));
   const favoriteListConfig = {
-    player: { label: "프로필", count: favoritePlayerIds.length },
-    team: { label: "팀", count: favoriteTeamIds.length },
-    court: { label: "구장", count: favoriteCourtIds.length },
-    referee: { label: "심판", count: favoriteRefereeIds.length },
+    player: { label: "프로필", count: favoritePlayerIds.length, items: favoritePlayers },
+    team: { label: "팀", count: favoriteTeamIds.length, items: favoriteTeams },
+    court: { label: "구장", count: favoriteCourtIds.length, items: favoriteCourts },
+    referee: { label: "심판", count: favoriteRefereeIds.length, items: favoriteReferees },
   };
+  const favoriteListType = selectedFavoriteType
+    ?? Object.keys(favoriteListConfig).find((type) => favoriteListConfig[type].items.length)
+    ?? "player";
   const favoriteSearchIdleItems = [
     ...favoritePlayers.map((item) => ({ ...item, kind: "profile" })),
     ...favoriteTeams.map((item) => ({ ...item, kind: "team" })),
@@ -48,6 +51,7 @@ export default function useSettingsFavorites({ app, registeredCourts }) {
         setFavoriteActionError("즐겨찾기를 저장하지 못했습니다. 다시 시도해 주세요.");
         return false;
       }
+      setFavoriteListType(kind);
       if (clearQuery) {
         setFavoriteQuery("");
         setFavoriteSearchResetKey((current) => current + 1);

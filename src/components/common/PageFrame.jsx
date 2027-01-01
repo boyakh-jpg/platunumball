@@ -17,8 +17,8 @@ export function PageHeader({ title, description, actions, motif }) {
         <h1>{title}</h1>
         {description ? <p>{description}</p> : null}
       </div>
-      {actions ? <div className="ui-action-row ui-page-header__actions">{actions}</div> : null}
       <HeroArtwork motif={motif} placement={actions ? "center" : "side"} />
+      {actions ? <div className="ui-action-row ui-page-header__actions">{actions}</div> : null}
     </header>
   );
 }

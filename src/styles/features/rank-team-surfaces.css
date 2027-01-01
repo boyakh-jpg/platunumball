@@ -1,5 +1,4 @@
-.rank-stat-grid,
-.stat-strip {
+.rank-stat-grid {
   grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
 }
 
