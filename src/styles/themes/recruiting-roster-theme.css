@@ -299,6 +299,10 @@ html[data-theme="light"] .arena-hero-panel {
   mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 48%) 36% 64%, transparent);
 }
 
+.arena-room-party-charges {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Each slot owns the gap to its next teammate. The B row runs right to left. */
   :where(.team-b) .arena-room-party-group {
@@ -314,13 +318,49 @@ html[data-theme="light"] .arena-hero-panel {
     --party-group-delay: -2.39s;
   }
 
-  .arena-room-party-group > :where(.arena-room-player-slot-wrap:not(:last-child))::before,
-  .arena-room-party-group > :where(.arena-room-player-slot-wrap:not(:last-child))::after {
-    content: "";
+  :where(.arena-room-player-slot-wrap:not(:last-child)) > .arena-room-party-charges {
+    --party-delay: calc(var(--party-side-delay, 0s) + var(--party-row-delay, 0s) + var(--party-group-delay, 0s) + var(--arc-delay, -1.47s));
+    display: block;
     position: absolute;
     pointer-events: none;
     top: var(--party-link-y);
     left: var(--party-gap-center, calc(100% + var(--room-slot-gap) / 2));
+    width: 0;
+    height: 0;
+  }
+
+  .arena-room-party-charges::before {
+    content: "";
+    position: absolute;
+    translate: -50% -50%;
+    width: 40px;
+    height: 18px;
+    scale: .65;
+    background: linear-gradient(transparent, var(--rb-orange-2) 35% 65%, transparent);
+    opacity: 0;
+    animation: room-party-discharge var(--arc-period, 12.8s) step-end infinite;
+    animation-delay: var(--party-delay);
+  }
+
+  /* Each source emits a pair of motes on independent clocks, even between flashes. */
+  .arena-room-party-charges > i {
+    position: absolute;
+    top: 0;
+  }
+
+  .arena-room-party-charges > i:nth-child(1) { left: -12px; --drift: -2px; --rise: -6px; --life: 3.8s; --phase: -1.2s; }
+  .arena-room-party-charges > i:nth-child(2) { left: -9px; --drift: 1px; --rise: -8px; --life: 4.5s; --phase: -3.4s; }
+  .arena-room-party-charges > i:nth-child(3) { left: -5px; --drift: -3px; --rise: -7px; --life: 3.3s; --phase: -.5s; }
+  .arena-room-party-charges > i:nth-child(4) { left: -2px; --drift: -1px; --rise: -9px; --life: 4.1s; --phase: -2.6s; }
+  .arena-room-party-charges > i:nth-child(5) { left: 1px; --drift: 2px; --rise: -6px; --life: 3.6s; --phase: -1.9s; }
+  .arena-room-party-charges > i:nth-child(6) { left: 4px; --drift: -2px; --rise: -8px; --life: 4.8s; --phase: -.2s; }
+  .arena-room-party-charges > i:nth-child(7) { left: 8px; --drift: 3px; --rise: -7px; --life: 4.3s; --phase: -2.1s; }
+  .arena-room-party-charges > i:nth-child(8) { left: 11px; --drift: 1px; --rise: -5px; --life: 3.1s; --phase: -.8s; }
+
+  .arena-room-party-charges > i::before,
+  .arena-room-party-charges > i::after {
+    content: "";
+    position: absolute;
     translate: -50% -50%;
     width: var(--ui-stroke-width);
     height: var(--ui-stroke-width);
@@ -328,70 +368,69 @@ html[data-theme="light"] .arena-hero-panel {
     background: var(--rb-orange-2);
     box-shadow: 0 0 var(--ui-stroke-width) var(--rb-orange-2);
     opacity: 0;
-    animation: room-party-charge var(--charge-period, 12.8s) linear infinite;
-    animation-delay: calc(var(--party-side-delay, 0s) + var(--party-row-delay, 0s) + var(--party-group-delay, 0s) + var(--charge-delay, -1.47s) + var(--charge-offset, 0s));
+    animation: room-party-charge var(--life) linear infinite;
+    animation-delay: calc(var(--party-delay) + var(--phase));
   }
 
-  .arena-room-party-group > :where(.arena-room-player-slot-wrap:not(:last-child))::after {
-    --charge-offset: -2.63s;
-    animation-duration: calc(var(--charge-period, 12.8s) + 1.9s);
+  .arena-room-party-charges > i::after {
     scale: -1;
+    animation-duration: calc(var(--life) + .47s);
+    animation-delay: calc(var(--party-delay) + var(--phase) - 1.37s);
   }
 
   .arena-room-party-group > :where(:nth-child(even)) {
-    --charge-period: 14.3s;
-    --charge-delay: -8.36s;
+    --arc-period: 14.3s;
+    --arc-delay: -8.36s;
   }
 
   .arena-room-party-group > :where(:nth-child(3n)) {
-    --charge-period: 11.7s;
-    --charge-delay: -5.04s;
+    --arc-period: 11.7s;
+    --arc-delay: -5.04s;
   }
 
   .arena-room-party-group > :where(:nth-child(4n)) {
-    --charge-period: 13.6s;
-    --charge-delay: -10.85s;
+    --arc-period: 13.6s;
+    --arc-delay: -10.85s;
   }
 }
 
-/* Reset the origin only while invisible so no light travels along the line. */
-@keyframes room-party-charge {
-  0%, 100% {
-    opacity: 0;
-    transform: translate(-4px, 0);
+/* Tapered outlines share a 40 × 18 coordinate system. The vertical fade softens the stray tips. */
+@keyframes room-party-discharge {
+  0%, 49.7% {
+    opacity: .48;
+    clip-path: path("M1 9 10 8 14 10.5 21 5 19 10 26 7 31 9.6 39 9 31 10 26 7.7 18 11 19.7 6.8 14 11.3 10 8.5Z M14 11 12 14 8 16 11.7 13.7 13.6 10.8Z");
   }
-  4% {
-    opacity: .52;
-    transform: translate(-4.5px, -2px);
+  0.55%, 74.2% {
+    opacity: .39;
+    clip-path: path("M5 9 12 10 17 7 21 11.7 29 8 37 9 29 8.5 20.8 12.5 17 7.7 12 10.6Z M17 7.5 14 4 16 4.3 12 1 16.9 4.7 14.9 4.5 17.5 7.5Z");
   }
-  18% {
-    opacity: 0;
-    transform: translate(-3px, -7px);
+  1.85%, 33.94% {
+    opacity: .34;
+    clip-path: path("M12 9 20 7.5 23 9.5 28 5 27 7 34 9 26.4 7.3 27 6.3 23 10.2 20 8Z M28 5 31 4 32 1 31.3 4.3 27.7 5.6Z");
   }
-  31% {
-    opacity: 0;
-    transform: translate(5px, 0);
-  }
-  34% {
+  14%, 51.03% {
     opacity: .42;
-    transform: translate(4px, 1.5px);
+    clip-path: path("M3 9 11 6 15 9 22 8 27 11.5 36 9 27 12 22 8.6 15 9.6 11 6.7Z M27 11.5 28 14 26 13 30 17 25 12.3 27.4 13.3 26.5 11.6Z");
   }
-  45% {
+  33.4%, 86.5% {
+    opacity: .5;
+    clip-path: path("M2 9 9 10.8 18 6 22 9 26 8.2 29 10 38 9 29 10.5 26 8.8 22 9.7 18 6.8 9 11.4Z M17.8 6.5 20 3 23 4 26 1 23 4.4 20.2 3.5 18.4 6.5Z");
+  }
+  74.7% {
+    opacity: .38;
+    clip-path: path("M6 9 12 8 17 12 16 9.4 23 7 30 9 23 7.6 17 9.8 18 13.5 12 8.6Z M17 12 13 13 11 16 12.8 12.7 16.6 11.6Z");
+  }
+  1%, 2.28%, 14.52%, 34.39%, 50.17%, 51.73%, 75.24%, 87.15%, 100% {
     opacity: 0;
-    transform: translate(2px, 5px);
+    clip-path: none;
   }
-  69% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  74% {
-    opacity: .47;
-    transform: translate(1.5px, -2.5px);
-  }
-  85% {
-    opacity: 0;
-    transform: translate(3px, -6px);
-  }
+}
+
+@keyframes room-party-charge {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  16% { opacity: .38; }
+  44% { opacity: .24; }
+  85% { opacity: 0; transform: translate(var(--drift), var(--rise)); }
 }
 
 .arena-room-player-slot .arena-position-avatar-tier {

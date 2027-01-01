@@ -46,6 +46,12 @@ export function shouldAutoScrollRoomChat(initialized, nearBottom) {
   return !initialized || nearBottom;
 }
 
+const partyCharges = (
+  <span className="arena-room-party-charges" aria-hidden="true">
+    {Array.from({ length: 8 }, (_, index) => <i key={index} />)}
+  </span>
+);
+
 export function SideRoster({
   sideName,
   side,
@@ -88,7 +94,7 @@ export function SideRoster({
     activeSlots.some(({ playerId }) => playerId === hostPlayerId)
     || (side.fillSlots ?? []).some(({ playerId }) => playerId === hostPlayerId)
   ) ? "" : sideLeaderId;
-  const renderActiveSlot = ({ entry, playerId, user }) => {
+  const renderActiveSlot = ({ entry, playerId, user }, index, slots) => {
     const teamName = getRoomSlotTeamName(entry, teams);
     const isSelfSlot = playerId === currentUserId;
     const canOpenAction = Boolean(onSelfSlotAction) && (isSelfSlot || Boolean(canManageEntry?.(entry)));
@@ -108,7 +114,9 @@ export function SideRoster({
         onSelfAction={canOpenAction ? (event) => onSelfSlotAction?.(sideName, false, playerId, entry.id, event) : null}
         contactContext={contactContext}
         resolveContact={resolveContact}
-      />
+      >
+        {slots?.[index + 1] && partyCharges}
+      </PlayerRoomSlot>
     );
   };
   return (
@@ -206,7 +214,7 @@ export function ReserveLine({
     };
   });
   const reserveSlotGroups = groupPartySlots(reserveSlots);
-  const renderReserveSlot = ({ candidate, entry }) => {
+  const renderReserveSlot = ({ candidate, entry }, index, slots) => {
     const user = userById[candidate.playerId];
     if (!user) return null;
     const isSelfSlot = candidate.playerId === currentUserId;
@@ -226,7 +234,9 @@ export function ReserveLine({
         onSelfAction={canOpenAction ? (event) => onSelfSlotAction?.(sideName, true, candidate.playerId, candidate.entryId, event) : null}
         contactContext={contactContext}
         resolveContact={resolveContact}
-      />
+      >
+        {slots?.[index + 1] && partyCharges}
+      </PlayerRoomSlot>
     );
   };
   return (
