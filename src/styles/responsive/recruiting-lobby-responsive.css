@@ -285,13 +285,17 @@ html[data-theme="light"] .arena-recruit-page > .arena-queue-controls > .arena-fi
   min-block-size: var(--room-slot-height);
 }
 .arena-lobby-modal .arena-room-slot-row {
-  grid-auto-columns: minmax(72px, 72px);
-  grid-auto-flow: column;
-  grid-template-columns: none;
   inline-size: calc(100% + 36px);
   min-inline-size: 0;
   max-width: none;
-  justify-content: start;
+}
+@media (width > 720px) {
+  .arena-lobby-modal .arena-room-slot-row {
+    grid-auto-columns: minmax(72px, 72px);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    justify-content: start;
+  }
 }
 .arena-lobby-modal .arena-lobby-team-panel.team-b .arena-room-slot-row {
   justify-content: start;

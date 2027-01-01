@@ -282,45 +282,99 @@ html[data-theme="light"] .arena-hero-panel {
 
 /* 2026-07-01 final party line and avatar crop tuning. */
 
+.arena-room-party-group {
+  --party-link-y: calc(var(--ui-stroke-width) + var(--room-slot-padding-y) + var(--room-slot-avatar-row) / 2);
+}
+
 .arena-room-party-group::after {
-  --party-link-height: var(--ui-stroke-width-strong);
-  --party-link-fade: linear-gradient(90deg, transparent, rgb(0 0 0 / 52%) 36% 64%, transparent);
-  top: calc(var(--ui-stroke-width) + var(--room-slot-padding-y) + (var(--room-slot-avatar-row) - var(--party-link-height)) / 2);
+  --party-link-rim: color-mix(in srgb, var(--rb-orange-2) 18%, transparent);
+  top: var(--party-link-y);
   left: calc(var(--room-slot-width) / 2);
   right: calc(var(--room-slot-width) / 2);
+  translate: 0 -50%;
   z-index: 1;
-  height: var(--party-link-height);
+  height: calc(3 * var(--ui-stroke-width-strong));
   border-radius: var(--radius-lg);
-  background-color: var(--rb-orange-2);
-  mask-image: var(--party-link-fade);
+  background: linear-gradient(transparent, var(--party-link-rim) 25%, var(--rb-orange-2) 38% 62%, var(--party-link-rim) 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 48%) 36% 64%, transparent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Each slot owns the gap to its next teammate. The B row runs right to left. */
   :where(.team-b) .arena-room-party-group {
-    --party-arc-offset: -0.87s;
+    --party-gap-center: calc(0% - var(--room-slot-gap) / 2);
+    --party-side-delay: -3.71s;
   }
 
-  .arena-room-party-group::after {
-    /* Each tile spans two avatar gaps. Only the filament changes, never the baseline. */
-    --party-link-height: 14px;
-    --party-gap-count: calc(var(--party-slot-count, 2) - 1);
-    mask-image: var(--party-link-fade), var(--party-arc, none);
-    mask-size: 100% var(--ui-stroke-width-strong), calc(200% / var(--party-gap-count)) 100%;
-    mask-position: center, left center;
-    mask-repeat: no-repeat, repeat-x;
-    animation: room-party-discharge 4s step-end infinite;
-    animation-delay: calc(var(--party-arc-offset, 0s) - var(--party-gap-count) * 0.39s);
+  :where(.arena-room-reserve-row) > .arena-room-party-group {
+    --party-row-delay: -6.12s;
+  }
+
+  .arena-room-party-group:where(:not(:first-child)) {
+    --party-group-delay: -2.39s;
+  }
+
+  .arena-room-party-group > :where(.arena-room-player-slot-wrap:not(:last-child))::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    top: var(--party-link-y);
+    left: var(--party-gap-center, calc(100% + var(--room-slot-gap) / 2));
+    translate: -50% -50%;
+    width: 40px;
+    height: 18px;
+    background: linear-gradient(transparent, var(--rb-orange-2) 35% 65%, transparent);
+    opacity: 0;
+    animation: room-party-discharge var(--arc-period, 12.8s) step-end infinite;
+    animation-delay: calc(var(--party-side-delay, 0s) + var(--party-row-delay, 0s) + var(--party-group-delay, 0s) + var(--arc-delay, -1.47s));
+  }
+
+  .arena-room-party-group > :where(:nth-child(even)) {
+    --arc-period: 14.3s;
+    --arc-delay: -8.36s;
+  }
+
+  .arena-room-party-group > :where(:nth-child(3n)) {
+    --arc-period: 11.7s;
+    --arc-delay: -5.04s;
+  }
+
+  .arena-room-party-group > :where(:nth-child(4n)) {
+    --arc-period: 13.6s;
+    --arc-delay: -10.85s;
   }
 }
 
+/* Tapered outlines in a fixed 40 × 18 gap. The vertical fade softens the stray tips. */
 @keyframes room-party-discharge {
-  0%, 6%, 54% {
-    --party-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round' opacity='.85' d='M15 7 27 6 34 9 39 3 38 8 47 5 52 8 65 7 M34 9 32 11 28 12 M96 7 109 8 116 5 121 10 126 6 134 7 143 7'/%3E%3C/svg%3E");
+  0%, 49.7% {
+    opacity: .48;
+    clip-path: path("M1 9 10 8 14 10.5 21 5 19 10 26 7 31 9.6 39 9 31 10 26 7.7 18 11 19.7 6.8 14 11.3 10 8.5Z M14 11 12 14 8 16 11.7 13.7 13.6 10.8Z");
   }
-  1.5%, 4.75%, 52.5% {
-    --party-arc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 14' preserveAspectRatio='none'%3E%3Cpath fill='none' stroke='currentColor' stroke-width='1.2' stroke-linejoin='round' opacity='.72' d='M16 7 29 8 38 5 43 10 49 6 61 7 M95 7 106 5 114 9 119 3 122 8 130 5 135 8 144 7 M122 8 126 11 132 12'/%3E%3C/svg%3E");
+  0.55%, 74.2% {
+    opacity: .39;
+    clip-path: path("M5 9 12 10 17 7 21 11.7 29 8 37 9 29 8.5 20.8 12.5 17 7.7 12 10.6Z M17 7.5 14 4 16 4.3 12 1 16.9 4.7 14.9 4.5 17.5 7.5Z");
   }
-  2.75%, 7%, 55.25%, 100% { --party-arc: none; }
+  1.85%, 33.94% {
+    opacity: .34;
+    clip-path: path("M12 9 20 7.5 23 9.5 28 5 27 7 34 9 26.4 7.3 27 6.3 23 10.2 20 8Z M28 5 31 4 32 1 31.3 4.3 27.7 5.6Z");
+  }
+  14%, 51.03% {
+    opacity: .42;
+    clip-path: path("M3 9 11 6 15 9 22 8 27 11.5 36 9 27 12 22 8.6 15 9.6 11 6.7Z M27 11.5 28 14 26 13 30 17 25 12.3 27.4 13.3 26.5 11.6Z");
+  }
+  33.4%, 86.5% {
+    opacity: .5;
+    clip-path: path("M2 9 9 10.8 18 6 22 9 26 8.2 29 10 38 9 29 10.5 26 8.8 22 9.7 18 6.8 9 11.4Z M17.8 6.5 20 3 23 4 26 1 23 4.4 20.2 3.5 18.4 6.5Z");
+  }
+  74.7% {
+    opacity: .38;
+    clip-path: path("M6 9 12 8 17 12 16 9.4 23 7 30 9 23 7.6 17 9.8 18 13.5 12 8.6Z M17 12 13 13 11 16 12.8 12.7 16.6 11.6Z");
+  }
+  1%, 2.28%, 14.52%, 34.39%, 50.17%, 51.73%, 75.24%, 87.15%, 100% {
+    opacity: 0;
+    clip-path: none;
+  }
 }
 
 .arena-room-player-slot .arena-position-avatar-tier {
