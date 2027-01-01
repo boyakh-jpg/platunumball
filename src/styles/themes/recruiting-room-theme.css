@@ -50,10 +50,6 @@ html[data-theme="light"] .arena-room-player-slot.self-action:focus-visible {
   object-position: center top;
 }
 
-.arena-room-party-group {
-  --party-link-y: 30px;
-}
-
 html[data-theme="light"] .arena-side-roster .arena-room-player-slot,
 html[data-theme="light"] .arena-room-reserve-row .arena-room-player-slot,
 html[data-theme="light"] .arena-room-party-group > .arena-room-player-slot-wrap .arena-room-player-slot,
@@ -71,12 +67,6 @@ html[data-theme="light"] .arena-room-player-slot.ready {
   box-shadow:
     inset 0 0 18px rgba(33, 138, 95, 0.07),
     0 0 18px rgba(33, 138, 95, 0.1);
-}
-
-@media (max-width: 720px) {
-  .arena-room-party-group {
-    --party-link-y: 25px;
-  }
 }
 
 html[data-theme="light"] .arena-room-party-group > .arena-room-player-slot-wrap .arena-room-player-slot,
@@ -246,14 +236,20 @@ html[data-theme="light"] .arena-side-roster .arena-room-player-slot:not(.empty) 
   display: none;
 }
 
+.arena-room-party-group,
 .arena-room-player-slot {
-  grid-template-rows: 44px 16px 18px minmax(18px, auto) 16px;
+  --room-slot-avatar-row: 44px;
+  --room-slot-padding-y: var(--space-5);
+}
+
+.arena-room-player-slot {
+  grid-template-rows: var(--room-slot-avatar-row) 16px 18px minmax(18px, auto) 16px;
   min-height: 136px;
   border: var(--ui-stroke-width) solid var(--rb-line);
   border-radius: var(--radius-md);
   background: var(--rb-surface);
   box-shadow: none;
-  padding: 10px 6px;
+  padding: var(--room-slot-padding-y) 6px;
   gap: 6px;
 }
 
@@ -345,15 +341,6 @@ html[data-theme="light"] .arena-side-roster .arena-room-player-slot:not(.empty) 
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.04),
     0 0 22px rgba(240, 90, 70, 0.12);
-}
-
-.arena-room-party-group::after {
-  top: auto;
-  bottom: 4px;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--rb-orange);
-  box-shadow: 0 0 13px rgba(255, 118, 88, 0.38);
 }
 
 .arena-owner-panel,
