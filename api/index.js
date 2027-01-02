@@ -7,6 +7,7 @@ import adminRatingPolicy from "../server/api/admin/rating-policy.js";
 import adminReportOperation from "../server/api/admin/report-operation.js";
 import adminReviewAction from "../server/api/admin/review-action.js";
 import adminUserOperations from "../server/api/admin/user-operations.js";
+import campaignLanding from "../server/api/analytics/campaign-landing.js";
 import alphaTestLogin from "../server/api/auth/alpha-test-login.js";
 import discordCallback from "../server/api/auth/discord/callback.js";
 import discordComplete from "../server/api/auth/discord/complete.js";
@@ -97,6 +98,7 @@ export const API_ROUTES = new Map([
   ["/admin/report-operation", route(adminReportOperation, ["POST"], "admin")],
   ["/admin/review-action", route(adminReviewAction, ["POST"], "admin")],
   ["/admin/user-operations", route(adminUserOperations, ["POST"], "admin")],
+  ["/analytics/campaign-landing", route(campaignLanding, ["POST"], "publicRead")],
   ["/auth/alpha-test-login", route(alphaTestLogin, ["POST"], "alphaTest")],
   ["/auth/discord/callback", route(discordCallback, ["GET"], "oauthCallback")],
   ["/auth/discord/complete", route(discordComplete, ["POST"], "user")],

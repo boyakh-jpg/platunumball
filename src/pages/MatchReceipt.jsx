@@ -13,6 +13,7 @@ import { getCourtAddress, getRegisteredCourts, mergeCourtSearchCourts } from "..
 import { getLoginPath, inferRegionSelection } from "../lib/profileSetup.js";
 import { COURT_MAP_SEARCH_LIMIT, COURT_MAP_SEARCH_PURPOSE } from "../lib/queryPolicy.js";
 import { postServerAction } from "../lib/serverActions.js";
+import { trackCampaignLanding } from "../lib/campaignLanding.js";
 import { canShareImageFile } from "../lib/sharing.js";
 import { getUserHashtag } from "../lib/handles.js";
 import { MATCH_RECEIPT_LINE_ART_AI_PROMPT, createMatchReceiptLineArt } from "../lib/matchReceiptEmblem.js";
@@ -199,6 +200,7 @@ function getPhotoGestureSnapshot(pointers) {
  */
 export default function MatchReceipt({ auth, app }) {
   const location = useLocation();
+  useEffect(() => { void trackCampaignLanding(location.pathname, location.search); }, [location.pathname, location.search]);
   const navigate = useNavigate();
   const requestedReceiptLocale = useMemo(() => (
     new URLSearchParams(location.search).get("lang") === MATCH_RECEIPT_LOCALES.en
